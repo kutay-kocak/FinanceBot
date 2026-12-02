@@ -30,9 +30,9 @@ DATA_FILE = find_data_file("latest_analysis.json")
 
 def load_config():
     default_config = {
-        "bot_token": "",
-        "chat_id": "",
-        "enabled": False,
+        "bot_token": os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(),
+        "chat_id": os.environ.get("TELEGRAM_CHAT_ID", "").strip(),
+        "enabled": bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")),
         "alert_on_strong_buy_only": True,
         "sent_signals": {}
     }
@@ -43,8 +43,12 @@ def load_config():
         with open(cfg_file, "r", encoding="utf-8") as f:
             cfg = json.load(f)
             for k, v in default_config.items():
-                if k not in cfg:
+                if k not in cfg or not cfg[k]:
                     cfg[k] = v
+            if os.environ.get("TELEGRAM_BOT_TOKEN"):
+                cfg["bot_token"] = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+            if os.environ.get("TELEGRAM_CHAT_ID"):
+                cfg["chat_id"] = os.environ["TELEGRAM_CHAT_ID"].strip()
             return cfg
     except Exception:
         return default_config

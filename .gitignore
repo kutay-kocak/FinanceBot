@@ -6,3 +6,6 @@ data/public_url.txt
 .agents/
 .vscode/
 .idea/
+.env
+.env.local
+catboost_info/

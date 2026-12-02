@@ -17,8 +17,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 try:
     from core import fed_rate_tracker
+    from core import data_sources
 except ImportError:
     import fed_rate_tracker
+    import data_sources
 
 TSI = datetime.timezone(datetime.timedelta(hours=3))
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
@@ -118,10 +120,14 @@ def get_market_outlook():
     bist_news = []
     us_news = []
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         q_futures = {sym: ex.submit(_fetch_macro_quote, sym) for sym in macro_symbols}
         bist_news_fut = ex.submit(_fetch_rss_headlines, "Borsa İstanbul OR BIST 100 OR TCMB faiz", ["THYAO.IS", "TUPRS.IS", "GARAN.IS"], 4)
         us_news_fut = ex.submit(_fetch_rss_headlines, "Fed faiz OR Wall Street OR Nasdaq OR ABD borsaları", ["SPY", "NVDA", "AVGO", "IWM"], 4)
+        evds_fut = ex.submit(data_sources.fetch_tcmb_evds_macro)
+        fred_fut = ex.submit(data_sources.fetch_fred_macro)
+        fh_news_fut = ex.submit(data_sources.fetch_finnhub_market_news, 2)
+        kap_fut = ex.submit(data_sources.fetch_kap_disclosures, 2)
 
         for sym, fut in q_futures.items():
             try:
@@ -136,11 +142,35 @@ def get_market_outlook():
             us_news = us_news_fut.result()
         except Exception:
             us_news = []
+        try:
+            evds_data = evds_fut.result()
+        except Exception:
+            evds_data = None
+        try:
+            fred_data = fred_fut.result()
+        except Exception:
+            fred_data = None
+        try:
+            fh_news = fh_news_fut.result()
+            if fh_news:
+                us_news = (fh_news + us_news)[:4]
+        except Exception:
+            pass
+        try:
+            kap_items = kap_fut.result()
+            if kap_items:
+                bist_news = (kap_items + bist_news)[:4]
+        except Exception:
+            pass
 
     xu100_p, xu100_ch = quotes.get("XU100.IS", (None, 0.0))
     usdtry_p, usdtry_ch = quotes.get("TRY=X", (None, 0.0))
+    if evds_data and evds_data.get("usd_try"):
+        usdtry_p = evds_data["usd_try"]
     vix_p, vix_ch = quotes.get("^VIX", (None, 0.0))
     tnx_p, tnx_ch = quotes.get("^TNX", (None, 0.0))
+    if fred_data and fred_data.get("us_10y"):
+        tnx_p = fred_data["us_10y"]
     sp500_p, sp500_ch = quotes.get("^GSPC", (None, 0.0))
     ndx_p, ndx_ch = quotes.get("^IXIC", (None, 0.0))
 

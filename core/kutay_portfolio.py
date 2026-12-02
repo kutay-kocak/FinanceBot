@@ -52,38 +52,6 @@ KUTAY_POSITIONS_DEF = [
         }
     },
     {
-        "symbol": "TUPRS",
-        "raw_symbol": "TUPRS.IS",
-        "name": "Tüpraş Türkiye Petrol Rafinerileri",
-        "market": "BIST",
-        "currency": "₺",
-        "entry_cost": 334.50,
-        "confidence": 88,
-        "estimated_accuracy": 85,
-        "accuracy_summary": "EMA200 (₺329.50) Ana Tabanı & Yüksek Net Nakit Gücü",
-        "accuracy_details": "₺334.50 maliyetiniz EMA200 (₺329.51) ana kurumsal tabanının hemen üzerinde çok sağlıklı konumda; EMA50 (₺350.46) ve 20 günlük tepe (₺364.50) yakın hedeflerdir.",
-        "recommended_key": "medium",
-        "recommended_vade": "Orta Vade (2 Hafta - 2 Ay)",
-        "recommended_reason": "Maliyetiniz çok güçlü bir tabanda olduğu için 2 hafta - 2 ay içinde son 20 günlük direnç olan ₺364.00 bölgesinde (+%8.82 net kâr) dengeli ve yüksek olasılıklı getiri sunmaktadır.",
-        "targets": {
-            "short": {
-                "label": "Kısa Vade (3 - 10 Gün)",
-                "price": 349.00,
-                "note": "EMA50 (₺350.46) hareketli ortalama direnci"
-            },
-            "medium": {
-                "label": "Orta Vade (2 Hafta - 2 Ay)",
-                "price": 364.00,
-                "note": "Son 20 günlük zirve (₺364.50) test bölgesi"
-            },
-            "long": {
-                "label": "Uzun Vade (2 Ay - 6 Ay)",
-                "price": 388.00,
-                "note": "Temettü dönemi ve net nakit faiz geliri hedef bandı"
-            }
-        }
-    },
-    {
         "symbol": "AVGO",
         "raw_symbol": "AVGO",
         "name": "Broadcom Inc.",
@@ -150,6 +118,19 @@ KUTAY_POSITIONS_DEF = [
 ]
 
 KUTAY_CLOSED_POSITIONS_DEF = [
+    {
+        "symbol": "TUPRS",
+        "raw_symbol": "TUPRS.IS",
+        "name": "Tüpraş Türkiye Petrol Rafinerileri",
+        "market": "BIST",
+        "currency": "₺",
+        "entry_cost": 334.50,
+        "exit_price": 352.00,
+        "pnl_amount": 17.50,
+        "pnl_percent": 5.23,
+        "is_profitable": True,
+        "status_tag": "KAPATILDI (+%5.23)"
+    },
     {
         "symbol": "XBI",
         "raw_symbol": "XBI",

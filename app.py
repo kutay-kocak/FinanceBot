@@ -13,6 +13,9 @@ import sys
 import tempfile
 import types
 import urllib.parse
+import urllib.request
+
+DATA_BRANCH_RAW_URL = "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/latest_analysis.json"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TSI = datetime.timezone(datetime.timedelta(hours=3))
@@ -131,12 +134,37 @@ def app(environ, start_response):
     # 2. Analiz Verisi (/api/analysis veya /latest_analysis.json)
     if path.endswith("/analysis") or path.endswith("latest_analysis.json"):
         data_file = get_freshest_analysis_path()
+        data_obj = None
         if os.path.exists(data_file):
             try:
                 with open(data_file, "r", encoding="utf-8") as f:
                     data_obj = json.load(f)
-                # Veri 15 dakikadan eskiyse otomatik canlı fiyat ve haber güncellemesi yap
-                if is_data_stale(data_obj, 900):
+            except Exception:
+                data_obj = None
+
+        # GitHub Actions'ın 'data' dalına yazdığı güncel ML analizini kontrol et
+        if not data_obj or is_data_stale(data_obj, 3600):
+            try:
+                req = urllib.request.Request(DATA_BRANCH_RAW_URL, headers={"User-Agent": "FinanceBot/2.0"})
+                with urllib.request.urlopen(req, timeout=4) as r:
+                    remote_obj = json.loads(r.read().decode("utf-8"))
+                if remote_obj and remote_obj.get("metadata"):
+                    loc_ts = (data_obj or {}).get("metadata", {}).get("last_price_update", "")
+                    rem_ts = remote_obj.get("metadata", {}).get("last_price_update", "")
+                    if rem_ts > loc_ts:
+                        data_obj = remote_obj
+                        try:
+                            with open(TMP_ANALYSIS_FILE, "w", encoding="utf-8") as tf:
+                                json.dump(data_obj, tf, ensure_ascii=False, indent=2)
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+
+        if data_obj:
+            try:
+                # Veri 1 saatten (3600 sn) eskiyse otomatik canlı fiyat ve haber güncellemesi yap
+                if is_data_stale(data_obj, 3600):
                     try:
                         from core import price_updater
                         fresh = price_updater.update_prices_only(refresh_news=True)
@@ -161,14 +189,14 @@ def app(environ, start_response):
         }
         return json_response(start_response, cors_headers, status_data)
 
-    # 4. Hızlı Fiyat Güncelleme (/api/refresh-prices)
-    if path.endswith("/refresh-prices") and method == "POST":
+    # 4. Hızlı Fiyat Güncelleme & Cron Tetikleyici (/api/refresh-prices veya /api/cron-refresh)
+    if (path.endswith("/refresh-prices") or path.endswith("/cron-refresh")) and method in ("POST", "GET"):
         try:
             from core import price_updater
             updated = price_updater.update_prices_only(refresh_news=False)
             return json_response(start_response, cors_headers, {
                 "status": "ok",
-                "message": "Hisse fiyatları ve portföy kâr/zarar oranları güncellendi.",
+                "message": "Hisse fiyatları, portföy kârları ve doğrulama istatistikleri güncellendi.",
                 "analysis": updated
             })
         except Exception as e:

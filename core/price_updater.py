@@ -54,6 +54,15 @@ def get_best_data_file():
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 def fetch_fast_quote(symbol):
+    # Finnhub API anahtarı tanımlıysa ABD hisselerinde gerçek zamanlı Finnhub'ı önceliklendir
+    if ".IS" not in symbol and os.environ.get("FINNHUB_API_KEY"):
+        try:
+            from core import data_sources
+            fp, fch = data_sources.fetch_finnhub_quote(symbol)
+            if fp is not None:
+                return fp, fch
+        except Exception:
+            pass
     url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1d&interval=5m"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
@@ -151,13 +160,10 @@ def update_prices_only(refresh_news=True):
 
     data["kutay_portfolio"] = kutay_portfolio.evaluate_kutay_positions(all_assets)
 
-    # Öğrenme raporunu senkronize et
+    # Öğrenme raporunu her fiyat güncellemesinde (5+ gün / 14+ gün kuralıyla) canlı doğrula ve yenile
     try:
         from core import learning_tracker
-        if refresh_news:
-            data["learning_report"] = learning_tracker.verify_and_learn_from_history(all_assets)
-        else:
-            data["learning_report"] = learning_tracker.load_ledger()
+        data["learning_report"] = learning_tracker.verify_and_learn_from_history(all_assets)
     except Exception as e:
         print(f"Learning report senkronizasyon hatası: {e}")
 

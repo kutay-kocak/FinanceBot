@@ -38,11 +38,15 @@ try:
     import kutay_portfolio
     import market_outlook
     import fed_rate_tracker
+    import data_sources
+    import quant_model
 except ImportError:
     from core import learning_tracker
     from core import kutay_portfolio
     from core import market_outlook
     from core import fed_rate_tracker
+    from core import data_sources
+    from core import quant_model
 
 # Sabit Takip Listeleri
 CORE_US_TICKERS = [
@@ -622,27 +626,38 @@ def analyze_ticker(ticker_info, is_bist=False):
     # Zaman Makinesi (Monte Carlo 10.000 Replay)
     sim_result = run_monte_carlo_timemachine(five_bars, daily_bars, entry_price, stop_loss, take_profit, replays=10000, vade=vade_pref)
     
-    # 11 Yan Araç ve 15 Yıllık Tarihsel Analiz Çıktıları
+    # 11 Yan Araç ve Canlı SEC EDGAR Temel Veri Entegrasyonu
     macro_data = get_macro_and_tools_data(symbol, is_bist)
-    side_tools = macro_data["side_tools"]
+    side_tools = dict(macro_data["side_tools"])
     historical_15y = macro_data["historical_15y_analogue"]
-    
+
+    sec_fund = None
+    if not is_bist:
+        sec_fund = data_sources.fetch_sec_edgar_fundamentals(display_name)
+        if sec_fund:
+            rev_txt = f"Gelir Büyümesi: %{sec_fund['revenue_growth_pct']}" if sec_fund.get("revenue_growth_pct") is not None else ""
+            nm_txt = f"Net Kâr Marjı: %{sec_fund['net_margin_pct']}" if sec_fund.get("net_margin_pct") is not None else ""
+            side_tools["tool7_kap_sec"] = {
+                "score": sec_fund["fundamental_score"],
+                "status": f"SEC EDGAR CANLI ({sec_fund.get('last_period', '')})",
+                "detail": f"Resmi SEC XBRL verisi — {rev_txt} {nm_txt}".strip()
+            }
+
     # Yan araçların ortalama makro puanı
     tool_scores = [v["score"] for v in side_tools.values()]
     avg_macro_score = sum(tool_scores) / len(tool_scores)
-    
-    # Nihai Güven Oranı (%0 - %100):
-    # Formül: %35 Zaman Makinesi + %25 Teknik İndikatörler + %25 11 Yan Araç/Makro Puanı + %15 Piotroski/Bilanço
+
+    # ASIL TAHMİN MOTORU: HMM (Rejim) + GARCH(1,1) (Oynaklık) -> Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble
+    quant_res = quant_model.run_quant_ensemble(daily_bars, vade=vade_pref, macro_score=avg_macro_score)
+    ml_prob = quant_res["calibrated_prob_pct"]
+
+    # Monte Carlo sadece geçmiş volatiliteye göre olasılık dağılımı (risk ölçümü) olarak kullanılır
     sim_comp = sim_result["target_rate"]
-    tech_comp = 85 if "Boğa" in trend else (65 if "Yatay" in trend else 40)
-    if 40 <= rsi <= 65:
-        tech_comp += 10
-    tech_comp = min(96, tech_comp)
-    
-    f_score_pct = (side_tools["tool11_piotroski"]["score"] / 9.0) * 100
-    
-    confidence = int((sim_comp * 0.35) + (tech_comp * 0.25) + (avg_macro_score * 0.25) + (f_score_pct * 0.15))
-    confidence = max(58, min(97, confidence))
+    f_score_pct = sec_fund["fundamental_score"] if sec_fund else ((side_tools["tool11_piotroski"]["score"] / 9.0) * 100)
+
+    # Nihai Kalibre Güven Skoru: %60 Quant ML Ensemble (LGBM+CatBoost+Ridge+HMM/GARCH) + %20 Temel/Makro (SEC/EVDS) + %20 Monte Carlo Risk Dağılımı
+    confidence = int((ml_prob * 0.60) + (((avg_macro_score + f_score_pct) / 2.0) * 0.20) + (sim_comp * 0.20))
+    confidence = max(35, min(92, confidence))
     
     if sim_result["target_rate"] == 0 or len(daily_closes) < 14:
         action = "VERİ YETERSİZ / İZLE"
@@ -652,14 +667,14 @@ def analyze_ticker(ticker_info, is_bist=False):
         dip_discount_pct = 0.0
         rule_text = "Yetersiz piyasa verisi; pozisyon açılmamalıdır"
         dip_note = "Piyasa verisi tamamlanana kadar beklemede kalın."
-    elif confidence >= 82 and sim_result["target_rate"] >= 58 and rsi < 65:
+    elif confidence >= 80 and ml_prob >= 62 and sim_result["target_rate"] >= 55 and quant_res["hmm_regime_id"] != 2 and rsi < 65:
         action = "GÜÇLÜ AL"
         is_dip_entry = False
         dip_price = curr_price
         dip_discount_pct = 0.0
         rule_text = f"{entry_price} anlık seviyesinden AL, {take_profit} seviyesinde KÂR AL, {stop_loss} altına inerse ZARAR KES"
-        dip_note = "Kırılım ve hacim teyitli; doğrudan cari fiyattan giriş uygundur."
-    elif confidence >= 70:
+        dip_note = "HMM+GARCH rejim uyumlu, LightGBM/CatBoost/Ridge ensemble teyitli doğrudan giriş."
+    elif confidence >= 68:
         action = "AL (Düşüşü Bekle)"
         is_dip_entry = True
         dip_price = round(min(curr_price * 0.97, max(ema20, curr_price - (atr * 0.9))), 2)
@@ -670,7 +685,7 @@ def analyze_ticker(ticker_info, is_bist=False):
         risk_reward = round((take_profit - dip_price) / max(0.01, (dip_price - stop_loss)), 2)
         rule_text = f"{dip_price} seviyesine çekilmesini BEKLE ve AL, {take_profit} seviyesinde KÂR AL, {stop_loss} altına inerse ZARAR KES"
         dip_note = f"Tepeden almamak için {currency}{dip_price} destek seviyesine gevşemesi beklenmelidir (-%{dip_discount_pct} daha ucuz)."
-    elif confidence >= 60:
+    elif confidence >= 56:
         action = "İZLE / DİP BEKLE"
         is_dip_entry = True
         dip_price = round(min(curr_price * 0.95, max(ema50, curr_price - (atr * 1.4))), 2)
@@ -680,14 +695,14 @@ def analyze_ticker(ticker_info, is_bist=False):
         take_profit = max(take_profit, round(dip_price + (dip_risk * reward_multiplier), 2))
         risk_reward = round((take_profit - dip_price) / max(0.01, (dip_price - stop_loss)), 2)
         rule_text = f"{dip_price} güçlü desteğine inmesini İZLE ve BEKLE, {take_profit} hedef, {stop_loss} zarar kes"
-        dip_note = f"Aşırı alım veya yatay bant riski var; {currency}{dip_price} seviyesine inmeden pozisyon açılmamalıdır (-%{dip_discount_pct} indirimli)."
+        dip_note = f"Rejim/volatilite riski ({quant_res['hmm_regime_label']}) var; {currency}{dip_price} seviyesine inmeden pozisyon açılmamalıdır (-%{dip_discount_pct} indirimli)."
     else:
         action = "TUT / KÂR REALİZASYONU"
         is_dip_entry = False
         dip_price = curr_price
         dip_discount_pct = 0.0
         rule_text = f"{curr_price} seviyesinde kâr realizasyonu yap veya uzak dur"
-        dip_note = "Yüksek kâr marjı veya güvenli giriş şartı oluşmadı; beklemede kalın."
+        dip_note = f"HMM Rejimi: {quant_res['hmm_regime_label']} • Güvenli giriş şartı oluşmadı; beklemede kalın."
         
     effective_entry = dip_price if is_dip_entry else entry_price
     profit_margin = round(((take_profit - curr_price) / curr_price) * 100, 2)
@@ -729,6 +744,8 @@ def analyze_ticker(ticker_info, is_bist=False):
             "atr": atr,
             "trend": trend
         },
+        "quant_model": quant_res,
+        "sec_fundamentals": sec_fund,
         "simulation": sim_result,
         "historical_15y": historical_15y,
         "side_tools": side_tools,
@@ -807,6 +824,8 @@ def run_full_pipeline():
             "status": "Aktif",
             "total_analyzed": len(all_assets),
             "simulations_per_asset": 10000,
+            "model_stack": "HMM + GARCH(1,1) -> LightGBM + CatBoost + Logistic/Ridge Ensemble -> 10k Monte Carlo (Risk)",
+            "active_data_sources": data_sources.get_active_sources_status(),
             "macro_tools_active": 11,
             "core_mission": "Güvenilir, tutarlı ve hesap verebilir finansal tahminler üretmek.",
             "layout_hierarchy": "1. Kısa Vade (En Üst), 2. Orta Vade (Orta), 3. Uzun Vade (En Alt)"

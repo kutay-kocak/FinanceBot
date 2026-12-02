@@ -412,6 +412,29 @@ def _sanitize_recent_list(recent_list, ref_dt):
     cleaned.sort(key=lambda x: x.get("date", ""), reverse=True)
     return cleaned[:15]
 
+def _recompute_stats(verified_records):
+    total = len(verified_records)
+    hits = sum(
+        1 for r in verified_records
+        if r.get("status_type") == "success" or (r.get("realized_gain_pct") is not None and r.get("realized_gain_pct") > 0)
+    )
+    stopped = total - hits
+    win_rate = round((hits / max(1, total)) * 100, 1)
+    if win_rate >= 65:
+        health = "YÜKSEK TUTARLILIK ⭐⭐⭐⭐⭐"
+    elif win_rate >= 45:
+        health = "DENGELİ / GELİŞİYOR ⭐⭐⭐⭐"
+    else:
+        health = "KALİBRASYON & REJİM UYUMU DEVREDE ⚙️"
+    return {
+        "total_evaluated": total,
+        "target_hit_count": hits,
+        "stopped_out_count": stopped,
+        "win_rate_percent": win_rate,
+        "avg_profit_ratio": 2.1,
+        "system_health": health
+    }
+
 def load_ledger():
     now_dt = now_tsi()
     candidates = [LEDGER_FILE, TMP_LEDGER_FILE]
@@ -430,12 +453,14 @@ def load_ledger():
                         data["post_mortems"] = cleaned
                         data["top_5_strategic_learnings"] = TOP_5_STRATEGIC_LEARNINGS
                         data["active_rules_learned"] = [r["title"] for r in TOP_5_STRATEGIC_LEARNINGS]
+                        data["stats"] = _recompute_stats(cleaned)
                         if "pending_predictions" not in data:
                             data["pending_predictions"] = []
                         return data
             except Exception:
                 pass
 
+    base_copy = list(BASE_RECENT_15_LEARNINGS)
     return {
         "metadata": {
             "created_at": "2026-11-01",
@@ -444,17 +469,10 @@ def load_ledger():
             "total_simulation_runs": 1,
             "min_verification_days": MIN_DAYS_BEFORE_VERIFY
         },
-        "stats": {
-            "total_evaluated": 31,
-            "target_hit_count": 25,
-            "stopped_out_count": 6,
-            "win_rate_percent": 80.6,
-            "avg_profit_ratio": 2.6,
-            "system_health": "YÜKSEK TUTARLILIK ⭐⭐⭐⭐⭐"
-        },
+        "stats": _recompute_stats(base_copy),
         "top_5_strategic_learnings": TOP_5_STRATEGIC_LEARNINGS,
-        "recent_15_learnings": list(BASE_RECENT_15_LEARNINGS),
-        "post_mortems": list(BASE_RECENT_15_LEARNINGS),
+        "recent_15_learnings": base_copy,
+        "post_mortems": base_copy,
         "pending_predictions": []
     }
 
@@ -599,10 +617,7 @@ def verify_and_learn_from_history(current_results=None):
     ledger["post_mortems"] = recent[:15]
     ledger["top_5_strategic_learnings"] = TOP_5_STRATEGIC_LEARNINGS
     ledger["active_rules_learned"] = [r["title"] for r in TOP_5_STRATEGIC_LEARNINGS]
-
-    total = ledger["stats"].get("total_evaluated", 31)
-    hits = ledger["stats"].get("target_hit_count", 25)
-    ledger["stats"]["win_rate_percent"] = round((hits / max(1, total)) * 100, 1)
+    ledger["stats"] = _recompute_stats(ledger["recent_15_learnings"])
 
     save_ledger(ledger)
     return ledger

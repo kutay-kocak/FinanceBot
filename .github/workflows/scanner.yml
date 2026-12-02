@@ -1,8 +1,8 @@
-name: Market Session Scanner & Telegram Alert
+name: Quant ML Pipeline & Market Scanner (Data Branch)
 
 on:
   schedule:
-    # BIST Sabah Seansı (09:45 TSİ = 06:45 UTC) & Gün Ortası (13:30 TSİ = 10:30 UTC)
+    # BIST Sabah (09:45 TSİ = 06:45 UTC) & Öğle (13:30 TSİ = 10:30 UTC)
     - cron: '45 6 * * 1-5'
     - cron: '30 10 * * 1-5'
     # ABD Açılış Öncesi (17:15 TSİ = 14:15 UTC) & Kapanış Öncesi (22:30 TSİ = 19:30 UTC)
@@ -14,26 +14,41 @@ permissions:
   contents: write
 
 jobs:
-  scan-and-alert:
+  quant-ml-scan:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements-ml.txt'
 
-      - name: Run Price, News & Telegram Signal Scanner (TSİ)
+      - name: Install Quant ML Dependencies (LightGBM, CatBoost, Scikit-Learn)
         run: |
-          python core/price_updater.py
+          pip install -r requirements-ml.txt
 
-      - name: Commit and Push Updated Data & Embedded HTML
+      - name: Run Full Quant ML Engine + SEC EDGAR + EVDS + Telegram Alerts
+        env:
+          TCMB_EVDS_API_KEY: ${{ secrets.TCMB_EVDS_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python core/engine.py
+          python core/telegram_notifier.py
+
+      - name: Publish Fresh Data to Dedicated 'data' Branch (Zero Main Conflicts & Zero Vercel Deploys)
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/latest_analysis.json data/prediction_ledger.json index.html public/index.html web/index.html || true
-          git commit -m "Automated Market, News & Portfolio Update (TSİ)" || echo "Değişiklik yok"
-          git push
+          git checkout --orphan temp-data-branch
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f data/latest_analysis.json data/prediction_ledger.json
+          git commit -m "Quant ML & Market Data Update (TSİ)"
+          git push origin HEAD:data --force
