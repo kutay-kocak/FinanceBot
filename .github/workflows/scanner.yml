@@ -2,12 +2,27 @@ name: Quant ML Pipeline & Market Scanner (Data Branch)
 
 on:
   schedule:
-    # BIST Sabah (09:45 TSİ = 06:45 UTC) & Öğle (13:30 TSİ = 10:30 UTC)
-    - cron: '45 6 * * 1-5'
-    - cron: '30 10 * * 1-5'
-    # ABD Açılış Öncesi (17:15 TSİ = 14:15 UTC) & Kapanış Öncesi (22:30 TSİ = 19:30 UTC)
-    - cron: '15 14 * * 1-5'
-    - cron: '30 19 * * 1-5'
+    # Günde 10 Güncelleme — Her biri tam 1 saat 30 dk (90 dk) arayla (Pazartesi-Cuma, TSİ = UTC+3)
+    # 1) 10:00 TSİ (07:00 UTC) - BIST Açılış (eski 09:45 yerine çekildi)
+    - cron: '0 7 * * 1-5'
+    # 2) 11:30 TSİ (08:30 UTC) - BIST Sabah Seansı
+    - cron: '30 8 * * 1-5'
+    # 3) 13:00 TSİ (10:00 UTC) - BIST Öğle
+    - cron: '0 10 * * 1-5'
+    # 4) 14:30 TSİ (11:30 UTC) - BIST Öğleden Sonra
+    - cron: '30 11 * * 1-5'
+    # 5) 16:00 TSİ (13:00 UTC) - BIST Son 2 Saat & ABD Pre-Market
+    - cron: '0 13 * * 1-5'
+    # 6) 17:30 TSİ (14:30 UTC) - ABD (NYSE/NASDAQ) Açılış (eski 17:15 yerine çekildi)
+    - cron: '30 14 * * 1-5'
+    # 7) 19:00 TSİ (16:00 UTC) - BIST Kapanış Sonrası & ABD Seans
+    - cron: '0 16 * * 1-5'
+    # 8) 20:30 TSİ (17:30 UTC) - ABD Seans Ortası
+    - cron: '30 17 * * 1-5'
+    # 9) 22:00 TSİ (19:00 UTC) - ABD Kapanış Öncesi
+    - cron: '0 19 * * 1-5'
+    # 10) 23:30 TSİ (20:30 UTC) - ABD Kapanış Finali
+    - cron: '30 20 * * 1-5'
   workflow_dispatch:
 
 permissions:
