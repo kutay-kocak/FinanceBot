@@ -142,8 +142,8 @@ def app(environ, start_response):
             except Exception:
                 data_obj = None
 
-        # GitHub Actions'ın 'data' dalına yazdığı güncel ML analizini kontrol et
-        if not data_obj or is_data_stale(data_obj, 3600):
+        # GitHub Actions'ın 'data' dalına yazdığı güncel ML analizini kontrol et (5 dk'dan eskiyse)
+        if not data_obj or is_data_stale(data_obj, 300):
             try:
                 req = urllib.request.Request(DATA_BRANCH_RAW_URL, headers={"User-Agent": "FinanceBot/2.0"})
                 with urllib.request.urlopen(req, timeout=4) as r:
@@ -151,7 +151,9 @@ def app(environ, start_response):
                 if remote_obj and remote_obj.get("metadata"):
                     loc_ts = (data_obj or {}).get("metadata", {}).get("last_price_update", "")
                     rem_ts = remote_obj.get("metadata", {}).get("last_price_update", "")
-                    if rem_ts > loc_ts:
+                    loc_sim = (data_obj or {}).get("metadata", {}).get("last_simulation_run", "")
+                    rem_sim = remote_obj.get("metadata", {}).get("last_simulation_run", "")
+                    if rem_sim > loc_sim or rem_ts > loc_ts:
                         data_obj = remote_obj
                         try:
                             with open(TMP_ANALYSIS_FILE, "w", encoding="utf-8") as tf:

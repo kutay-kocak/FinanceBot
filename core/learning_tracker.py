@@ -12,10 +12,21 @@ import os
 import json
 import datetime
 import tempfile
+import urllib.request
 
 TSI = datetime.timezone(datetime.timedelta(hours=3))
 MIN_DAYS_BEFORE_VERIFY = 5
 MIN_DAYS_MEDIUM_TERM = 14
+DATA_BRANCH_LEDGER_URL = "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/prediction_ledger.json"
+
+def _is_buy_signal(action_str):
+    """Yalnızca gerçek AL / GÜÇLÜ AL sinyallerini kabul eder; 'TUT / KÂR REALİZASYONU' içindeki 'AL' hecesini eler."""
+    s = (action_str or "").strip().upper()
+    if not s:
+        return False
+    if "TUT" in s or "REALİZASYON" in s or "REALIZASYON" in s or "VERİ YETERSİZ" in s:
+        return False
+    return s in ("GÜÇLÜ AL", "AL", "AL (DÜŞÜŞÜ BEKLE)", "DİP BEKLE & AL") or s.startswith("AL ") or s.startswith("GÜÇLÜ AL")
 
 def now_tsi():
     return datetime.datetime.now(TSI)
@@ -380,10 +391,13 @@ def _is_older_than_days(date_str, min_days, ref_dt):
     return (ref_dt - dt).total_seconds() >= (min_days * 86400)
 
 def _sanitize_recent_list(recent_list, ref_dt):
-    """5 günden daha yeni hiçbir kaydı doğrulama listesinde bırakmaz; eksik süre/vade alanlarını tamamlar."""
+    """5 günden daha yeni hiçbir kaydı doğrulama listesinde bırakmaz; TUT/Kâr Realizasyonu hatalı kayıtlarını temizler."""
     base_by_id = {x["id"]: x for x in BASE_RECENT_15_LEARNINGS}
     cleaned = []
     for item in recent_list:
+        sig = (item.get("signal_given") or "").upper()
+        if "TUT" in sig or "REALİZASYON" in sig or "REALIZASYON" in sig:
+            continue
         if not _is_older_than_days(item.get("date", ""), MIN_DAYS_BEFORE_VERIFY, ref_dt):
             # Eğer BASE_RECENT_15_LEARNINGS'deki bir kaydın tarihi yanlışlıkla bugüne çekildiyse orijinalini geri koy
             orig = base_by_id.get(item.get("id"))
@@ -442,23 +456,42 @@ def load_ledger():
         if os.path.getmtime(TMP_LEDGER_FILE) > os.path.getmtime(LEDGER_FILE):
             candidates = [TMP_LEDGER_FILE, LEDGER_FILE]
 
+    loaded = None
     for lf in candidates:
         if os.path.exists(lf):
             try:
                 with open(lf, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     if "top_5_strategic_learnings" in data and "recent_15_learnings" in data:
-                        cleaned = _sanitize_recent_list(data.get("recent_15_learnings", []), now_dt)
-                        data["recent_15_learnings"] = cleaned
-                        data["post_mortems"] = cleaned
-                        data["top_5_strategic_learnings"] = TOP_5_STRATEGIC_LEARNINGS
-                        data["active_rules_learned"] = [r["title"] for r in TOP_5_STRATEGIC_LEARNINGS]
-                        data["stats"] = _recompute_stats(cleaned)
-                        if "pending_predictions" not in data:
-                            data["pending_predictions"] = []
-                        return data
+                        loaded = data
+                        break
             except Exception:
                 pass
+
+    # Vercel / bulut ortamında 'data' dalındaki daha güncel defter varsa senkronize et
+    if os.environ.get("VERCEL") or loaded is None:
+        try:
+            req = urllib.request.Request(DATA_BRANCH_LEDGER_URL, headers={"User-Agent": "FinanceBot/2.0"})
+            with urllib.request.urlopen(req, timeout=4) as r:
+                rem = json.loads(r.read().decode("utf-8"))
+            if rem and "recent_15_learnings" in rem:
+                loc_v = (loaded or {}).get("metadata", {}).get("last_verified", "")
+                rem_v = rem.get("metadata", {}).get("last_verified", "")
+                if loaded is None or rem_v > loc_v:
+                    loaded = rem
+        except Exception:
+            pass
+
+    if loaded is not None:
+        cleaned = _sanitize_recent_list(loaded.get("recent_15_learnings", []), now_dt)
+        loaded["recent_15_learnings"] = cleaned
+        loaded["post_mortems"] = cleaned
+        loaded["top_5_strategic_learnings"] = TOP_5_STRATEGIC_LEARNINGS
+        loaded["active_rules_learned"] = [r["title"] for r in TOP_5_STRATEGIC_LEARNINGS]
+        loaded["stats"] = _recompute_stats(cleaned)
+        raw_pending = loaded.get("pending_predictions", [])
+        loaded["pending_predictions"] = [p for p in raw_pending if _is_buy_signal(p.get("signal_given", ""))]
+        return loaded
 
     base_copy = list(BASE_RECENT_15_LEARNINGS)
     return {
@@ -521,7 +554,7 @@ def verify_and_learn_from_history(current_results=None):
         for asset in current_results:
             vgrp = asset.get("vade_group", "")
             act = asset.get("action", "")
-            if vgrp in ("Kısa Vade", "Orta Vade") and ("AL" in act):
+            if vgrp in ("Kısa Vade", "Orta Vade") and _is_buy_signal(act):
                 key = (asset["symbol"], today_prefix, vgrp)
                 if key not in existing_pending_keys:
                     tp = asset.get("trade_plan", {})

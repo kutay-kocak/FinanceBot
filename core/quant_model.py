@@ -157,22 +157,151 @@ def detect_hmm_regime(returns, garch_vols):
     return states, curr_state, labels[curr_state]
 
 # ---------------------------------------------------------------------------
+# AŞAMA 1C: Çoklu-Vade Trend Profili (Kısa 5-20g, Orta 20-60g, Uzun 60-200g)
+# ---------------------------------------------------------------------------
+def _ema_series(closes, period):
+    if not closes:
+        return []
+    m = 2.0 / (period + 1.0)
+    out = [closes[0]]
+    for i in range(1, len(closes)):
+        out.append((closes[i] - out[-1]) * m + out[-1])
+    return out
+
+def _clamp(val, lo, hi):
+    return max(lo, min(hi, val))
+
+def compute_trend_profile(daily_bars, vade="Kısa Vade"):
+    """
+    Bir hissenin veya borsa endeksinin (BIST 100 / S&P 500) Kısa, Orta ve Uzun vade
+    trend skorlarını (0-100, 50=Nötr) gerçek günlük kapanışlardan hesaplar.
+    """
+    if not daily_bars or len(daily_bars) < 25:
+        return {
+            "short_score": 50.0,
+            "medium_score": 50.0,
+            "long_score": 50.0,
+            "weighted_score": 50.0,
+            "short_label": "Nötr",
+            "medium_label": "Nötr",
+            "long_label": "Nötr",
+            "ret_5d_pct": 0.0,
+            "ret_20d_pct": 0.0,
+            "ret_60d_pct": 0.0,
+            "ret_120d_pct": 0.0
+        }
+
+    closes = [b["close"] for b in daily_bars]
+    n = len(closes)
+    c = closes[-1]
+    e20 = _ema_series(closes, 20)
+    e50 = _ema_series(closes, 50)
+    e200 = _ema_series(closes, min(200, n))
+
+    ret5 = (c / closes[max(0, n - 6)]) - 1.0
+    ret20 = (c / closes[max(0, n - 21)]) - 1.0
+    ret60 = (c / closes[max(0, n - 61)]) - 1.0
+    ret120 = (c / closes[max(0, n - 121)]) - 1.0
+
+    ema20_slope5 = (e20[-1] / max(e20[max(0, n - 6)], 1e-6)) - 1.0
+    c_vs_e20 = (c / max(e20[-1], 1e-6)) - 1.0
+    c_vs_e50 = (c / max(e50[-1], 1e-6)) - 1.0
+    c_vs_e200 = (c / max(e200[-1], 1e-6)) - 1.0
+    e20_vs_e50 = (e20[-1] / max(e50[-1], 1e-6)) - 1.0
+    e50_vs_e200 = (e50[-1] / max(e200[-1], 1e-6)) - 1.0
+
+    # 1) Kısa Vade Trendi (5-20 gün): EMA20 konumu, 5g/20g momentum ve EMA20 eğimi
+    short_raw = (
+        _clamp(c_vs_e20 / 0.05, -1.0, 1.0) * 0.40
+        + _clamp(ret20 / 0.08, -1.0, 1.0) * 0.30
+        + _clamp(ret5 / 0.04, -1.0, 1.0) * 0.15
+        + _clamp(ema20_slope5 / 0.02, -1.0, 1.0) * 0.15
+    )
+    short_score = round(50.0 + short_raw * 42.0, 1)
+
+    # 2) Orta Vade Trendi (20-60 gün): EMA50 konumu, EMA20/EMA50 dizilimi ve 60g trend
+    medium_raw = (
+        _clamp(c_vs_e50 / 0.08, -1.0, 1.0) * 0.40
+        + _clamp(e20_vs_e50 / 0.05, -1.0, 1.0) * 0.30
+        + _clamp(ret60 / 0.14, -1.0, 1.0) * 0.30
+    )
+    medium_score = round(50.0 + medium_raw * 42.0, 1)
+
+    # 3) Uzun Vade Trendi (60-200 gün): EMA200 konumu, Golden/Death Cross (EMA50/200) ve 120g trend
+    long_raw = (
+        _clamp(c_vs_e200 / 0.12, -1.0, 1.0) * 0.40
+        + _clamp(e50_vs_e200 / 0.08, -1.0, 1.0) * 0.30
+        + _clamp(ret120 / 0.22, -1.0, 1.0) * 0.30
+    )
+    long_score = round(50.0 + long_raw * 42.0, 1)
+
+    # Vade-uyumlu ağırlıklandırma
+    if "Kısa" in vade:
+        w_s, w_m, w_l = 0.50, 0.35, 0.15
+    elif "Orta" in vade:
+        w_s, w_m, w_l = 0.25, 0.45, 0.30
+    else:
+        w_s, w_m, w_l = 0.15, 0.35, 0.50
+
+    weighted = round(short_score * w_s + medium_score * w_m + long_score * w_l, 1)
+
+    def _lbl(sc):
+        if sc >= 62:
+            return "Yükseliş"
+        if sc <= 40:
+            return "Düşüş"
+        return "Yatay"
+
+    return {
+        "short_score": short_score,
+        "medium_score": medium_score,
+        "long_score": long_score,
+        "weighted_score": weighted,
+        "short_label": _lbl(short_score),
+        "medium_label": _lbl(medium_score),
+        "long_label": _lbl(long_score),
+        "ret_5d_pct": round(ret5 * 100, 2),
+        "ret_20d_pct": round(ret20 * 100, 2),
+        "ret_60d_pct": round(ret60 * 100, 2),
+        "ret_120d_pct": round(ret120 * 100, 2)
+    }
+
+# ---------------------------------------------------------------------------
 # AŞAMA 2: Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble
 # ---------------------------------------------------------------------------
-def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=75.0):
+def _build_benchmark_lookup(benchmark_bars):
+    """Endeks (BIST 100 / S&P 500) günlük verilerinden tarih bazlı çoklu-vade trend tablosu çıkarır."""
+    if not benchmark_bars or len(benchmark_bars) < 30:
+        return {}
+    b_closes = [b["close"] for b in benchmark_bars]
+    b_e50 = _ema_series(b_closes, 50)
+    b_e200 = _ema_series(b_closes, min(200, len(b_closes)))
+    lookup = {}
+    for i, bar in enumerate(benchmark_bars):
+        c = b_closes[i]
+        r5 = (c / b_closes[max(0, i - 5)]) - 1.0
+        r20 = (c / b_closes[max(0, i - 20)]) - 1.0
+        r60 = (c / b_closes[max(0, i - 60)]) - 1.0
+        c_e50 = (c / max(b_e50[i], 1e-6)) - 1.0
+        c_e200 = (c / max(b_e200[i], 1e-6)) - 1.0
+        day_key = int(bar.get("time", 0) // 86400)
+        lookup[day_key] = (r5, r20, r60, c_e50, c_e200)
+    return lookup
+
+def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=75.0, benchmark_bars=None):
     closes = [b["close"] for b in daily_bars]
     highs = [b["high"] for b in daily_bars]
     lows = [b["low"] for b in daily_bars]
     vols = [b.get("volume", 0) or 1 for b in daily_bars]
     n = len(closes)
 
-    # EMA20, EMA50, RSI14, ATR14 serileri
-    ema20 = [closes[0]]
-    ema50 = [closes[0]]
-    m20, m50 = 2.0 / 21.0, 2.0 / 51.0
-    for i in range(1, n):
-        ema20.append((closes[i] - ema20[-1]) * m20 + ema20[-1])
-        ema50.append((closes[i] - ema50[-1]) * m50 + ema50[-1])
+    # EMA20, EMA50, EMA200 serileri (Kısa, Orta ve Uzun vade trend yapısı)
+    ema20 = _ema_series(closes, 20)
+    ema50 = _ema_series(closes, 50)
+    ema200 = _ema_series(closes, min(200, n))
+
+    bench_lookup = _build_benchmark_lookup(benchmark_bars)
+    bench_keys_sorted = sorted(bench_lookup.keys()) if bench_lookup else []
 
     rows = []
     for i in range(25, n):
@@ -182,6 +311,8 @@ def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=7
         ret5 = (c / closes[i - 5]) - 1.0
         ret10 = (c / closes[i - 10]) - 1.0
         ret20 = (c / closes[i - 20]) - 1.0
+        ret60 = (c / closes[max(0, i - 60)]) - 1.0
+        ret120 = (c / closes[max(0, i - 120)]) - 1.0
 
         # RSI14
         gains = [max(0.0, closes[j] - closes[j - 1]) for j in range(i - 13, i + 1)]
@@ -207,23 +338,43 @@ def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=7
         gv = garch_vols[i - 1] if (i - 1) < len(garch_vols) else garch_vols[-1]
         hs = hmm_states[i - 1] if (i - 1) < len(hmm_states) else hmm_states[-1]
 
+        # Tarih eşleşmeli Borsa Endeksi (BIST 100 / S&P 500) kısa, orta ve uzun vade trend özellikleri
+        b_r5, b_r20, b_r60, b_ce50, b_ce200 = 0.0, 0.0, 0.0, 0.0, 0.0
+        if bench_lookup:
+            d_key = int(daily_bars[i].get("time", 0) // 86400)
+            b_feat = bench_lookup.get(d_key) or bench_lookup.get(d_key - 1) or bench_lookup.get(d_key + 1)
+            if b_feat is None and bench_keys_sorted:
+                # En yakın geçmiş endeks gününü bul (sıfır veri sızıntısı)
+                prior = [k for k in bench_keys_sorted if k <= d_key]
+                if prior:
+                    b_feat = bench_lookup[prior[-1]]
+            if b_feat is not None:
+                b_r5, b_r20, b_r60, b_ce50, b_ce200 = b_feat
+
+        rel_strength_20 = ret20 - b_r20
+
         rows.append([
-            ret1, ret3, ret5, ret10, ret20,
+            ret1, ret3, ret5, ret10, ret20, ret60, ret120,
             rsi / 100.0,
             (c / max(ema20[i], 1e-6)) - 1.0,
             (c / max(ema50[i], 1e-6)) - 1.0,
+            (c / max(ema200[i], 1e-6)) - 1.0,
+            (ema20[i] / max(ema50[i], 1e-6)) - 1.0,
+            (ema50[i] / max(ema200[i], 1e-6)) - 1.0,
             atr_pct,
             bb_z,
             min(vol_rel, 5.0),
             gv,
             float(hs),
-            macro_score / 100.0
+            b_r5, b_r20, b_r60, b_ce50, b_ce200,
+            rel_strength_20
         ])
     return rows
 
-def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0):
+def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmark_bars=None):
     """
     HMM + GARCH(1,1) + Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble çalıştırır.
+    Hisse ve Borsa Endeksi (BIST 100 / S&P 500) kısa, orta ve uzun vade trendlerini birlikte işler.
     """
     if not daily_bars or len(daily_bars) < 60:
         return {
@@ -260,7 +411,10 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0):
             "model_votes": {"hmm_regime": curr_regime_label}
         }
 
-    feat_rows = _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=macro_score)
+    feat_rows = _build_features_from_daily(
+        daily_bars, garch_vols, hmm_states,
+        macro_score=macro_score, benchmark_bars=benchmark_bars
+    )
     X_all = np.array(feat_rows, dtype=float)
     X_latest = X_all[-1:].copy()
 

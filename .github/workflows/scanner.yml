@@ -64,6 +64,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git checkout --orphan temp-data-branch
           git rm -rf --cached . >/dev/null 2>&1 || true
-          git add -f data/latest_analysis.json data/prediction_ledger.json
+          echo '{"git":{"deploymentEnabled":{"data":false}}}' > vercel.json
+          git add -f data/latest_analysis.json data/prediction_ledger.json vercel.json
           git commit -m "Quant ML & Market Data Update (TSİ)"
           git push origin HEAD:data --force

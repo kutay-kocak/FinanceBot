@@ -38,6 +38,7 @@ for p in (os.path.join(root_dir, "core"), root_dir):
 from core import kutay_portfolio
 
 TMP_DATA_FILE = os.path.join(tempfile.gettempdir(), "latest_analysis.json")
+DATA_BRANCH_RAW_URL = "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/latest_analysis.json"
 
 def get_best_data_file():
     candidates = [
@@ -50,6 +51,31 @@ def get_best_data_file():
         return candidates[0]
     existing.sort(key=lambda x: os.path.getmtime(x), reverse=True)
     return existing[0]
+
+def _load_freshest_base_data():
+    """Yerel/tmp dosyası ile GitHub 'data' dalını karşılaştırır; en güncel ML analizini temel alır."""
+    source_file = get_best_data_file()
+    data = None
+    if os.path.exists(source_file):
+        try:
+            with open(source_file, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            data = None
+
+    # Bulut (Vercel) veya yerel dosya eskiyse 'data' dalındaki en son ML taramasını çek
+    try:
+        req = urllib.request.Request(DATA_BRANCH_RAW_URL, headers={"User-Agent": "FinanceBot/2.0"})
+        with urllib.request.urlopen(req, timeout=4) as r:
+            rem = json.loads(r.read().decode("utf-8"))
+        if rem and rem.get("metadata"):
+            loc_sim = (data or {}).get("metadata", {}).get("last_simulation_run", "")
+            rem_sim = rem.get("metadata", {}).get("last_simulation_run", "")
+            if data is None or rem_sim > loc_sim:
+                data = rem
+    except Exception:
+        pass
+    return data
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
@@ -82,12 +108,9 @@ def fetch_fast_quote(symbol):
     return None, None
 
 def update_prices_only(refresh_news=True):
-    source_file = get_best_data_file()
-    if not os.path.exists(source_file):
+    data = _load_freshest_base_data()
+    if not data:
         return None
-
-    with open(source_file, "r", encoding="utf-8") as f:
-        data = json.load(f)
 
     now_dt = now_tsi()
     now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")

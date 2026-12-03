@@ -66,12 +66,57 @@ def _fetch_yahoo_news_fallback(symbols, limit=4):
             pass
     return items
 
-def _fetch_rss_headlines(query, fallback_symbols=None, limit=4):
+def _fetch_bloomberght_bist_fallback(limit=4):
+    """BIST ve Türkiye ekonomisi için güvenilir doğrudan Türkçe RSS yedeği (bulut sunucularda boş kalmaması için)."""
+    url = "https://www.bloomberght.com/rss"
+    items = []
+    keywords = ("borsa", "bist", "tcmb", "faiz", "enflasyon", "dolar", "hisse", "banka", "ekonomi", "sanayi", "thy", "tüpraş", "aselsan", "koç")
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=7) as r:
+            root = ET.fromstring(r.read())
+        all_parsed = []
+        for item in root.findall(".//item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "https://www.bloomberght.com").strip()
+            pub_raw = (item.findtext("pubDate") or "").strip()
+            pub_str = ""
+            if pub_raw:
+                try:
+                    dt = email.utils.parsedate_to_datetime(pub_raw).astimezone(TSI)
+                    pub_str = dt.strftime("%d.%m.%Y %H:%M TSİ")
+                except Exception:
+                    pub_str = pub_raw[:16]
+            if title:
+                entry = {
+                    "title": title,
+                    "source": "Bloomberg HT",
+                    "published_at": pub_str,
+                    "link": link
+                }
+                all_parsed.append(entry)
+                if any(kw in title.lower() for kw in keywords):
+                    items.append(entry)
+                    if len(items) >= limit:
+                        return items
+        if len(items) < limit:
+            seen = {x["title"] for x in items}
+            for e in all_parsed:
+                if e["title"] not in seen:
+                    items.append(e)
+                    seen.add(e["title"])
+                if len(items) >= limit:
+                    break
+    except Exception:
+        pass
+    return items[:limit]
+
+def _fetch_rss_headlines(query, fallback_symbols=None, limit=4, is_bist=False):
     url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
     headlines = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=4) as r:
+        with urllib.request.urlopen(req, timeout=7) as r:
             root = ET.fromstring(r.read())
             for item in root.findall(".//item"):
                 raw_title = (item.findtext("title") or "").strip()
@@ -107,6 +152,8 @@ def _fetch_rss_headlines(query, fallback_symbols=None, limit=4):
     except Exception:
         pass
 
+    if not headlines and is_bist:
+        headlines = _fetch_bloomberght_bist_fallback(limit=limit)
     if not headlines and fallback_symbols:
         headlines = _fetch_yahoo_news_fallback(fallback_symbols, limit=limit)
     return headlines
@@ -122,8 +169,8 @@ def get_market_outlook():
 
     with ThreadPoolExecutor(max_workers=10) as ex:
         q_futures = {sym: ex.submit(_fetch_macro_quote, sym) for sym in macro_symbols}
-        bist_news_fut = ex.submit(_fetch_rss_headlines, "Borsa İstanbul OR BIST 100 OR TCMB faiz", ["THYAO.IS", "TUPRS.IS", "GARAN.IS"], 4)
-        us_news_fut = ex.submit(_fetch_rss_headlines, "Fed faiz OR Wall Street OR Nasdaq OR ABD borsaları", ["SPY", "NVDA", "AVGO", "IWM"], 4)
+        bist_news_fut = ex.submit(_fetch_rss_headlines, "Borsa İstanbul OR BIST 100 OR TCMB faiz", ["THYAO.IS", "TUPRS.IS", "GARAN.IS"], 4, True)
+        us_news_fut = ex.submit(_fetch_rss_headlines, "Fed faiz OR Wall Street OR Nasdaq OR ABD borsaları", ["SPY", "NVDA", "AVGO", "IWM"], 4, False)
         evds_fut = ex.submit(data_sources.fetch_tcmb_evds_macro)
         fred_fut = ex.submit(data_sources.fetch_fred_macro)
         fh_news_fut = ex.submit(data_sources.fetch_finnhub_market_news, 2)

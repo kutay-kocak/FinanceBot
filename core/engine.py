@@ -528,7 +528,7 @@ def get_macro_and_tools_data(symbol, is_bist=False):
         }
     return data
 
-def analyze_ticker(ticker_info, is_bist=False):
+def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None):
     symbol = ticker_info["symbol"]
     display_name = ticker_info.get("display", symbol)
     name = ticker_info.get("name", symbol)
@@ -648,16 +648,46 @@ def analyze_ticker(ticker_info, is_bist=False):
     avg_macro_score = sum(tool_scores) / len(tool_scores)
 
     # ASIL TAHMİN MOTORU: HMM (Rejim) + GARCH(1,1) (Oynaklık) -> Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble
-    quant_res = quant_model.run_quant_ensemble(daily_bars, vade=vade_pref, macro_score=avg_macro_score)
+    # Hisse + Borsa Endeksi (BIST 100 / S&P 500) kısa, orta ve uzun vade trendleri birlikte işlenir
+    quant_res = quant_model.run_quant_ensemble(
+        daily_bars, vade=vade_pref, macro_score=avg_macro_score, benchmark_bars=benchmark_bars
+    )
     ml_prob = quant_res["calibrated_prob_pct"]
+
+    # Çoklu-Vade Trend Uyumu: Hisse (Kısa/Orta/Uzun) + Borsa Endeksi (BIST 100 veya S&P 500)
+    stock_trend_prof = quant_model.compute_trend_profile(daily_bars, vade=vade_pref)
+    market_trend_prof = quant_model.compute_trend_profile(benchmark_bars, vade=vade_pref) if benchmark_bars else {
+        "short_score": 50.0, "medium_score": 50.0, "long_score": 50.0, "weighted_score": 50.0,
+        "short_label": "Nötr", "medium_label": "Nötr", "long_label": "Nötr"
+    }
+    stock_trend_score = stock_trend_prof["weighted_score"]
+    market_trend_score = market_trend_prof["weighted_score"]
+    combined_trend_score = round((stock_trend_score * 0.65) + (market_trend_score * 0.35), 1)
 
     # Monte Carlo sadece geçmiş volatiliteye göre olasılık dağılımı (risk ölçümü) olarak kullanılır
     sim_comp = sim_result["target_rate"]
     f_score_pct = sec_fund["fundamental_score"] if sec_fund else ((side_tools["tool11_piotroski"]["score"] / 9.0) * 100)
 
-    # Nihai Kalibre Güven Skoru: %60 Quant ML Ensemble (LGBM+CatBoost+Ridge+HMM/GARCH) + %20 Temel/Makro (SEC/EVDS) + %20 Monte Carlo Risk Dağılımı
-    confidence = int((ml_prob * 0.60) + (((avg_macro_score + f_score_pct) / 2.0) * 0.20) + (sim_comp * 0.20))
+    # Nihai Kalibre Güven Skoru:
+    # %50 Quant ML Ensemble (EMA200, ret60/120 ve endeks trendleri dahil) + %25 Çoklu-Vade Trend Uyumu (Hisse + BIST100/S&P500)
+    # + %15 Temel/Makro (SEC/EVDS) + %10 Monte Carlo Risk Dağılımı
+    confidence = int(
+        (ml_prob * 0.50)
+        + (combined_trend_score * 0.25)
+        + (((avg_macro_score + f_score_pct) / 2.0) * 0.15)
+        + (sim_comp * 0.10)
+    )
+    # Ayı piyasasında hem hisse hem endeks düşüşteyse aşırı iyimserliği frenle
+    if stock_trend_score < 42 and market_trend_score < 45:
+        confidence = min(confidence, 64)
     confidence = max(35, min(92, confidence))
+
+    # GÜÇLÜ AL için Trend Zırhı: Düşüş trendindeki hisseye veya ayı endeksinde zayıf hisseye GÜÇLÜ AL yasak
+    trend_allows_strong_buy = (
+        stock_trend_score >= 52.0
+        and combined_trend_score >= 52.0
+        and (market_trend_score >= 42.0 or stock_trend_score >= 65.0)
+    )
     
     if sim_result["target_rate"] == 0 or len(daily_closes) < 14:
         action = "VERİ YETERSİZ / İZLE"
@@ -667,13 +697,13 @@ def analyze_ticker(ticker_info, is_bist=False):
         dip_discount_pct = 0.0
         rule_text = "Yetersiz piyasa verisi; pozisyon açılmamalıdır"
         dip_note = "Piyasa verisi tamamlanana kadar beklemede kalın."
-    elif confidence >= 80 and ml_prob >= 62 and sim_result["target_rate"] >= 55 and quant_res["hmm_regime_id"] != 2 and rsi < 65:
+    elif confidence >= 80 and ml_prob >= 62 and sim_result["target_rate"] >= 55 and quant_res["hmm_regime_id"] != 2 and rsi < 65 and trend_allows_strong_buy:
         action = "GÜÇLÜ AL"
         is_dip_entry = False
         dip_price = curr_price
         dip_discount_pct = 0.0
         rule_text = f"{entry_price} anlık seviyesinden AL, {take_profit} seviyesinde KÂR AL, {stop_loss} altına inerse ZARAR KES"
-        dip_note = "HMM+GARCH rejim uyumlu, LightGBM/CatBoost/Ridge ensemble teyitli doğrudan giriş."
+        dip_note = "HMM+GARCH rejim uyumlu, Çoklu-Vade Trend (Hisse+Endeks) ve LightGBM/CatBoost/Ridge ensemble teyitli doğrudan giriş."
     elif confidence >= 68:
         action = "AL (Düşüşü Bekle)"
         is_dip_entry = True
@@ -742,7 +772,19 @@ def analyze_ticker(ticker_info, is_bist=False):
             "ema50": ema50,
             "ema200": ema200,
             "atr": atr,
-            "trend": trend
+            "trend": trend,
+            "trend_profile": {
+                "stock_short": stock_trend_prof["short_label"],
+                "stock_medium": stock_trend_prof["medium_label"],
+                "stock_long": stock_trend_prof["long_label"],
+                "stock_trend_score": stock_trend_score,
+                "market_benchmark": "BIST 100" if is_bist else "S&P 500",
+                "market_short": market_trend_prof["short_label"],
+                "market_medium": market_trend_prof["medium_label"],
+                "market_long": market_trend_prof["long_label"],
+                "market_trend_score": market_trend_score,
+                "combined_trend_score": combined_trend_score
+            }
         },
         "quant_model": quant_res,
         "sec_fundamentals": sec_fund,
@@ -759,12 +801,19 @@ def run_full_pipeline():
     us_tickers = CORE_US_TICKERS + OPPORTUNITY_US_TICKERS
     bist_tickers = CORE_BIST_TICKERS + OPPORTUNITY_BIST_TICKERS
 
+    # BIST 100 ve S&P 500 yıllık günlük barlarını 1 kez çek (çoklu-vade endeks trendi için)
+    with ThreadPoolExecutor(max_workers=2) as b_ex:
+        bist_bench_fut = b_ex.submit(fetch_daily, "XU100.IS")
+        us_bench_fut = b_ex.submit(fetch_daily, "^GSPC")
+        bist_benchmark_bars = bist_bench_fut.result() or []
+        us_benchmark_bars = us_bench_fut.result() or []
+
     us_results = []
     bist_results = []
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        us_futs = [(t["symbol"], ex.submit(analyze_ticker, t, False)) for t in us_tickers]
-        bist_futs = [(t["display"], ex.submit(analyze_ticker, t, True)) for t in bist_tickers]
+        us_futs = [(t["symbol"], ex.submit(analyze_ticker, t, False, us_benchmark_bars)) for t in us_tickers]
+        bist_futs = [(t["display"], ex.submit(analyze_ticker, t, True, bist_benchmark_bars)) for t in bist_tickers]
 
         for sym, fut in us_futs:
             try:
