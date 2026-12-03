@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Antigravity Finans Otomasyonu - Telegram Sinyal Botu (core/telegram_notifier.py)
-Kısa vadede 'GÜÇLÜ AL' sinyali tespit edildiğinde kullanıcıya anlık Telegram bildirimi gönderir.
+Herhangi bir vadede (Kısa, Orta veya Uzun Vade) 'GÜÇLÜ AL' sinyali tespit edildiğinde kullanıcıya anlık Telegram bildirimi gönderir.
 """
 
 import os
@@ -11,6 +11,21 @@ import datetime
 import urllib.request
 import urllib.parse
 import urllib.error
+
+TSI = datetime.timezone(datetime.timedelta(hours=3))
+
+def now_tsi():
+    return datetime.datetime.now(TSI)
+
+try:
+    from core import data_sources as _ds
+    _ds.load_local_env()
+except Exception:
+    try:
+        import data_sources as _ds
+        _ds.load_local_env()
+    except Exception:
+        pass
 
 def find_data_file(filename):
     here = os.path.dirname(os.path.abspath(__file__))
@@ -128,13 +143,17 @@ def format_strong_buy_alert(item):
     if plan.get("is_dip_entry") and plan.get("wait_for_dip_price"):
         dip_note = f"\n💡 <i>Düşüş Bekleme Tavsiyesi: {curr}{plan.get('wait_for_dip_price')} tabanına çekilme izleniyor.</i>"
 
-    now_str = datetime.datetime.now().strftime("%d.%m.%Y • %H:%M")
+    now_str = now_tsi().strftime("%d.%m.%Y • %H:%M TSİ")
+    vade_group = item.get("vade_group") or "Kısa Vade"
+    rr_str = plan.get("risk_reward") or "1:1.8"
+    q = item.get("quant_model", {})
+    ml_line = f"\n🧠 <b>ML Ensemble:</b> <b>%{q.get('calibrated_prob_pct')}</b> ({q.get('hmm_regime_label', 'Aktif')})" if q.get("calibrated_prob_pct") is not None else ""
 
     msg = (
         f"🚨 <b>GÜÇLÜ AL SİNYALİ ONAYLANDI!</b> 🚨\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"📈 <b>Hisse:</b> <code>{sym}</code> ({market} • {name})\n"
-        f"⚡ <b>Strateji:</b> Kısa Vade Salınım (Swing Breakout)\n"
+        f"⚡ <b>Vade / Strateji:</b> <b>{vade_group}</b>\n"
         f"⏱️ <b>Hedef Süre:</b> <b>{target_days}</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"💰 <b>Anlık Piyasa Fiyatı:</b> <b>{curr}{curr_price}</b> ({ch_str})\n"
@@ -142,9 +161,9 @@ def format_strong_buy_alert(item):
         f"🎯 <b>Kâr Hedefi:</b> <b>{curr}{target_price}</b> (<b>+%{profit_pct}</b>)\n"
         f"🛑 <b>Zarar Kes (Stop-Loss):</b> <b>{curr}{stop_price}</b> (-%{risk_pct})\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
-        f"🛡️ <b>Model Güven Yüzdesi:</b> <b>%{confidence}</b>\n"
+        f"🛡️ <b>Model Güven Yüzdesi:</b> <b>%{confidence}</b>{ml_line}\n"
         f"🎲 <b>10.000x Monte Carlo Olasılığı:</b> <b>%{sim_win_rate}</b> ({sim_verdict})\n"
-        f"📊 <b>Risk / Ödül Oranı:</b> 1:1.8 (Korumalı Dinamik Stop)"
+        f"📊 <b>Risk / Ödül Oranı:</b> {rr_str} (Korumalı Dinamik Stop)"
         f"{dip_note}\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"⏰ <i>{now_str} • Antigravity Trade Masası</i>"
@@ -166,18 +185,32 @@ def check_and_notify_strong_buys():
     except Exception as e:
         return {"status": "error", "message": str(e)}
 
-    # Kısa vadeli fırsatlar öncelikli
+    # Tüm vadeler (Kısa, Orta ve Uzun Vade) taranır — tekilleştirilmiş liste
     hier = data.get("hierarchy", {})
-    kisa_list = hier.get("kisa_vade", [])
-    all_assets = data.get("us_market", []) + data.get("bist_market", [])
-    
-    candidates = kisa_list if kisa_list else all_assets
+    raw_candidates = (
+        list(hier.get("kisa_vade", []))
+        + list(hier.get("orta_vade", []))
+        + list(hier.get("uzun_vade", []))
+    )
+    if not raw_candidates:
+        raw_candidates = list(data.get("us_market", [])) + list(data.get("bist_market", []))
+
+    seen_keys = set()
+    candidates = []
+    for it in raw_candidates:
+        k = (it.get("symbol"), it.get("vade_group"))
+        if k not in seen_keys:
+            seen_keys.add(k)
+            candidates.append(it)
+
     sent_signals = cfg.get("sent_signals", {})
-    now = datetime.datetime.now()
+    now = now_tsi()
     alerts_sent = []
 
     for item in candidates:
         sym = item.get("symbol", "")
+        vade_group = item.get("vade_group", "Kısa Vade")
+        cooldown_key = f"{sym}|{vade_group}"
         plan = item.get("trade_plan", {})
         sim = item.get("simulation", {})
 
@@ -212,11 +245,11 @@ def check_and_notify_strong_buys():
             print(f"[Telegram Güvenlik Filtresi] {sym} kalite eşiğini aşamadı (Güven: %{conf}, Simülasyon: %{target_rate}), bildirim ENGELLENDİ.")
             continue
 
-        # 3. SPAM ÖNLEME: Son 12 saat içinde bu hisse için bildirim gönderildi mi?
-        last_sent_str = sent_signals.get(sym)
+        # 3. SPAM ÖNLEME: Son 12 saat içinde bu hisse/vade için bildirim gönderildi mi?
+        last_sent_str = sent_signals.get(cooldown_key) or sent_signals.get(sym)
         if last_sent_str:
             try:
-                last_sent = datetime.datetime.strptime(last_sent_str, "%Y-%m-%d %H:%M:%S")
+                last_sent = datetime.datetime.strptime(last_sent_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=TSI)
                 if (now - last_sent).total_seconds() < 43200:  # 12 saat soğuma süresi
                     continue
             except Exception:
@@ -228,12 +261,15 @@ def check_and_notify_strong_buys():
 
         ok, resp_msg = send_telegram_message(text)
         if ok:
-            sent_signals[sym] = now.strftime("%Y-%m-%d %H:%M:%S")
-            alerts_sent.append(sym)
-            print(f"[Telegram Bildirimi İletildi]: {sym} GÜÇLÜ AL!")
+            sent_signals[cooldown_key] = now.strftime("%Y-%m-%d %H:%M:%S")
+            alerts_sent.append(f"{sym} ({vade_group})")
+            print(f"[Telegram Bildirimi İletildi]: {sym} ({vade_group}) GÜÇLÜ AL!")
 
     cfg["sent_signals"] = sent_signals
-    save_config(cfg)
+    try:
+        save_config(cfg)
+    except Exception:
+        pass
     return {"status": "ok", "alerts_sent": alerts_sent}
 
 if __name__ == "__main__":
@@ -243,3 +279,5 @@ if __name__ == "__main__":
         "has_token": bool(cfg.get("bot_token")),
         "has_chat_id": bool(cfg.get("chat_id"))
     })
+    res = check_and_notify_strong_buys()
+    print("GÜÇLÜ AL Bildirim Kontrolü (Tüm Vadeler):", res)

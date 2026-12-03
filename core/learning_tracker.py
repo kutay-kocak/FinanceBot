@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Antigravity Finans Otomasyonu - Tahmin Doğrulama ve Kendi Kendini Geliştirme Motoru (Learning & Self-Correction Engine v4)
+Antigravity Finans Otomasyonu - Tahmin Doğrulama ve Kendi Kendini Geliştirme Motoru (Learning & Self-Correction Engine v5)
 Kurallar:
-- Bir tahmin yapıldıktan sonra en az 5 gün geçmeden doğrulama/kendini geliştirme listesine alınamaz.
-- Orta vadeli tahminler de zamanı geldiğinde (minimum 5 gün + vade gerçekleşmesi sonrası) doğrulama listesine alınır.
+- Kısa Vade Hibrit Kuralı: Aynı gün yapılan tahmin asla doğrulanmaz; takip eden işlem günlerinde fiyat önce Hedefe
+  değerse TAM İSABET, önce Stopa değerse STOP OLUNDU sayılır; ikisine de değmezse 10. takvim günü (~7 iş günü) kapanışına göre sonuçlanır.
+- Orta Vade tahminler minimum 14 gün geçtikten sonra doğrulama listesine alınır.
 - Her doğrulanmış kayıtta tahminin ne kadar zaman sonra tuttuğu/sonuçlandığı (realized_duration) açıkça gösterilir.
 - Eski kayıtların tahmin tarihleri kesinlikle bugünün tarihiyle ezilmez.
 """
@@ -12,12 +13,51 @@ import os
 import json
 import datetime
 import tempfile
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 TSI = datetime.timezone(datetime.timedelta(hours=3))
-MIN_DAYS_BEFORE_VERIFY = 5
+MIN_DAYS_BEFORE_VERIFY = 1
+SHORT_TERM_HYBRID_MAX_DAYS = 10
 MIN_DAYS_MEDIUM_TERM = 14
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 DATA_BRANCH_LEDGER_URL = "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/prediction_ledger.json"
+
+def _fetch_daily_ohlc_for_verify(raw_symbol):
+    """Hibrit doğrulama için son 1 aylık günlük high/low/close barlarını TSİ tarihleriyle çeker."""
+    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(raw_symbol)}?range=1mo&interval=1d"
+    for target_url in (url, url.replace("query2.finance.yahoo.com", "query1.finance.yahoo.com")):
+        try:
+            req = urllib.request.Request(target_url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            res = payload.get("chart", {}).get("result", [None])[0]
+            if not res:
+                continue
+            ts_list = res.get("timestamp", [])
+            q = res.get("indicators", {}).get("quote", [{}])[0]
+            highs = q.get("high", [])
+            lows = q.get("low", [])
+            closes = q.get("close", [])
+            bars = []
+            for i, ts in enumerate(ts_list):
+                c = closes[i] if i < len(closes) else None
+                h = highs[i] if i < len(highs) else None
+                l = lows[i] if i < len(lows) else None
+                if c is not None and c > 0:
+                    d_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%Y-%m-%d")
+                    bars.append({
+                        "date": d_str,
+                        "high": round(float(h or c), 2),
+                        "low": round(float(l or c), 2),
+                        "close": round(float(c), 2)
+                    })
+            if bars:
+                return bars
+        except Exception:
+            continue
+    return []
 
 def _is_buy_signal(action_str):
     """Yalnızca gerçek AL / GÜÇLÜ AL sinyallerini kabul eder; 'TUT / KÂR REALİZASYONU' içindeki 'AL' hecesini eler."""
@@ -391,7 +431,7 @@ def _is_older_than_days(date_str, min_days, ref_dt):
     return (ref_dt - dt).total_seconds() >= (min_days * 86400)
 
 def _sanitize_recent_list(recent_list, ref_dt):
-    """5 günden daha yeni hiçbir kaydı doğrulama listesinde bırakmaz; TUT/Kâr Realizasyonu hatalı kayıtlarını temizler."""
+    """Aynı gün yapılan (<1 gün) hiçbir kaydı doğrulama listesinde bırakmaz; TUT/Kâr Realizasyonu hatalı kayıtlarını temizler."""
     base_by_id = {x["id"]: x for x in BASE_RECENT_15_LEARNINGS}
     cleaned = []
     for item in recent_list:
@@ -526,19 +566,24 @@ def save_ledger(ledger):
 
 def verify_and_learn_from_history(current_results=None):
     """
-    - Geçmiş tahminleri en az 5 gün geçtikten sonra (Orta Vade için >= 14 gün veya vade olgunlaşması sonrası) doğrular.
-    - Bugün veya 5 günden kısa süre önce yapılan hiçbir tahmini kendiliğinden listeye koymaz.
+    - Kısa Vade Hibrit Kuralı: Aynı gün yapılan tahmin doğrulanmaz; 10 takvim günü (~7 iş günü) içinde
+      günlük barlarda önce Hedefe değerse TAM İSABET, önce Stopa değerse STOP OLUNDU sayılır.
+      İkisine de değmezse 10. takvim günü kapanışına göre değerlendirilir.
+    - Orta Vade tahminler minimum 14 gün geçtikten sonra doğrulanır.
     - Tahminin kaç günde hedefe ulaştığını / sonuçlandığını (realized_duration) kaydeder.
     """
     ledger = load_ledger()
     now_dt = now_tsi()
     now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
     ledger["metadata"]["last_verified"] = now_str
-    ledger["metadata"]["min_verification_days"] = MIN_DAYS_BEFORE_VERIFY
+    ledger["metadata"]["min_verification_days"] = SHORT_TERM_HYBRID_MAX_DAYS
+    ledger["metadata"]["short_term_max_days"] = SHORT_TERM_HYBRID_MAX_DAYS
+    ledger["metadata"]["medium_term_min_days"] = MIN_DAYS_MEDIUM_TERM
+    ledger["metadata"]["verification_mode"] = "Kısa Vade Hibrit (İlk Hedef/Stop Teması veya 10 Takvim Günü) • Orta Vade >= 14 Gün"
     ledger["metadata"]["total_simulation_runs"] = ledger["metadata"].get("total_simulation_runs", 0) + 1
 
     recent = _sanitize_recent_list(ledger.get("recent_15_learnings", []), now_dt)
-    pending = ledger.get("pending_predictions", [])
+    pending = [p for p in ledger.get("pending_predictions", []) if _is_buy_signal(p.get("signal_given", ""))]
 
     # 1. Mevcut canlı fiyat haritasını çıkar
     price_map = {}
@@ -574,50 +619,128 @@ def verify_and_learn_from_history(current_results=None):
                         })
                         existing_pending_keys.add(key)
 
-    # 2. Bekleyen tahminlerden yalnızca süresi dolanları (>= 5 gün Kısa Vade, >= 14 gün Orta Vade) doğrula
+    # Kısa vade hibrit doğrulama için >= 1 günlük bekleyen sembollerin günlük OHLC barlarını paralel çek
+    short_term_syms = set()
+    for p in pending:
+        p_dt = _parse_date(p.get("date", ""))
+        if p_dt and p.get("vade_type") == "Kısa Vade":
+            if int((now_dt - p_dt).total_seconds() // 86400) >= MIN_DAYS_BEFORE_VERIFY:
+                raw_s = p.get("raw_symbol") or (f"{p['symbol']}.IS" if p.get("market") == "BIST" else p["symbol"])
+                short_term_syms.add(raw_s)
+
+    ohlc_cache = {}
+    if short_term_syms:
+        with ThreadPoolExecutor(max_workers=min(8, len(short_term_syms))) as ex:
+            futs = {s: ex.submit(_fetch_daily_ohlc_for_verify, s) for s in short_term_syms}
+            for s, fut in futs.items():
+                try:
+                    ohlc_cache[s] = fut.result() or []
+                except Exception:
+                    ohlc_cache[s] = []
+
+    # 2. Bekleyen tahminleri doğrula:
+    #    - Kısa Vade: Hibrit Kural (10 takvim günü içinde ilk Hedef/Stop teması veya 10. gün kapanışı)
+    #    - Orta Vade: >= 14 takvim günü
     still_pending = []
     for p in pending:
         p_dt = _parse_date(p.get("date", ""))
         if not p_dt:
             continue
         elapsed_days = int((now_dt - p_dt).total_seconds() // 86400)
-        req_days = MIN_DAYS_MEDIUM_TERM if p.get("vade_type") == "Orta Vade" else MIN_DAYS_BEFORE_VERIFY
-
-        if elapsed_days < req_days:
-            still_pending.append(p)
-            continue
-
-        curr_p = price_map.get(p["symbol"]) or price_map.get(p.get("raw_symbol"))
-        if not curr_p:
-            still_pending.append(p)
-            continue
-
-        entry_p = p["entry_price"]
-        target_p = p["target_price"]
+        entry_p = float(p["entry_price"])
+        target_p = float(p["target_price"])
+        stop_p = float(p.get("stop_price") or round(entry_p * 0.95, 2))
         target_gain = round(((target_p - entry_p) / entry_p) * 100, 2)
-        realized_gain = round(((curr_p - entry_p) / entry_p) * 100, 2)
-        hit_rate = round((realized_gain / max(0.01, target_gain)) * 100, 1) if realized_gain > 0 else 0.0
 
-        if curr_p >= target_p:
+        resolved_price = None
+        resolved_days = elapsed_days
+        outcome_kind = None  # "target_hit", "stop_hit", "timeout"
+
+        if p.get("vade_type") == "Kısa Vade":
+            if elapsed_days < MIN_DAYS_BEFORE_VERIFY:
+                still_pending.append(p)
+                continue
+
+            raw_s = p.get("raw_symbol") or (f"{p['symbol']}.IS" if p.get("market") == "BIST" else p["symbol"])
+            bars = ohlc_cache.get(raw_s, [])
+            pred_date_str = p_dt.strftime("%Y-%m-%d")
+            cutoff_date_str = (p_dt + datetime.timedelta(days=SHORT_TERM_HYBRID_MAX_DAYS)).strftime("%Y-%m-%d")
+
+            post_bars = [b for b in bars if b["date"] > pred_date_str]
+            window_bars = [b for b in post_bars if b["date"] <= cutoff_date_str]
+
+            for b in window_bars:
+                b_date = datetime.datetime.strptime(b["date"], "%Y-%m-%d").date()
+                b_elapsed = max(1, (b_date - p_dt.date()).days)
+                hit_stop = (stop_p > 0 and b["low"] <= stop_p)
+                hit_target = (b["high"] >= target_p)
+                # Muhafazakâr kural: Aynı günlük mumda hem stop hem hedef görüldüyse önce stop kabul edilir
+                if hit_stop:
+                    resolved_price = stop_p
+                    resolved_days = b_elapsed
+                    outcome_kind = "stop_hit"
+                    break
+                if hit_target:
+                    resolved_price = target_p
+                    resolved_days = b_elapsed
+                    outcome_kind = "target_hit"
+                    break
+
+            if outcome_kind is None:
+                if elapsed_days < SHORT_TERM_HYBRID_MAX_DAYS:
+                    still_pending.append(p)
+                    continue
+                # 10 takvim günü dolduysa: 10. güne en yakın kapanış veya canlı fiyat
+                if window_bars:
+                    resolved_price = window_bars[-1]["close"]
+                else:
+                    after_cut = [b for b in post_bars if b["date"] >= cutoff_date_str]
+                    resolved_price = after_cut[0]["close"] if after_cut else (price_map.get(p["symbol"]) or price_map.get(raw_s))
+                resolved_days = SHORT_TERM_HYBRID_MAX_DAYS
+                outcome_kind = "timeout"
+        else:
+            # Orta Vade: >= 14 gün
+            if elapsed_days < MIN_DAYS_MEDIUM_TERM:
+                still_pending.append(p)
+                continue
+            resolved_price = price_map.get(p["symbol"]) or price_map.get(p.get("raw_symbol"))
+            resolved_days = elapsed_days
+            outcome_kind = "timeout"
+
+        if not resolved_price or resolved_price <= 0:
+            still_pending.append(p)
+            continue
+
+        realized_gain = round(((resolved_price - entry_p) / entry_p) * 100, 2)
+        hit_rate = round((realized_gain / max(0.01, target_gain)) * 100, 1) if realized_gain > 0 else 0.0
+        hybrid_tag = "Hibrit" if p.get("vade_type") == "Kısa Vade" else p["vade_type"]
+
+        if outcome_kind == "target_hit" or resolved_price >= target_p:
             status_type = "success"
             status_badge = "TAM İSABET"
-            hit_verdict = f"🎯 %{int(hit_rate)} HEDEFE ULAŞTI ({elapsed_days} Günde)"
-            dur_txt = f"{elapsed_days} günde hedefe ulaştı ({p['vade_type']})"
-            ledger["stats"]["target_hit_count"] = ledger["stats"].get("target_hit_count", 25) + 1
+            hit_verdict = f"🎯 %{int(max(100, hit_rate))} HEDEFE TAM İSABET ({resolved_days} Günde)"
+            dur_txt = f"{resolved_days} günde hedefe ulaştı ({hybrid_tag})"
+            ledger["stats"]["target_hit_count"] = ledger["stats"].get("target_hit_count", 0) + 1
+        elif outcome_kind == "stop_hit":
+            status_type = "danger"
+            status_badge = "STOP OLUNDU"
+            hit_verdict = f"🛑 %0 STOP TEMASI ({resolved_days} Günde)"
+            dur_txt = f"{resolved_days} günde stop temasıyla kapandı ({hybrid_tag})"
+            ledger["stats"]["stopped_out_count"] = ledger["stats"].get("stopped_out_count", 0) + 1
         elif realized_gain > 0:
             status_type = "success"
             status_badge = "KÂR ALINDI"
-            hit_verdict = f"📈 %{int(hit_rate)} POZİTİF KAPANIŞ ({elapsed_days} Günde)"
-            dur_txt = f"{elapsed_days} günde pozitif sonuçlandı ({p['vade_type']})"
-            ledger["stats"]["target_hit_count"] = ledger["stats"].get("target_hit_count", 25) + 1
+            hit_verdict = f"📈 %{int(hit_rate)} POZİTİF KAPANIŞ ({resolved_days} Günde)"
+            dur_txt = f"{resolved_days} günde pozitif sonuçlandı ({hybrid_tag})"
+            ledger["stats"]["target_hit_count"] = ledger["stats"].get("target_hit_count", 0) + 1
         else:
             status_type = "danger"
             status_badge = "STOP OLUNDU"
-            hit_verdict = f"🛑 %0 HEDEF TUTMADI ({elapsed_days} Günde)"
-            dur_txt = f"{elapsed_days} günde stop/negatif kapandı ({p['vade_type']})"
-            ledger["stats"]["stopped_out_count"] = ledger["stats"].get("stopped_out_count", 6) + 1
+            hit_verdict = f"🛑 %0 HEDEF TUTMADI ({resolved_days} Günde)"
+            dur_txt = f"{resolved_days} günde negatif kapandı ({hybrid_tag})"
+            ledger["stats"]["stopped_out_count"] = ledger["stats"].get("stopped_out_count", 0) + 1
 
-        ledger["stats"]["total_evaluated"] = ledger["stats"].get("total_evaluated", 31) + 1
+        ledger["stats"]["total_evaluated"] = ledger["stats"].get("total_evaluated", 15) + 1
         new_id = f"LOG-{ledger['stats']['total_evaluated']}"
         recent.insert(0, {
             "id": new_id,
@@ -630,7 +753,7 @@ def verify_and_learn_from_history(current_results=None):
             "entry_price": entry_p,
             "target_price": target_p,
             "target_gain_pct": target_gain,
-            "realized_price_3_7d": round(curr_p, 2),
+            "realized_price_3_7d": round(resolved_price, 2),
             "realized_gain_pct": realized_gain,
             "realized_duration": dur_txt,
             "target_hit_rate_pct": hit_rate,
