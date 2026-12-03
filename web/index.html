@@ -22066,7 +22066,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
             <div class="flex items-center gap-2">
               <span class="text-xs text-slate-400">Fırsat:</span>
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${item.action.includes('GÜÇLÜ') ? 'bg-emerald-500 text-slate-950' : (item.action.includes('AL') ? 'bg-teal-500 text-slate-950' : 'bg-amber-500 text-slate-950')}">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${(item.action.includes('TUT') || item.action.includes('REALİZASYON')) ? 'bg-rose-500 text-white' : (item.action.includes('GÜÇLÜ') ? 'bg-emerald-500 text-slate-950' : ((item.action.startsWith('AL') || item.action.includes('BEKLE & AL')) ? 'bg-teal-500 text-slate-950' : 'bg-amber-500 text-slate-950'))}">
                 ${item.action}
               </span>
               <span class="text-xs text-slate-300 font-medium">${item.vade}</span>
