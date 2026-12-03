@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-11-01",
-    "last_verified": "2026-12-03 20:42:01",
+    "last_verified": "2026-12-03 21:12:08",
     "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-    "total_simulation_runs": 742,
+    "total_simulation_runs": 746,
     "min_verification_days": 5,
     "short_term_max_days": 10,
     "medium_term_min_days": 14,
