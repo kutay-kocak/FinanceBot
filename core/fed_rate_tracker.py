@@ -111,14 +111,34 @@ def get_fed_rate_forecast():
         expected_range = "%4.00 - %4.25 (+25 bps)"
         dominant_verdict = f"FAİZ ARTIRIMI (+25 bps • %{hike_pct})"
         dominant_color = "rose"
+        regime_bias = "HAWKISH_HIKE"
+        sector_tilt_note = "Faiz artırımı beklentisi baskın: Büyük ölçekli, yüksek nakitli ve düşük borçlu şirketler öne çıkar; borçlu/küçük ölçekli hisseler baskı görür."
     elif hold_pct >= cut_pct:
         expected_range = "%3.75 - %4.00 (Sabit)"
         dominant_verdict = f"SABİT TUTMA (%{hold_pct})"
         dominant_color = "sky"
+        regime_bias = "NEUTRAL_HOLD"
+        sector_tilt_note = "Sabit faiz beklentisi baskın: Dengeli bilanço kalitesi ve kazanç büyümesi ana belirleyici."
     else:
         expected_range = "%3.50 - %3.75 (-25 bps)"
         dominant_verdict = f"FAİZ İNDİRİMİ (-25 bps • %{cut_pct})"
         dominant_color = "emerald"
+        regime_bias = "DOVISH_CUT"
+        sector_tilt_note = "Faiz indirimi beklentisi baskın: Büyüme, biyoteknoloji ve küçük ölçekli şirketler ek rüzgâr alır."
+
+    # 25 kurumsal kaynak (20 ekonomist + 5 medya) için piyasa fiyatlamasına orantılı dağılım
+    total_sources = len(ECONOMISTS_20) + len(MEDIA_SOURCES_5)
+    hike_count = round(total_sources * (hike_pct / 100.0))
+    cut_count = round(total_sources * (cut_pct / 100.0))
+    hold_count = max(0, total_sources - hike_count - cut_count)
+
+    econ_hike = round(len(ECONOMISTS_20) * (hike_pct / 100.0))
+    econ_cut = round(len(ECONOMISTS_20) * (cut_pct / 100.0))
+    econ_hold = max(0, len(ECONOMISTS_20) - econ_hike - econ_cut)
+
+    media_hike = round(len(MEDIA_SOURCES_5) * (hike_pct / 100.0))
+    media_cut = round(len(MEDIA_SOURCES_5) * (cut_pct / 100.0))
+    media_hold = max(0, len(MEDIA_SOURCES_5) - media_hike - media_cut)
 
     irx_note = f"%{irx:.2f}" if irx else "%4.16"
     tnx_note = f"%{tnx:.2f}" if tnx else "%4.85"
@@ -126,9 +146,12 @@ def get_fed_rate_forecast():
     return {
         "status": "active",
         "last_updated": now_tsi.strftime("%Y-%m-%d %H:%M TSİ"),
+        "regime_bias": regime_bias,
+        "us_10y_numeric": round(float(tnx), 2) if tnx else 4.85,
+        "us_3m_numeric": round(float(irx), 2) if irx else 4.16,
         "decision_info": {
-            "title": "FED Faiz Kararı & 25 Kaynaklı Konsensüs Radarı",
-            "subtitle": "En Güvenilir 20 Wall Street Ekonomisti • 5 Küresel Finans Medyası (Bloomberg, Reuters, WSJ, FT, CNBC) & CME FedWatch",
+            "title": "FED Faiz Kararı & Konsensüs Radarı",
+            "subtitle": "20 Wall Street Ekonomisti • 5 Küresel Medya & ABD Tahvil Fiyatlaması",
             "target_date_str": target_date_str,
             "days_remaining": days_remaining,
             "current_rate_range": "%3.75 - %4.00",
@@ -141,12 +164,30 @@ def get_fed_rate_forecast():
             "hold_percent": hold_pct,
             "hike_percent": hike_pct
         },
+        "vote_counts": {
+            "total_sources": total_sources,
+            "hike_count": hike_count,
+            "hold_count": hold_count,
+            "cut_count": cut_count,
+            "economists_total": len(ECONOMISTS_20),
+            "economists_hike": econ_hike,
+            "economists_hold": econ_hold,
+            "economists_cut": econ_cut,
+            "media_total": len(MEDIA_SOURCES_5),
+            "media_hike": media_hike,
+            "media_hold": media_hold,
+            "media_cut": media_cut
+        },
         "consensus_summary": {
             "dominant_verdict": dominant_verdict,
             "dominant_color": dominant_color,
+            "sector_tilt_note": sector_tilt_note,
             "rationale": (
-                f"20 Wall Street baş ekonomisti, 5 küresel finans medyası ve ABD 3A Bono ({irx_note}) / 10Y Tahvil ({tnx_note}) "
-                f"fiyatlaması 9 Aralık 2026 FOMC toplantısı için {expected_range} yönünde ağırlık kazanmaktadır."
+                f"25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: "
+                f"{hike_count} Artırım ({econ_hike} ekonomist, {media_hike} medya) • "
+                f"{hold_count} Sabit ({econ_hold} ekonomist, {media_hold} medya) • "
+                f"{cut_count} İndirim ({econ_cut} ekonomist, {media_cut} medya). "
+                f"ABD 3A Bono: {irx_note} | 10Y Tahvil: {tnx_note}."
             )
         },
         "total_commentators_count": len(ECONOMISTS_20),

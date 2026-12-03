@@ -21,15 +21,37 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if os.pat
 SEC_USER_AGENT = "FinanceBotResearch/2.0 (kutay1kocak@gmail.com)"
 WEB_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
-# Resmi SEC EDGAR CIK Numaraları (ABD Hisseleri)
+# Resmi SEC EDGAR CIK Numaraları (Doğrulanmış 29 ABD Hissesi)
 SEC_CIK_MAP = {
     "NVDA": "0001045810",
     "AVGO": "0001730168",
-    "AAPL": "0000320193",
-    "MSFT": "0000789019",
-    "AMD":  "0000002488",
-    "PLTR": "0001321655",
     "TSM":  "0001046179",
+    "AMD":  "0000002488",
+    "AEP":  "0000004904",
+    "ASML": "0000937966",
+    "VIAV": "0000912093",
+    "AAPL": "0000320193",
+    "PLTR": "0001321655",
+    "MSFT": "0000789019",
+    "AMZN": "0001018724",
+    "META": "0001326801",
+    "GOOGL": "0001652044",
+    "CRWD": "0001535527",
+    "PANW": "0001327567",
+    "MU":   "0000723125",
+    "ANET": "0001596532",
+    "MRVL": "0001835632",
+    "LLY":  "0000059478",
+    "UNH":  "0000731766",
+    "VRT":  "0001674101",
+    "GEV":  "0001996810",
+    "CEG":  "0001868275",
+    "ETN":  "0001551182",
+    "UBER": "0001543151",
+    "NOW":  "0001373715",
+    "ORCL": "0001341439",
+    "INTU": "0000896878",
+    "MPWR": "0001280452",
 }
 
 def load_local_env():
@@ -283,7 +305,7 @@ def fetch_kap_disclosures(limit=4):
     items = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
-        with urllib.request.urlopen(req, timeout=4) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             root = ET.fromstring(resp.read())
         for it in root.findall(".//item")[:limit]:
             title = (it.findtext("title") or "").strip()
@@ -299,3 +321,184 @@ def fetch_kap_disclosures(limit=4):
     except Exception:
         pass
     return items
+
+# ---------------------------------------------------------------------------
+# 6. HİSSE BAZLI HABER AKIŞI & FİNANSAL DUYGU (SENTIMENT) ANALİZİ (BIST + US)
+# ---------------------------------------------------------------------------
+_POS_WORDS = (
+    "rekor", "yükseliş", "yükseldi", "artırdı", "artış", "al tavsiyesi", "hedef fiyat yüksel",
+    "büyüme", "kâr art", "temettü", "sözleşme", "ihale", "anlaşma", "geri alım", "güçlü bilanço",
+    "beat", "upgrade", "raises", "raise", "outperform", "overweight", "buy", "bullish", "surge",
+    "rally", "record", "strong", "growth", "profit", "contract", "approval", "top pick", "upside",
+    "expands", "breakout", "gains", "soars", "boost", "positive"
+)
+_NEG_WORDS = (
+    "düşüş", "düştü", "zarar", "geriledi", "sat tavsiyesi", "hedef fiyat düş", "daralma",
+    "soruşturma", "ceza", "dava", "iflas", "risk", "baskı", "satış baskısı", "zayıf bilanço",
+    "downgrade", "cut", "cuts", "miss", "misses", "lawsuit", "probe", "investigation", "weak",
+    "sell", "underperform", "bearish", "slump", "drop", "plunge", "warning", "recall", "tariff",
+    "decline", "loss", "delay", "shortfall", "grilled", "scrutiny", "headwind"
+)
+
+def score_headlines_sentiment(headlines):
+    """Haber başlıklarından 0-100 arası (50=Nötr) finansal duygu skoru üretir."""
+    if not headlines:
+        return 50.0, "Nötr (Veri Yok)"
+    pos_hits = 0
+    neg_hits = 0
+    for h in headlines:
+        txt = (h.get("title") or "").lower()
+        p_match = sum(1 for w in _POS_WORDS if w in txt)
+        n_match = sum(1 for w in _NEG_WORDS if w in txt)
+        pos_hits += min(p_match, 3)
+        neg_hits += min(n_match, 3)
+    raw = 50.0 + (pos_hits - neg_hits) * 6.5
+    score = round(max(20.0, min(85.0, raw)), 1)
+    if score >= 60.0:
+        label = "Pozitif"
+    elif score <= 40.0:
+        label = "Negatif"
+    else:
+        label = "Nötr"
+    return score, label
+
+def _fetch_finnhub_company_news(symbol, limit=3):
+    api_key = os.environ.get("FINNHUB_API_KEY", "").strip()
+    if not api_key or ".IS" in symbol:
+        return []
+    end_d = datetime.datetime.now(TSI).date()
+    start_d = end_d - datetime.timedelta(days=10)
+    url = (
+        f"https://finnhub.io/api/v1/company-news?symbol={urllib.parse.quote(symbol)}"
+        f"&from={start_d.isoformat()}&to={end_d.isoformat()}&token={urllib.parse.quote(api_key)}"
+    )
+    items = []
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            arr = json.loads(resp.read().decode("utf-8"))
+        for n in arr[:limit]:
+            title = (n.get("headline") or "").strip()
+            if not title:
+                continue
+            ts = n.get("datetime")
+            pub_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%d.%m %H:%M TSİ") if ts else ""
+            items.append({
+                "title": title,
+                "source": n.get("source") or "Finnhub",
+                "published_at": pub_str,
+                "link": n.get("url") or "#"
+            })
+    except Exception:
+        pass
+    return items
+
+def _fetch_yahoo_ticker_news(symbol, limit=3):
+    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(symbol)}&quotesCount=0&newsCount={limit + 2}"
+    items = []
+    seen = set()
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            arr = json.loads(resp.read().decode("utf-8")).get("news", [])
+        for n in arr:
+            title = (n.get("title") or "").strip()
+            if not title or title in seen:
+                continue
+            seen.add(title)
+            ts = n.get("providerPublishTime")
+            pub_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%d.%m %H:%M TSİ") if ts else ""
+            items.append({
+                "title": title,
+                "source": n.get("publisher") or "Yahoo Finance",
+                "published_at": pub_str,
+                "link": n.get("link") or "#"
+            })
+            if len(items) >= limit:
+                break
+    except Exception:
+        pass
+    return items
+
+def _fetch_google_stock_rss(query, is_bist=False, limit=3):
+    if is_bist:
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
+    else:
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=en-US&gl=US&ceid=US:en"
+    items = []
+    seen = set()
+    try:
+        import email.utils
+        req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            root = ET.fromstring(resp.read())
+        for it in root.findall(".//item"):
+            raw_title = (it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "#").strip()
+            pub_raw = (it.findtext("pubDate") or "").strip()
+            src_el = it.find("source")
+            src = src_el.text.strip() if (src_el is not None and src_el.text) else ""
+            title = raw_title
+            if " - " in raw_title:
+                parts = raw_title.rsplit(" - ", 1)
+                title = parts[0].strip()
+                if not src:
+                    src = parts[1].strip()
+            if not title or title in seen:
+                continue
+            seen.add(title)
+            pub_str = ""
+            if pub_raw:
+                try:
+                    dt = email.utils.parsedate_to_datetime(pub_raw).astimezone(TSI)
+                    pub_str = dt.strftime("%d.%m %H:%M TSİ")
+                except Exception:
+                    pub_str = pub_raw[:16]
+            items.append({
+                "title": title,
+                "source": src or ("BIST Haber" if is_bist else "US Market News"),
+                "published_at": pub_str,
+                "link": link
+            })
+            if len(items) >= limit:
+                break
+    except Exception:
+        pass
+    return items
+
+def fetch_stock_news_and_sentiment(symbol, company_name="", is_bist=False, limit=3):
+    """
+    Hisse bazlı son haberleri (BIST: Google News TR; US: Finnhub + Yahoo + Google News US) çeker
+    ve 0-100 arası finansal duygu (sentiment) skoru döndürür.
+    """
+    clean_sym = symbol.replace(".IS", "").upper()
+    headlines = []
+    seen = set()
+
+    def _add(rows):
+        for r in rows:
+            t = (r.get("title") or "").strip()
+            if t and t not in seen:
+                seen.add(t)
+                headlines.append(r)
+
+    if is_bist:
+        short_name = company_name.split()[0] if company_name else clean_sym
+        q = f'{clean_sym} OR "{short_name}" hisse OR bilanço OR hedef fiyat'
+        _add(_fetch_google_stock_rss(q, is_bist=True, limit=limit))
+    else:
+        _add(_fetch_finnhub_company_news(clean_sym, limit=limit))
+        if len(headlines) < limit:
+            _add(_fetch_yahoo_ticker_news(clean_sym, limit=limit))
+        if len(headlines) < limit:
+            q = f'{clean_sym} stock OR analyst OR earnings'
+            _add(_fetch_google_stock_rss(q, is_bist=False, limit=limit))
+
+    top_news = headlines[:limit]
+    score, label = score_headlines_sentiment(top_news)
+    return {
+        "news": top_news,
+        "sentiment_score": score,
+        "sentiment_label": label,
+        "headline_count": len(top_news)
+    }

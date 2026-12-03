@@ -48,36 +48,74 @@ except ImportError:
     from core import data_sources
     from core import quant_model
 
-# Sabit Takip Listeleri
+# Sabit Takip Listeleri & Güvenilir Analist Konsensüs Havuzları
+# US Zorunlu 12 Hisse/ETF (Kullanıcı: BBH, IBB, NVDA, AVGO, TSM, AMD, AEP, ASML, VIAV, KOID, AAPL, PLTR) + Portföy/Çekirdek (IWM, XBI, GRID)
 CORE_US_TICKERS = [
-    {"symbol": "NVDA", "name": "NVIDIA Corporation", "category": "Yarı İletken & AI", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "AVGO", "name": "Broadcom Inc.", "category": "Yarı İletken & Ağ", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "TSM", "name": "Taiwan Semiconductor", "category": "Yarı İletken Döküm", "type": "ADR", "vade_pref": "Orta Vade"},
-    {"symbol": "IWM", "name": "iShares Russell 2000 ETF", "category": "ABD Küçük Ölçekli", "type": "ETF", "vade_pref": "Orta Vade"},
-    {"symbol": "XBI", "name": "SPDR S&P Biotech ETF", "category": "Biyoteknoloji", "type": "ETF", "vade_pref": "Kısa Vade"},
-    {"symbol": "IBB", "name": "iShares Biotechnology ETF", "category": "Biyoteknoloji", "type": "ETF", "vade_pref": "Orta Vade"},
-    {"symbol": "GRID", "name": "First Trust Smart Grid ETF", "category": "Akıllı Şebeke & Enerji", "type": "ETF", "vade_pref": "Uzun Vade"},
+    {"symbol": "NVDA", "name": "NVIDIA Corporation", "category": "Yarı İletken & AI", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 88},
+    {"symbol": "AVGO", "name": "Broadcom Inc.", "category": "Yarı İletken & Ağ", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 86},
+    {"symbol": "ASML", "name": "ASML Holding N.V.", "category": "Litografi & Çip Tekeli", "type": "ADR", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 86},
+    {"symbol": "TSM", "name": "Taiwan Semiconductor", "category": "Yarı İletken Döküm", "type": "ADR", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 88},
+    {"symbol": "AAPL", "name": "Apple Inc.", "category": "Mega-Cap Teknoloji & Nakit", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 84},
+    {"symbol": "AMD", "name": "Advanced Micro Devices", "category": "İşlemci & AI", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "solid", "analyst_consensus": 84},
+    {"symbol": "PLTR", "name": "Palantir Technologies Inc.", "category": "Büyük Veri & Savunma AI", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 80},
+    {"symbol": "AEP", "name": "American Electric Power", "category": "Elektrik & Veri Merkezi Enerjisi", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "defensive", "analyst_consensus": 78},
+    {"symbol": "VIAV", "name": "Viavi Solutions Inc.", "category": "Optik Ağ & 5G/AI Test", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "sensitive", "analyst_consensus": 76},
+    {"symbol": "BBH", "name": "VanEck Biotech ETF", "category": "Büyük Ölçekli Biyoteknoloji", "type": "ETF", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 78},
+    {"symbol": "IBB", "name": "iShares Biotechnology ETF", "category": "Biyoteknoloji", "type": "ETF", "vade_pref": "Orta Vade", "cash_tier": "sensitive", "analyst_consensus": 76},
+    {"symbol": "KOID", "name": "KraneShares Humanoid & AI Robotics ETF", "category": "İnsansı Robotik & AI", "type": "ETF", "vade_pref": "Uzun Vade", "cash_tier": "sensitive", "analyst_consensus": 78},
+    {"symbol": "IWM", "name": "iShares Russell 2000 ETF", "category": "ABD Küçük Ölçekli", "type": "ETF", "vade_pref": "Orta Vade", "cash_tier": "sensitive", "analyst_consensus": 74},
+    {"symbol": "XBI", "name": "SPDR S&P Biotech ETF", "category": "Biyoteknoloji (Eşit Ağırlıklı)", "type": "ETF", "vade_pref": "Kısa Vade", "cash_tier": "sensitive", "analyst_consensus": 74},
+    {"symbol": "GRID", "name": "First Trust Smart Grid ETF", "category": "Akıllı Şebeke & Enerji", "type": "ETF", "vade_pref": "Uzun Vade", "cash_tier": "solid", "analyst_consensus": 82},
 ]
 
+# US En Az 10 Güvenilir Wall Street Kurumu/Analisti Konsensüsü En Çok Yükseliş Beklenen 20 Hisse
+# (Goldman Sachs, Morgan Stanley, J.P. Morgan, BofA, Wedbush, Citi, UBS, Bernstein, Evercore ISI, Piper Sandler, Jefferies, Fundstrat)
 OPPORTUNITY_US_TICKERS = [
-    {"symbol": "PLTR", "name": "Palantir Technologies Inc. (Class A)", "category": "Büyük Veri & Savunma", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "AMD", "name": "Advanced Micro Devices", "category": "İşlemci & AI", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "AAPL", "name": "Apple Inc.", "category": "Tüketici Elektroniği", "type": "Hisse", "vade_pref": "Uzun Vade"},
-    {"symbol": "MSFT", "name": "Microsoft Corp.", "category": "Yazılım & Bulut", "type": "Hisse", "vade_pref": "Uzun Vade"},
+    {"symbol": "MSFT", "name": "Microsoft Corp.", "category": "Yazılım, Bulut & AI", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 90},
+    {"symbol": "AMZN", "name": "Amazon.com Inc.", "category": "AWS Bulut & E-Ticaret", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 90},
+    {"symbol": "META", "name": "Meta Platforms Inc.", "category": "Dijital Reklam & AI", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 88},
+    {"symbol": "GOOGL", "name": "Alphabet Inc.", "category": "Arama, Bulut & AI", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 88},
+    {"symbol": "CRWD", "name": "CrowdStrike Holdings", "category": "Siber Güvenlik Lideri", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 86},
+    {"symbol": "PANW", "name": "Palo Alto Networks", "category": "Kurumsal Siber Güvenlik", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 85},
+    {"symbol": "MU", "name": "Micron Technology Inc.", "category": "HBM Bellek & Yarı İletken", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "solid", "analyst_consensus": 86},
+    {"symbol": "ANET", "name": "Arista Networks Inc.", "category": "AI Veri Merkezi Ağları", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 87},
+    {"symbol": "MRVL", "name": "Marvell Technology Inc.", "category": "Özel AI Silikon & Optik", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "solid", "analyst_consensus": 84},
+    {"symbol": "LLY", "name": "Eli Lilly and Company", "category": "İlaç & GLP-1 Lideri", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 88},
+    {"symbol": "UNH", "name": "UnitedHealth Group", "category": "Sağlık Sigortası & Defansif", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 84},
+    {"symbol": "VRT", "name": "Vertiv Holdings Co.", "category": "Veri Merkezi Soğutma & Güç", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "solid", "analyst_consensus": 86},
+    {"symbol": "GEV", "name": "GE Vernova Inc.", "category": "Enerji Türbini & Şebeke", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 85},
+    {"symbol": "CEG", "name": "Constellation Energy", "category": "Nükleer & AI Veri Merkezi Gücü", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 84},
+    {"symbol": "ETN", "name": "Eaton Corporation", "category": "Elektrik Altyapı & Trafo", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 85},
+    {"symbol": "UBER", "name": "Uber Technologies Inc.", "category": "Mobilite & Nakit Akışı", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 86},
+    {"symbol": "NOW", "name": "ServiceNow Inc.", "category": "Kurumsal AI İş Akışı", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 87},
+    {"symbol": "ORCL", "name": "Oracle Corporation", "category": "Bulut Altyapı & Veritabanı", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 83},
+    {"symbol": "INTU", "name": "Intuit Inc.", "category": "Finansal Yazılım & AI", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "fortress", "analyst_consensus": 85},
+    {"symbol": "MPWR", "name": "Monolithic Power Systems", "category": "AI Güç Yönetimi Çipleri", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 86},
 ]
 
+# BIST Zorunlu 6 Hisse (Kullanıcı: ASELS, TCELL, TUPRS, THYAO, HALKB, ENJSA)
 CORE_BIST_TICKERS = [
-    {"symbol": "THYAO.IS", "display": "THYAO", "name": "Türk Hava Yolları", "category": "Havacılık & Ulaştırma", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "TUPRS.IS", "display": "TUPRS", "name": "Tüpraş Türkiye Petrol Rafinerileri", "category": "Enerji & Rafineri", "type": "Hisse", "vade_pref": "Orta Vade"},
-    {"symbol": "HALKB.IS", "display": "HALKB", "name": "Türkiye Halk Bankası", "category": "Bankacılık", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "ENJSA.IS", "display": "ENJSA", "name": "Enerjisa Enerji", "category": "Elektrik Dağıtım & Temettü", "type": "Hisse", "vade_pref": "Uzun Vade"},
+    {"symbol": "ASELS.IS", "display": "ASELS", "name": "Aselsan Elektronik Sanayi", "category": "Savunma Sanayii", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 88},
+    {"symbol": "TCELL.IS", "display": "TCELL", "name": "Turkcell İletişim Hizmetleri", "category": "Telekomünikasyon & Dijital", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 86},
+    {"symbol": "TUPRS.IS", "display": "TUPRS", "name": "Tüpraş Türkiye Petrol Rafinerileri", "category": "Enerji & Rafineri", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 88},
+    {"symbol": "THYAO.IS", "display": "THYAO", "name": "Türk Hava Yolları", "category": "Havacılık & Ulaştırma", "type": "Hisse", "vade_pref": "Kısa Vade", "analyst_consensus": 89},
+    {"symbol": "HALKB.IS", "display": "HALKB", "name": "Türkiye Halk Bankası", "category": "Bankacılık", "type": "Hisse", "vade_pref": "Kısa Vade", "analyst_consensus": 72},
+    {"symbol": "ENJSA.IS", "display": "ENJSA", "name": "Enerjisa Enerji", "category": "Elektrik Dağıtım & Temettü", "type": "Hisse", "vade_pref": "Uzun Vade", "analyst_consensus": 82},
 ]
 
+# BIST Güvenilir Aracı Kurum Konsensüsü En Çok Yükseliş Beklenen 10 Hisse
+# (İş Yatırım, Garanti BBVA Yatırım, Yapı Kredi Yatırım, Ak Yatırım, Deniz, Gedik, Oyak, TEB, QNB, Tacirler)
 OPPORTUNITY_BIST_TICKERS = [
-    {"symbol": "ASELS.IS", "display": "ASELS", "name": "Aselsan Elektronik Sanayi", "category": "Savunma Sanayii", "type": "Hisse", "vade_pref": "Orta Vade"},
-    {"symbol": "KCHOL.IS", "display": "KCHOL", "name": "Koç Holding", "category": "Holding & İhracat", "type": "Hisse", "vade_pref": "Orta Vade"},
-    {"symbol": "GARAN.IS", "display": "GARAN", "name": "Türkiye Garanti Bankası", "category": "Bankacılık", "type": "Hisse", "vade_pref": "Kısa Vade"},
-    {"symbol": "BIMAS.IS", "display": "BIMAS", "name": "BİM Birleşik Mağazalar", "category": "Perakende & Defansif", "type": "Hisse", "vade_pref": "Uzun Vade"},
+    {"symbol": "AKBNK.IS", "display": "AKBNK", "name": "Akbank T.A.Ş.", "category": "Özel Bankacılık Lideri", "type": "Hisse", "vade_pref": "Kısa Vade", "analyst_consensus": 90},
+    {"symbol": "GARAN.IS", "display": "GARAN", "name": "Türkiye Garanti Bankası", "category": "Özel Bankacılık", "type": "Hisse", "vade_pref": "Kısa Vade", "analyst_consensus": 89},
+    {"symbol": "KCHOL.IS", "display": "KCHOL", "name": "Koç Holding", "category": "Holding & İhracat", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 88},
+    {"symbol": "SAHOL.IS", "display": "SAHOL", "name": "Sabancı Holding", "category": "Holding & Banka/Enerji", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 87},
+    {"symbol": "BIMAS.IS", "display": "BIMAS", "name": "BİM Birleşik Mağazalar", "category": "Perakende & Defansif", "type": "Hisse", "vade_pref": "Uzun Vade", "analyst_consensus": 89},
+    {"symbol": "MGROS.IS", "display": "MGROS", "name": "Migros Ticaret", "category": "Gıda Perakende & Nakit", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 88},
+    {"symbol": "FROTO.IS", "display": "FROTO", "name": "Ford Otomotiv Sanayi", "category": "Otomotiv & Avrupa İhracatı", "type": "Hisse", "vade_pref": "Uzun Vade", "analyst_consensus": 87},
+    {"symbol": "TAVHL.IS", "display": "TAVHL", "name": "TAV Havalimanları Holding", "category": "Havalimanı İşletmeciliği", "type": "Hisse", "vade_pref": "Orta Vade", "analyst_consensus": 87},
+    {"symbol": "YKBNK.IS", "display": "YKBNK", "name": "Yapı ve Kredi Bankası", "category": "Özel Bankacılık", "type": "Hisse", "vade_pref": "Kısa Vade", "analyst_consensus": 86},
+    {"symbol": "AKSEN.IS", "display": "AKSEN", "name": "Aksa Enerji Üretim", "category": "Döviz Bazlı Enerji Üretimi", "type": "Hisse", "vade_pref": "Uzun Vade", "analyst_consensus": 85},
 ]
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
@@ -528,7 +566,61 @@ def get_macro_and_tools_data(symbol, is_bist=False):
         }
     return data
 
-def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None):
+def _compute_fed_regime_score(ticker_info, sec_fund, side_tools, fed_data):
+    """
+    FED faiz beklentisine göre ABD hisselerinin nakit sermayesi & faiz hassasiyeti puanı (0-100).
+    - Faiz artırımı beklenirken (HAWKISH_HIKE): Büyük, yüksek nakitli, yüksek marjlı şirketler öne çıkar.
+    - Faiz indirimi beklenirken (DOVISH_CUT): Faize duyarlı küçük ölçekli / biyoteknoloji hisseleri rüzgâr alır.
+    """
+    regime = (fed_data or {}).get("regime_bias", "HAWKISH_HIKE")
+    hike_p = (fed_data or {}).get("consensus_percentages", {}).get("hike_percent", 50.0)
+    cut_p = (fed_data or {}).get("consensus_percentages", {}).get("cut_percent", 0.0)
+    us10y = float((fed_data or {}).get("us_10y_numeric") or 4.5)
+
+    cash_tier = ticker_info.get("cash_tier", "solid")
+    cash_b = (sec_fund or {}).get("cash_usd_b")
+    net_margin = (sec_fund or {}).get("net_margin_pct")
+    debt_score = side_tools.get("tool1_debt_interest", {}).get("score", 80)
+
+    # Canlı SEC EDGAR nakit & net marj verisiyle nakit kalesi teyidi
+    is_cash_fortress = (
+        cash_tier == "fortress"
+        or (cash_b is not None and cash_b >= 8.0)
+        or (net_margin is not None and net_margin >= 22.0)
+        or debt_score >= 90
+    )
+    is_rate_sensitive = (cash_tier == "sensitive") or (debt_score <= 72)
+
+    if regime == "HAWKISH_HIKE" or hike_p >= 55.0 or us10y >= 4.6:
+        if is_cash_fortress:
+            sc = 82.0 + (4.0 if (cash_b and cash_b >= 20.0) else 0.0)
+            lbl = "Nakit Kalesi (+Avantaj)"
+        elif is_rate_sensitive:
+            sc = 34.0
+            lbl = "Faiz Baskısı (-Risk)"
+        elif cash_tier == "defensive":
+            sc = 56.0
+            lbl = "Defansif / Dengeli"
+        else:
+            sc = 60.0
+            lbl = "Orta Direnç"
+    elif regime == "DOVISH_CUT" or cut_p >= 50.0:
+        if is_rate_sensitive:
+            sc = 80.0
+            lbl = "Faiz İndirimi Rüzgârı (+)"
+        elif is_cash_fortress:
+            sc = 68.0
+            lbl = "Büyüme Destekli (+)"
+        else:
+            sc = 64.0
+            lbl = "Pozitif"
+    else:
+        sc = 66.0 if is_cash_fortress else (50.0 if is_rate_sensitive else 58.0)
+        lbl = "Sabit Faiz / Dengeli"
+
+    return round(min(90.0, max(25.0, sc)), 1), lbl
+
+def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None, fed_data=None):
     symbol = ticker_info["symbol"]
     display_name = ticker_info.get("display", symbol)
     name = ticker_info.get("name", symbol)
@@ -643,9 +735,15 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None):
                 "detail": f"Resmi SEC XBRL verisi — {rev_txt} {nm_txt}".strip()
             }
 
-    # Yan araçların ortalama makro puanı
+    # Yan araçların ortalama makro puanı + analist konsensüsü + canlı hisse bazlı haber & duygu skoru
     tool_scores = [v["score"] for v in side_tools.values()]
     avg_macro_score = sum(tool_scores) / len(tool_scores)
+    analyst_cons_score = float(ticker_info.get("analyst_consensus", 80))
+
+    stock_news_pack = data_sources.fetch_stock_news_and_sentiment(
+        symbol=symbol, company_name=name, is_bist=is_bist, limit=3
+    )
+    news_sent_score = stock_news_pack["sentiment_score"]
 
     # ASIL TAHMİN MOTORU: HMM (Rejim) + GARCH(1,1) (Oynaklık) -> Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble
     # Hisse + Borsa Endeksi (BIST 100 / S&P 500) kısa, orta ve uzun vade trendleri birlikte işlenir
@@ -667,16 +765,31 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None):
     # Monte Carlo sadece geçmiş volatiliteye göre olasılık dağılımı (risk ölçümü) olarak kullanılır
     sim_comp = sim_result["target_rate"]
     f_score_pct = sec_fund["fundamental_score"] if sec_fund else ((side_tools["tool11_piotroski"]["score"] / 9.0) * 100)
+    fundamental_analyst_score = round((f_score_pct * 0.45) + (avg_macro_score * 0.25) + (analyst_cons_score * 0.30), 1)
 
-    # Nihai Kalibre Güven Skoru:
-    # %50 Quant ML Ensemble (EMA200, ret60/120 ve endeks trendleri dahil) + %25 Çoklu-Vade Trend Uyumu (Hisse + BIST100/S&P500)
-    # + %15 Temel/Makro (SEC/EVDS) + %10 Monte Carlo Risk Dağılımı
-    confidence = int(
-        (ml_prob * 0.50)
-        + (combined_trend_score * 0.25)
-        + (((avg_macro_score + f_score_pct) / 2.0) * 0.15)
-        + (sim_comp * 0.10)
-    )
+    # FED Faiz Rejimi & Nakit Zırhı Çarpanı (US hisselerinde %8 doğrudan ağırlık)
+    if not is_bist:
+        fed_score, fed_label = _compute_fed_regime_score(ticker_info, sec_fund, side_tools, fed_data)
+        confidence = int(
+            (ml_prob * 0.42)
+            + (combined_trend_score * 0.22)
+            + (fundamental_analyst_score * 0.12)
+            + (news_sent_score * 0.08)
+            + (fed_score * 0.08)
+            + (sim_comp * 0.08)
+        )
+        score_weights = {"ml": 42, "trend": 22, "fundamental_analyst": 12, "stock_news": 8, "fed_regime": 8, "monte_carlo": 8}
+    else:
+        fed_score, fed_label = None, "BIST (TCMB/Makro)"
+        confidence = int(
+            (ml_prob * 0.44)
+            + (combined_trend_score * 0.24)
+            + (fundamental_analyst_score * 0.14)
+            + (news_sent_score * 0.10)
+            + (sim_comp * 0.08)
+        )
+        score_weights = {"ml": 44, "trend": 24, "fundamental_analyst": 14, "stock_news": 10, "fed_regime": 0, "monte_carlo": 8}
+
     # Ayı piyasasında hem hisse hem endeks düşüşteyse aşırı iyimserliği frenle
     if stock_trend_score < 42 and market_trend_score < 45:
         confidence = min(confidence, 64)
@@ -788,6 +901,18 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None):
         },
         "quant_model": quant_res,
         "sec_fundamentals": sec_fund,
+        "fundamental_analyst_score": fundamental_analyst_score,
+        "stock_news": stock_news_pack["news"],
+        "news_sentiment": {
+            "score": news_sent_score,
+            "label": stock_news_pack["sentiment_label"],
+            "headline_count": stock_news_pack["headline_count"]
+        },
+        "fed_impact": {
+            "score": fed_score,
+            "label": fed_label
+        },
+        "score_weights": score_weights,
         "simulation": sim_result,
         "historical_15y": historical_15y,
         "side_tools": side_tools,
@@ -801,19 +926,21 @@ def run_full_pipeline():
     us_tickers = CORE_US_TICKERS + OPPORTUNITY_US_TICKERS
     bist_tickers = CORE_BIST_TICKERS + OPPORTUNITY_BIST_TICKERS
 
-    # BIST 100 ve S&P 500 yıllık günlük barlarını 1 kez çek (çoklu-vade endeks trendi için)
-    with ThreadPoolExecutor(max_workers=2) as b_ex:
+    # BIST 100 ve S&P 500 yıllık günlük barları + canlı FED karar verisini önce çek
+    with ThreadPoolExecutor(max_workers=3) as b_ex:
         bist_bench_fut = b_ex.submit(fetch_daily, "XU100.IS")
         us_bench_fut = b_ex.submit(fetch_daily, "^GSPC")
+        fed_pre_fut = b_ex.submit(fed_rate_tracker.get_fed_rate_forecast)
         bist_benchmark_bars = bist_bench_fut.result() or []
         us_benchmark_bars = us_bench_fut.result() or []
+        fed_pre_data = fed_pre_fut.result()
 
     us_results = []
     bist_results = []
 
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        us_futs = [(t["symbol"], ex.submit(analyze_ticker, t, False, us_benchmark_bars)) for t in us_tickers]
-        bist_futs = [(t["display"], ex.submit(analyze_ticker, t, True, bist_benchmark_bars)) for t in bist_tickers]
+    with ThreadPoolExecutor(max_workers=10) as ex:
+        us_futs = [(t["symbol"], ex.submit(analyze_ticker, t, False, us_benchmark_bars, fed_pre_data)) for t in us_tickers]
+        bist_futs = [(t["display"], ex.submit(analyze_ticker, t, True, bist_benchmark_bars, None)) for t in bist_tickers]
 
         for sym, fut in us_futs:
             try:

@@ -92,7 +92,7 @@ def fetch_fast_quote(symbol):
     url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1d&interval=5m"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=4) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             meta = data["chart"]["result"][0]["meta"]
             curr_price = meta.get("regularMarketPrice")

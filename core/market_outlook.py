@@ -18,9 +18,11 @@ from concurrent.futures import ThreadPoolExecutor
 try:
     from core import fed_rate_tracker
     from core import data_sources
+    from core import quant_model
 except ImportError:
     import fed_rate_tracker
     import data_sources
+    import quant_model
 
 TSI = datetime.timezone(datetime.timedelta(hours=3))
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
@@ -29,7 +31,7 @@ def _fetch_macro_quote(symbol):
     url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1d&interval=5m"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=4) as r:
+        with urllib.request.urlopen(req, timeout=8) as r:
             meta = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]["meta"]
             p = meta.get("regularMarketPrice")
             pc = meta.get("chartPreviousClose")
@@ -37,6 +39,56 @@ def _fetch_macro_quote(symbol):
             return round(p, 2) if p else None, ch
     except Exception:
         return None, 0.0
+
+def _fetch_index_daily_bars(symbol):
+    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1y&interval=1d"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            res = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]
+        ts = res.get("timestamp", [])
+        q = res.get("indicators", {}).get("quote", [{}])[0]
+        closes = q.get("close", [])
+        highs = q.get("high", [])
+        lows = q.get("low", [])
+        bars = []
+        for i in range(len(ts)):
+            c = closes[i] if i < len(closes) else None
+            if c is not None and c > 0:
+                bars.append({
+                    "time": ts[i],
+                    "close": round(float(c), 2),
+                    "high": round(float(highs[i] or c), 2) if i < len(highs) else round(float(c), 2),
+                    "low": round(float(lows[i] or c), 2) if i < len(lows) else round(float(c), 2)
+                })
+        return bars
+    except Exception:
+        return []
+
+def _build_trend_summary(symbol_label, bars):
+    prof = quant_model.compute_trend_profile(bars, vade="Orta Vade")
+    return {
+        "benchmark": symbol_label,
+        "short": {
+            "window": "Kısa Vade (5-20g)",
+            "label": prof["short_label"],
+            "score": prof["short_score"],
+            "ret_pct": prof["ret_20d_pct"],
+            "ret_5d_pct": prof["ret_5d_pct"]
+        },
+        "medium": {
+            "window": "Orta Vade (20-60g)",
+            "label": prof["medium_label"],
+            "score": prof["medium_score"],
+            "ret_pct": prof["ret_60d_pct"]
+        },
+        "long": {
+            "window": "Uzun Vade (60-200g)",
+            "label": prof["long_label"],
+            "score": prof["long_score"],
+            "ret_pct": prof["ret_120d_pct"]
+        }
+    }
 
 def _fetch_yahoo_news_fallback(symbols, limit=4):
     items = []
@@ -66,19 +118,16 @@ def _fetch_yahoo_news_fallback(symbols, limit=4):
             pass
     return items
 
-def _fetch_bloomberght_bist_fallback(limit=4):
-    """BIST ve Türkiye ekonomisi için güvenilir doğrudan Türkçe RSS yedeği (bulut sunucularda boş kalmaması için)."""
-    url = "https://www.bloomberght.com/rss"
+def _fetch_direct_rss(url, source_label, keywords=None, limit=3, timeout=10):
     items = []
-    keywords = ("borsa", "bist", "tcmb", "faiz", "enflasyon", "dolar", "hisse", "banka", "ekonomi", "sanayi", "thy", "tüpraş", "aselsan", "koç")
+    all_parsed = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=7) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             root = ET.fromstring(r.read())
-        all_parsed = []
         for item in root.findall(".//item"):
             title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "https://www.bloomberght.com").strip()
+            link = (item.findtext("link") or "#").strip()
             pub_raw = (item.findtext("pubDate") or "").strip()
             pub_str = ""
             if pub_raw:
@@ -90,12 +139,12 @@ def _fetch_bloomberght_bist_fallback(limit=4):
             if title:
                 entry = {
                     "title": title,
-                    "source": "Bloomberg HT",
+                    "source": source_label,
                     "published_at": pub_str,
                     "link": link
                 }
                 all_parsed.append(entry)
-                if any(kw in title.lower() for kw in keywords):
+                if not keywords or any(kw in title.lower() for kw in keywords):
                     items.append(entry)
                     if len(items) >= limit:
                         return items
@@ -111,12 +160,47 @@ def _fetch_bloomberght_bist_fallback(limit=4):
         pass
     return items[:limit]
 
-def _fetch_rss_headlines(query, fallback_symbols=None, limit=4, is_bist=False):
+def _fetch_bloomberght_bist_fallback(limit=3):
+    """BIST ve Türkiye ekonomisi için güvenilir doğrudan Türkçe RSS kaynakları (Bloomberg HT + Ekonomim + Dünya)."""
+    keywords = ("borsa", "bist", "tcmb", "faiz", "enflasyon", "dolar", "hisse", "banka", "ekonomi", "sanayi", "thy", "tüpraş", "aselsan", "koç", "turkcell")
+    merged = []
+    seen = set()
+    for url, lbl in (
+        ("https://www.bloomberght.com/rss", "Bloomberg HT"),
+        ("https://www.ekonomim.com/rss", "Ekonomim"),
+        ("https://www.dunya.com/rss", "Dünya"),
+    ):
+        for it in _fetch_direct_rss(url, lbl, keywords=keywords, limit=2, timeout=10):
+            if it["title"] not in seen:
+                seen.add(it["title"])
+                merged.append(it)
+            if len(merged) >= limit:
+                return merged
+    return merged[:limit]
+
+def _fetch_us_direct_rss(limit=3):
+    """ABD piyasaları için doğrudan CNBC & MarketWatch RSS akışları."""
+    keywords = ("fed", "rate", "stock", "s&p", "nasdaq", "dow", "market", "yield", "treasury", "inflation", "ai", "chip", "earnings", "nvidia", "apple")
+    merged = []
+    seen = set()
+    for url, lbl in (
+        ("https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "CNBC"),
+        ("https://feeds.content.dowjones.io/public/rss/mw_topstories", "MarketWatch"),
+    ):
+        for it in _fetch_direct_rss(url, lbl, keywords=keywords, limit=2, timeout=10):
+            if it["title"] not in seen:
+                seen.add(it["title"])
+                merged.append(it)
+            if len(merged) >= limit:
+                return merged
+    return merged[:limit]
+
+def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False):
     url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
     headlines = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=7) as r:
+        with urllib.request.urlopen(req, timeout=10) as r:
             root = ET.fromstring(r.read())
             for item in root.findall(".//item"):
                 raw_title = (item.findtext("title") or "").strip()
@@ -154,6 +238,8 @@ def _fetch_rss_headlines(query, fallback_symbols=None, limit=4, is_bist=False):
 
     if not headlines and is_bist:
         headlines = _fetch_bloomberght_bist_fallback(limit=limit)
+    if not headlines and not is_bist:
+        headlines = _fetch_us_direct_rss(limit=limit)
     if not headlines and fallback_symbols:
         headlines = _fetch_yahoo_news_fallback(fallback_symbols, limit=limit)
     return headlines
@@ -167,14 +253,18 @@ def get_market_outlook():
     bist_news = []
     us_news = []
 
-    with ThreadPoolExecutor(max_workers=10) as ex:
+    with ThreadPoolExecutor(max_workers=12) as ex:
         q_futures = {sym: ex.submit(_fetch_macro_quote, sym) for sym in macro_symbols}
-        bist_news_fut = ex.submit(_fetch_rss_headlines, "Borsa İstanbul OR BIST 100 OR TCMB faiz", ["THYAO.IS", "TUPRS.IS", "GARAN.IS"], 4, True)
-        us_news_fut = ex.submit(_fetch_rss_headlines, "Fed faiz OR Wall Street OR Nasdaq OR ABD borsaları", ["SPY", "NVDA", "AVGO", "IWM"], 4, False)
+        bist_bars_fut = ex.submit(_fetch_index_daily_bars, "XU100.IS")
+        sp_bars_fut = ex.submit(_fetch_index_daily_bars, "^GSPC")
+        bist_news_fut = ex.submit(_fetch_rss_headlines, "Borsa İstanbul OR BIST 100 OR TCMB faiz", ["THYAO.IS", "TUPRS.IS", "GARAN.IS"], 3, True)
+        bist_direct_fut = ex.submit(_fetch_bloomberght_bist_fallback, 2)
+        us_news_fut = ex.submit(_fetch_rss_headlines, "Fed faiz OR Wall Street OR Nasdaq OR ABD borsaları", ["SPY", "NVDA", "AVGO", "IWM"], 3, False)
+        us_direct_fut = ex.submit(_fetch_us_direct_rss, 2)
         evds_fut = ex.submit(data_sources.fetch_tcmb_evds_macro)
         fred_fut = ex.submit(data_sources.fetch_fred_macro)
         fh_news_fut = ex.submit(data_sources.fetch_finnhub_market_news, 2)
-        kap_fut = ex.submit(data_sources.fetch_kap_disclosures, 2)
+        kap_fut = ex.submit(data_sources.fetch_kap_disclosures, 1)
 
         for sym, fut in q_futures.items():
             try:
@@ -182,13 +272,41 @@ def get_market_outlook():
             except Exception:
                 quotes[sym] = (None, 0.0)
         try:
+            bist_bars = bist_bars_fut.result()
+        except Exception:
+            bist_bars = []
+        try:
+            sp_bars = sp_bars_fut.result()
+        except Exception:
+            sp_bars = []
+        try:
             bist_news = bist_news_fut.result()
         except Exception:
             bist_news = []
         try:
+            b_direct = bist_direct_fut.result()
+            if b_direct:
+                seen_b = {x["title"] for x in bist_news}
+                for it in b_direct:
+                    if it["title"] not in seen_b:
+                        bist_news.append(it)
+                        seen_b.add(it["title"])
+        except Exception:
+            pass
+        try:
             us_news = us_news_fut.result()
         except Exception:
             us_news = []
+        try:
+            u_direct = us_direct_fut.result()
+            if u_direct:
+                seen_u = {x["title"] for x in us_news}
+                for it in u_direct:
+                    if it["title"] not in seen_u:
+                        us_news.append(it)
+                        seen_u.add(it["title"])
+        except Exception:
+            pass
         try:
             evds_data = evds_fut.result()
         except Exception:
@@ -200,15 +318,22 @@ def get_market_outlook():
         try:
             fh_news = fh_news_fut.result()
             if fh_news:
-                us_news = (fh_news + us_news)[:4]
+                us_news = (fh_news + us_news)
         except Exception:
             pass
         try:
             kap_items = kap_fut.result()
             if kap_items:
-                bist_news = (kap_items + bist_news)[:4]
+                bist_news = (kap_items + bist_news)
         except Exception:
             pass
+
+    # En önemli 3 başlık (sade, tekilleştirilmiş üst görünüm için)
+    bist_news = bist_news[:3]
+    us_news = us_news[:3]
+
+    bist_trends = _build_trend_summary("BIST 100", bist_bars)
+    us_trends = _build_trend_summary("S&P 500", sp_bars)
 
     xu100_p, xu100_ch = quotes.get("XU100.IS", (None, 0.0))
     usdtry_p, usdtry_ch = quotes.get("TRY=X", (None, 0.0))
@@ -237,6 +362,7 @@ def get_market_outlook():
     bist_outlook = {
         "market": "BIST",
         "last_updated": now_str,
+        "market_trends": bist_trends,
         "live_indicators": {
             "BIST 100": bist_level_txt,
             "USD/TRY": usd_txt,
@@ -296,6 +422,7 @@ def get_market_outlook():
     us_outlook = {
         "market": "US",
         "last_updated": now_str,
+        "market_trends": us_trends,
         "live_indicators": {
             "S&P 500": sp_txt,
             "NASDAQ": ndx_txt,
