@@ -118,6 +118,9 @@ OPPORTUNITY_BIST_TICKERS = [
     {"symbol": "AKSEN.IS", "display": "AKSEN", "name": "Aksa Enerji Üretim", "category": "Döviz Bazlı Enerji Üretimi", "type": "Hisse", "vade_pref": "Uzun Vade", "analyst_consensus": 85},
 ]
 
+MANDATORY_BIST_SYMBOLS = {"ASELS", "TCELL", "TUPRS", "THYAO", "HALKB", "ENJSA"}
+MANDATORY_US_SYMBOLS = {"BBH", "IBB", "NVDA", "AVGO", "TSM", "AMD", "AEP", "ASML", "VIAV", "KOID", "AAPL", "PLTR", "IWM"}
+
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 OUTPUT_FILE = os.path.join(DATA_DIR, "latest_analysis.json")
@@ -854,6 +857,7 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None, fed_data=Non
     return {
         "symbol": display_name,
         "raw_symbol": symbol,
+        "is_mandatory": (display_name in MANDATORY_BIST_SYMBOLS) if is_bist else (display_name in MANDATORY_US_SYMBOLS),
         "name": name,
         "category": category,
         "type": v_type,
@@ -1000,7 +1004,7 @@ def run_full_pipeline():
             "status": "Aktif",
             "total_analyzed": len(all_assets),
             "simulations_per_asset": 10000,
-            "model_stack": "HMM + GARCH(1,1) -> LightGBM + CatBoost + Logistic/Ridge Ensemble -> 10k Monte Carlo (Risk)",
+            "model_stack": "HMM + GARCH(1,1) -> Triple-Barrier Purged Walk-Forward LightGBM + CatBoost + Ridge -> 10k Monte Carlo (Risk)",
             "active_data_sources": data_sources.get_active_sources_status(),
             "macro_tools_active": 11,
             "core_mission": "Güvenilir, tutarlı ve hesap verebilir finansal tahminler üretmek.",

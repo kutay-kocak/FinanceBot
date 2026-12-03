@@ -371,9 +371,78 @@ def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=7
         ])
     return rows
 
+def _build_triple_barrier_labels(daily_bars, garch_vols, vade="Kısa Vade", start_idx=25):
+    """
+    Marcos López de Prado Üçlü Bariyer (Triple-Barrier) Etiketlemesi:
+      - Üst Bariyer (Kâr Hedefi): Dinamik GARCH oynaklığına göre vade-uyumlu R:R hedefi
+      - Alt Bariyer (Zarar Kes / Stop): Dinamik oynaklık bazlı stop seviyesi
+      - Dikey Bariyer (Süre Dolumu): Kısa Vade 7 iş günü (~10 takvim günü), Orta 15 iş günü, Uzun 25 iş günü
+    Günlük High/Low barlarında hangi bariyere ÖNCE değildiyse ona göre etiketler (1=Başarılı, 0=Stop/Başarısız).
+    Aynı günde ikisine de değildiyse muhafazakâr olarak önce Stop (0) kabul edilir.
+    """
+    closes = [b["close"] for b in daily_bars]
+    highs = [b["high"] for b in daily_bars]
+    lows = [b["low"] for b in daily_bars]
+
+    if "Kısa" in vade:
+        horizon = 7
+        vol_mult, stop_lo, stop_hi, rr_mult = 1.4, 0.022, 0.065, 1.8
+    elif "Orta" in vade:
+        horizon = 15
+        vol_mult, stop_lo, stop_hi, rr_mult = 2.0, 0.035, 0.095, 2.0
+    else:
+        horizon = 25
+        vol_mult, stop_lo, stop_hi, rr_mult = 2.8, 0.055, 0.140, 2.2
+
+    usable = len(closes) - start_idx - horizon
+    if usable <= 0:
+        return [], horizon, {"upper_hit_pct": 0.0, "stop_hit_pct": 0.0, "vertical_pct": 0.0}
+
+    labels = []
+    upper_hits = 0
+    stop_hits = 0
+    vertical_hits = 0
+
+    for i in range(usable):
+        t = start_idx + i
+        entry = closes[t]
+        vol_t = garch_vols[t - 1] if (t - 1) < len(garch_vols) else garch_vols[-1]
+        stop_dist = _clamp(max(vol_t, 0.012) * vol_mult, stop_lo, stop_hi)
+        target_dist = stop_dist * rr_mult
+
+        upper_px = entry * (1.0 + target_dist)
+        lower_px = entry * (1.0 - stop_dist)
+
+        lbl = None
+        for k in range(1, horizon + 1):
+            hi_k = highs[t + k]
+            lo_k = lows[t + k]
+            # Muhafazakâr sıra: aynı mumda hem stop hem hedef görüldüyse önce stop kabul edilir
+            if lo_k <= lower_px:
+                lbl = 0
+                stop_hits += 1
+                break
+            if hi_k >= upper_px:
+                lbl = 1
+                upper_hits += 1
+                break
+
+        if lbl is None:
+            vertical_hits += 1
+            final_ret = (closes[t + horizon] / max(entry, 1e-6)) - 1.0
+            lbl = 1 if final_ret >= (target_dist * 0.35) else 0
+        labels.append(lbl)
+
+    stats = {
+        "upper_hit_pct": round((upper_hits / usable) * 100, 1),
+        "stop_hit_pct": round((stop_hits / usable) * 100, 1),
+        "vertical_pct": round((vertical_hits / usable) * 100, 1)
+    }
+    return labels, horizon, stats
+
 def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmark_bars=None):
     """
-    HMM + GARCH(1,1) + Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble çalıştırır.
+    HMM + GARCH(1,1) + Triple-Barrier (Üçlü Bariyer) & Purged Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble.
     Hisse ve Borsa Endeksi (BIST 100 / S&P 500) kısa, orta ve uzun vade trendlerini birlikte işler.
     """
     if not daily_bars or len(daily_bars) < 60:
@@ -418,14 +487,13 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
     X_all = np.array(feat_rows, dtype=float)
     X_latest = X_all[-1:].copy()
 
-    # Vade ufku ve gerçekçi pozitif getiri eşiği
-    horizon = 5 if "Kısa" in vade else (15 if "Orta" in vade else 25)
-    min_ret_thresh = 0.012 if "Kısa" in vade else (0.025 if "Orta" in vade else 0.04)
-
-    usable = len(X_all) - horizon
+    # Üçlü Bariyer (Triple-Barrier) etiketlemesi — Kısa: 7 iş günü, Orta: 15 iş günü, Uzun: 25 iş günü
+    tb_labels, horizon, tb_stats = _build_triple_barrier_labels(daily_bars, garch_vols, vade=vade, start_idx=25)
+    usable = len(tb_labels)
     if usable < 45:
         return {
-            "engine_name": "HMM + GARCH + Ensemble",
+            "engine_name": "HMM + GARCH + Triple-Barrier Ensemble",
+            "labeling_method": "Triple-Barrier (Üçlü Bariyer) + Purged Walk-Forward",
             "ml_active": False,
             "hmm_regime_id": curr_regime_id,
             "hmm_regime_label": curr_regime_label,
@@ -433,20 +501,19 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
             "garch_vol_ratio": vol_ratio,
             "calibrated_prob_pct": 52.0,
             "walk_forward_acc_pct": 52.0,
+            "triple_barrier_stats": tb_stats,
             "model_votes": {}
         }
 
     X_train_full = X_all[:usable]
-    y_full = np.array([
-        1 if ((closes[25 + i + horizon] / closes[25 + i]) - 1.0) >= min_ret_thresh else 0
-        for i in range(usable)
-    ], dtype=int)
+    y_full = np.array(tb_labels, dtype=int)
 
     # Sınıf dengesi kontrolü (tümü 0 veya tümü 1 ise eğitim çökmelerini engelle)
     if len(set(y_full.tolist())) < 2:
         p_const = 62.0 if y_full[0] == 1 else 38.0
         return {
-            "engine_name": "HMM + GARCH + LightGBM/CatBoost/Ridge Ensemble",
+            "engine_name": "HMM + GARCH + Triple-Barrier LightGBM/CatBoost/Ridge",
+            "labeling_method": "Triple-Barrier (Üçlü Bariyer) + Purged Walk-Forward",
             "ml_active": True,
             "hmm_regime_id": curr_regime_id,
             "hmm_regime_label": curr_regime_label,
@@ -454,12 +521,14 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
             "garch_vol_ratio": vol_ratio,
             "calibrated_prob_pct": p_const,
             "walk_forward_acc_pct": 55.0,
+            "triple_barrier_stats": tb_stats,
             "model_votes": {"linear_ridge": p_const}
         }
 
-    # Walk-Forward (İleri Yürüyen %75 Eğitim / %25 Gelecek Test — Sıfır Veri Sızıntısı)
+    # Purged Walk-Forward (%75 Eğitim - Purge/Embargo Boşluğu [horizon] - %25 Gelecek Test — Sıfır Veri Sızıntısı)
     split = int(usable * 0.75)
-    X_tr, y_tr = X_train_full[:split], y_full[:split]
+    tr_end = max(25, split - horizon)
+    X_tr, y_tr = X_train_full[:tr_end], y_full[:tr_end]
     X_va, y_va = X_train_full[split:], y_full[split:]
 
     votes = {}
@@ -555,7 +624,8 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
 
     active_models = [k for k in ("lightgbm", "catboost", "linear_ridge") if k in votes]
     return {
-        "engine_name": "HMM + GARCH + " + "/".join(m.upper() for m in active_models),
+        "engine_name": "HMM + GARCH + Triple-Barrier " + "/".join(m.upper() for m in active_models),
+        "labeling_method": "Triple-Barrier (Üçlü Bariyer) + Purged Walk-Forward",
         "ml_active": True,
         "hmm_regime_id": curr_regime_id,
         "hmm_regime_label": curr_regime_label,
@@ -563,5 +633,6 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
         "garch_vol_ratio": vol_ratio,
         "calibrated_prob_pct": calibrated_prob,
         "walk_forward_acc_pct": wf_acc,
+        "triple_barrier_stats": tb_stats,
         "model_votes": votes
     }
