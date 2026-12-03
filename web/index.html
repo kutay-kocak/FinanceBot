@@ -146,8 +146,8 @@
     <!-- 1. SEKME: VADE HİYERARŞİSİ (KISA -> ORTA -> UZUN) -->
     <section id="view-hierarchy" class="tab-view block space-y-8">
       
-      <!-- SABİT (STICKY) KISA / ORTA / UZUN VADE HIZLI KAYDIRMA ÇUBUĞU -->
-      <div id="vade-sticky-nav" class="sticky top-[68px] z-40 px-3 py-2.5 rounded-2xl bg-[#090d16]/95 backdrop-blur-md border border-slate-800/90 shadow-lg shadow-black/40 flex flex-wrap items-center justify-between gap-2">
+      <!-- SABİT (STICKY) KISA / ORTA / UZUN VADE HIZLI KAYDIRMA + MİNİ SIRALAMA ÇUBUĞU -->
+      <div id="vade-sticky-nav" class="sticky top-[68px] z-40 px-3 py-2.5 rounded-2xl bg-[#090d16]/95 backdrop-blur-md border border-slate-800/90 shadow-lg shadow-black/40 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline mr-1">Hızlı Geçiş:</span>
           <button type="button" id="vade-jump-kisa" onclick="scrollToVade('section-kisa-vade', 'kisa')" class="vade-jump-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition-all shadow-sm">
@@ -160,7 +160,13 @@
             🏛️ Uzun Vade <span id="badge-count-uzun" class="font-mono opacity-80"></span>
           </button>
         </div>
-        <span class="text-[10px] font-mono text-slate-400 hidden md:inline">Tek tıkla ilgili vade başlangıcına kaydır</span>
+        <div class="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0 sm:pl-3">
+          <span class="text-[10px] font-semibold text-slate-400 uppercase mr-0.5">Sırala:</span>
+          <button type="button" data-hsort="confidence" onclick="setHierarchySort('confidence')" class="hsort-pill px-2 py-1 rounded-lg text-[11px] font-bold bg-teal-500 text-slate-950 transition-all">Güven</button>
+          <button type="button" data-hsort="profit" onclick="setHierarchySort('profit')" class="hsort-pill px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-all">Kâr</button>
+          <button type="button" data-hsort="opportunity" onclick="setHierarchySort('opportunity')" class="hsort-pill px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-all">Fırsat</button>
+          <button type="button" id="hsort-dir-btn" onclick="toggleHierarchySortDir()" title="Sıralama Yönü (Azalan / Artan)" class="px-2 py-1 rounded-lg text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition-all">↓</button>
+        </div>
       </div>
 
       <!-- KISA VADE (3 - 7 GÜN) -->
@@ -438,6 +444,11 @@
     </section>
 
   </main>
+
+  <!-- Yukarı Çık Mini Butonu -->
+  <button type="button" id="btn-scroll-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Sayfanın en üstüne çık" class="fixed bottom-5 right-5 z-50 hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-xl shadow-emerald-950/60 border border-emerald-300/40 transition-all active:scale-95">
+    <span>↑ Yukarı Çık</span>
+  </button>
 
   <!-- Alt Bilgi -->
   <footer class="border-t border-darkborder bg-[#070a0f] py-4 text-center text-xs text-slate-400 px-4">
@@ -21183,19 +21194,8 @@
       renderKutayCards(kutay.positions || []);
       renderKutayClosedPositions(kutay.closed_positions || []);
 
-      // 2. VADE HİYERARŞİSİ (Kısa, Orta, Uzun) + Sabit Hızlı Geçiş Sayaçları
-      const kisaArr = hier.kisa_vade || [];
-      const ortaArr = hier.orta_vade || [];
-      const uzunArr = hier.uzun_vade || [];
-      renderCardList('kisa-vade-container', kisaArr);
-      renderCardList('orta-vade-container', ortaArr);
-      renderCardList('uzun-vade-container', uzunArr);
-      const bk = document.getElementById('badge-count-kisa');
-      const bo = document.getElementById('badge-count-orta');
-      const bu = document.getElementById('badge-count-uzun');
-      if (bk) bk.innerText = `(${kisaArr.length})`;
-      if (bo) bo.innerText = `(${ortaArr.length})`;
-      if (bu) bu.innerText = `(${uzunArr.length})`;
+      // 2. VADE HİYERARŞİSİ (Kısa, Orta, Uzun) + Sabit Hızlı Geçiş Sayaçları & Mini Sıralama
+      renderHierarchyLists();
 
       // 3. BIST ve US Sekmeleri (Aktif arama ve filtreyi koruyarak çiz)
       applyMarketFilter('bist');
@@ -21657,8 +21657,88 @@
       highlightVadeJump(activeKey);
     }
 
+    const hierarchySortState = { by: 'confidence', dir: 'desc' };
+
+    function setHierarchySort(sortBy) {
+      hierarchySortState.by = sortBy;
+      document.querySelectorAll('.hsort-pill').forEach(btn => {
+        const isAct = btn.getAttribute('data-hsort') === sortBy;
+        btn.className = isAct
+          ? 'hsort-pill px-2 py-1 rounded-lg text-[11px] font-bold bg-teal-500 text-slate-950 transition-all'
+          : 'hsort-pill px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-all';
+      });
+      renderHierarchyLists();
+    }
+
+    function toggleHierarchySortDir() {
+      hierarchySortState.dir = hierarchySortState.dir === 'desc' ? 'asc' : 'desc';
+      const dirBtn = document.getElementById('hsort-dir-btn');
+      if (dirBtn) {
+        if (hierarchySortState.dir === 'desc') {
+          dirBtn.innerText = '↓';
+          dirBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition-all';
+        } else {
+          dirBtn.innerText = '↑';
+          dirBtn.className = 'px-2 py-1 rounded-lg text-[11px] font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/40 hover:bg-sky-500/25 transition-all';
+        }
+      }
+      renderHierarchyLists();
+    }
+
+    function _sortAssetList(list, by, dir) {
+      const copy = [...(list || [])];
+      const mult = dir === 'desc' ? -1 : 1;
+      copy.sort((a, b) => {
+        let va = 0, vb = 0;
+        if (by === 'profit') {
+          va = (a.trade_plan && a.trade_plan.profit_margin_percent != null) ? Number(a.trade_plan.profit_margin_percent) : 0;
+          vb = (b.trade_plan && b.trade_plan.profit_margin_percent != null) ? Number(b.trade_plan.profit_margin_percent) : 0;
+        } else if (by === 'opportunity') {
+          va = getOpportunityRank(a.action) * 1000 + Number(a.confidence || 0);
+          vb = getOpportunityRank(b.action) * 1000 + Number(b.confidence || 0);
+        } else {
+          va = Number(a.confidence || 0);
+          vb = Number(b.confidence || 0);
+        }
+        if (va !== vb) return (va - vb) * mult;
+        return Number(b.confidence || 0) - Number(a.confidence || 0);
+      });
+      return copy;
+    }
+
+    function renderHierarchyLists() {
+      if (!globalData) return;
+      const hier = globalData.hierarchy || {};
+      const kisaArr = _sortAssetList(hier.kisa_vade || [], hierarchySortState.by, hierarchySortState.dir);
+      const ortaArr = _sortAssetList(hier.orta_vade || [], hierarchySortState.by, hierarchySortState.dir);
+      const uzunArr = _sortAssetList(hier.uzun_vade || [], hierarchySortState.by, hierarchySortState.dir);
+      renderCardList('kisa-vade-container', kisaArr);
+      renderCardList('orta-vade-container', ortaArr);
+      renderCardList('uzun-vade-container', uzunArr);
+      const bk = document.getElementById('badge-count-kisa');
+      const bo = document.getElementById('badge-count-orta');
+      const bu = document.getElementById('badge-count-uzun');
+      if (bk) bk.innerText = `(${kisaArr.length})`;
+      if (bo) bo.innerText = `(${ortaArr.length})`;
+      if (bu) bu.innerText = `(${uzunArr.length})`;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
     window.addEventListener('resize', syncStickyOffsets);
     window.addEventListener('scroll', () => {
+      // Yukarı Çık mini butonu görünürlüğü
+      const topBtn = document.getElementById('btn-scroll-top');
+      if (topBtn) {
+        if (window.scrollY > 320) {
+          topBtn.classList.remove('hidden');
+          topBtn.classList.add('flex');
+        } else {
+          topBtn.classList.add('hidden');
+          topBtn.classList.remove('flex');
+        }
+      }
       const vHier = document.getElementById('view-hierarchy');
       if (!vHier || vHier.classList.contains('hidden')) return;
       const hdrH = (document.getElementById('main-header') || {}).offsetHeight || 68;
@@ -21843,11 +21923,83 @@
       });
     }
 
+    function _formatCardIndicators(item) {
+      const q = item.quant_model || {};
+      const rid = q.hmm_regime_id;
+      const rawRegime = q.hmm_regime_label || q.hmm_regime || 'Yatay / Geçiş Rejimi';
+      let weatherText = '🟡 Dalgalı';
+      let weatherCls = 'text-amber-300';
+      if (rid === 0) {
+        weatherText = '🟢 Sakin';
+        weatherCls = 'text-emerald-400';
+      } else if (rid === 2) {
+        weatherText = '🔴 Fırtına';
+        weatherCls = 'text-rose-400';
+      }
+
+      const mlVal = q.calibrated_prob_pct != null ? Number(q.calibrated_prob_pct) : Number(item.confidence || 50);
+      const mlRound = Math.round(mlVal);
+      let mlBand = 'Kararsız';
+      let mlCls = 'text-amber-300';
+      if (mlVal >= 65) {
+        mlBand = 'Güçlü Pozitif';
+        mlCls = 'text-emerald-400';
+      } else if (mlVal > 60) {
+        mlBand = 'Pozitif';
+        mlCls = 'text-teal-300';
+      } else if (mlVal < 45) {
+        mlBand = 'Zayıf';
+        mlCls = 'text-rose-400';
+      }
+      const mlShortBand = mlBand === 'Güçlü Pozitif' ? 'Güçlü Poz.' : mlBand;
+
+      const volRaw = q.garch_annual_vol_pct != null ? Number(q.garch_annual_vol_pct) : null;
+      let volText = '--';
+      let volCls = 'text-slate-200';
+      if (volRaw != null) {
+        const vr = Math.round(volRaw);
+        if (volRaw < 25) {
+          volText = `Düşük (%${vr})`;
+          volCls = 'text-emerald-400';
+        } else if (volRaw <= 45) {
+          volText = `Orta (%${vr})`;
+          volCls = 'text-amber-300';
+        } else {
+          volText = `Yüksek (%${vr})`;
+          volCls = 'text-rose-400';
+        }
+      }
+
+      let fedText = '--';
+      let fedCls = 'text-amber-300';
+      if (item.fed_impact && item.fed_impact.score != null) {
+        const fs = Math.round(Number(item.fed_impact.score));
+        if (fs >= 70) {
+          fedText = `🟢 Güçlü (%${fs})`;
+          fedCls = 'text-emerald-400';
+        } else if (fs <= 45) {
+          fedText = `🔴 Hassas (%${fs})`;
+          fedCls = 'text-rose-400';
+        } else {
+          fedText = `🟡 Dengeli (%${fs})`;
+          fedCls = 'text-amber-300';
+        }
+      }
+
+      return {
+        rawRegime, weatherText, weatherCls,
+        mlVal, mlRound, mlBand, mlShortBand, mlCls,
+        volRaw, volText, volCls,
+        fedText, fedCls
+      };
+    }
+
     function createCardHTML(item) {
       const plan = item.trade_plan;
       const sim = item.simulation;
       const isPositive = item.change_percent >= 0;
       const isDip = plan.is_dip_entry;
+      const ind = _formatCardIndicators(item);
 
       return `
         <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 relative overflow-hidden space-y-4">
@@ -21939,37 +22091,37 @@
 
           ${item.quant_model ? `
             <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px] p-2 rounded-lg bg-slate-950/70 border border-slate-800/80">
-              <div>
-                <div class="text-slate-400 uppercase">HMM Rejim</div>
-                <div class="font-bold mt-0.5 ${item.quant_model.hmm_regime_id === 0 ? 'text-emerald-400' : (item.quant_model.hmm_regime_id === 2 ? 'text-red-400' : 'text-amber-300')} truncate">${item.quant_model.hmm_regime_label || item.quant_model.hmm_regime || 'Yatay'}</div>
+              <div title="HMM Rejim: ${ind.rawRegime}">
+                <div class="text-slate-400 uppercase">Piyasa Havası</div>
+                <div class="font-bold mt-0.5 ${ind.weatherCls} truncate">${ind.weatherText}</div>
               </div>
-              <div class="border-x border-slate-800/80">
-                <div class="text-slate-400 uppercase">ML Ensemble</div>
-                <div class="font-bold text-teal-300 mt-0.5">%${item.quant_model.calibrated_prob_pct != null ? item.quant_model.calibrated_prob_pct : item.confidence}</div>
+              <div class="border-x border-slate-800/80" title="ML Ensemble (Triple-Barrier LightGBM/CatBoost/Ridge): %${ind.mlVal} (${ind.mlBand})">
+                <div class="text-slate-400 uppercase">Yapay Zeka</div>
+                <div class="font-bold mt-0.5 ${ind.mlCls} truncate">%${ind.mlRound} (${ind.mlShortBand})</div>
               </div>
-              <div>
-                <div class="text-slate-400 uppercase">GARCH Vol</div>
-                <div class="font-bold text-slate-200 mt-0.5">%${item.quant_model.garch_annual_vol_pct != null ? item.quant_model.garch_annual_vol_pct : '--'}</div>
+              <div title="GARCH(1,1) Yıllık Oynaklık: %${ind.volRaw != null ? ind.volRaw : '--'}">
+                <div class="text-slate-400 uppercase">Oynaklık</div>
+                <div class="font-bold mt-0.5 ${ind.volCls} truncate">${ind.volText}</div>
               </div>
             </div>
           ` : ''}
 
           ${(item.news_sentiment || item.fundamental_analyst_score != null) ? `
             <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-[10px] p-2 rounded-lg bg-slate-900/60 border border-slate-800/70">
-              <div>
+              <div title="SEC EDGAR / Bilanço + Analist Konsensüsü">
                 <div class="text-slate-400 uppercase">Temel/Analist</div>
-                <div class="font-bold text-sky-300 mt-0.5">${item.fundamental_analyst_score != null ? '%' + item.fundamental_analyst_score : '--'}</div>
+                <div class="font-bold text-sky-300 mt-0.5">${item.fundamental_analyst_score != null ? '%' + Math.round(item.fundamental_analyst_score) : '--'}</div>
               </div>
-              <div class="border-x border-slate-800/80">
+              <div class="border-x border-slate-800/80" title="Hisse Bazlı Haber Duygu Skoru">
                 <div class="text-slate-400 uppercase">Hisse Haber</div>
-                <div class="font-bold mt-0.5 ${(item.news_sentiment && item.news_sentiment.score >= 60) ? 'text-emerald-400' : ((item.news_sentiment && item.news_sentiment.score <= 40) ? 'text-rose-400' : 'text-slate-200')}">
-                  ${item.news_sentiment ? '%' + item.news_sentiment.score + ' ' + item.news_sentiment.label : '--'}
+                <div class="font-bold mt-0.5 ${(item.news_sentiment && item.news_sentiment.score >= 60) ? 'text-emerald-400' : ((item.news_sentiment && item.news_sentiment.score <= 40) ? 'text-rose-400' : 'text-slate-200')} truncate">
+                  ${item.news_sentiment ? '%' + Math.round(item.news_sentiment.score) + ' (' + item.news_sentiment.label + ')' : '--'}
                 </div>
               </div>
-              <div>
-                <div class="text-slate-400 uppercase">${item.market === 'US' ? 'FED / Nakit' : 'Trend Uyumu'}</div>
-                <div class="font-bold mt-0.5 ${item.market === 'US' ? ((item.fed_impact && item.fed_impact.score >= 70) ? 'text-emerald-400' : ((item.fed_impact && item.fed_impact.score <= 45) ? 'text-rose-400' : 'text-amber-300')) : 'text-teal-300'} truncate">
-                  ${item.market === 'US' ? (item.fed_impact && item.fed_impact.score != null ? '%' + item.fed_impact.score : '--') : (item.technicals && item.technicals.trend_profile ? '%' + item.technicals.trend_profile.combined_trend_score : '--')}
+              <div title="${item.market === 'US' ? ('FED Faiz Rejimi & Nakit Zırhı: ' + ((item.fed_impact && item.fed_impact.label) || '')) : 'Hisse + BIST 100 Çoklu-Vade Trend Uyumu'}">
+                <div class="text-slate-400 uppercase">${item.market === 'US' ? 'Faiz Zırhı' : 'Trend Uyumu'}</div>
+                <div class="font-bold mt-0.5 ${item.market === 'US' ? ind.fedCls : 'text-teal-300'} truncate">
+                  ${item.market === 'US' ? ind.fedText : (item.technicals && item.technicals.trend_profile ? '%' + Math.round(item.technicals.trend_profile.combined_trend_score) : '--')}
                 </div>
               </div>
             </div>
