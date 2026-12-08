@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import types
 import urllib.parse
 import urllib.request
@@ -142,18 +143,21 @@ def app(environ, start_response):
             except Exception:
                 data_obj = None
 
-        # GitHub Actions'ın 'data' dalına yazdığı güncel ML analizini kontrol et (5 dk'dan eskiyse)
+        # GitHub Actions'ın 'data' dalına yazdığı güncel ML analizini kontrol et (5 dk'dan eskiyse, cache-busting ile)
         if not data_obj or is_data_stale(data_obj, 300):
             try:
-                req = urllib.request.Request(DATA_BRANCH_RAW_URL, headers={"User-Agent": "FinanceBot/2.0"})
-                with urllib.request.urlopen(req, timeout=4) as r:
+                bust_url = f"{DATA_BRANCH_RAW_URL}?t={int(time.time())}"
+                req = urllib.request.Request(bust_url, headers={"User-Agent": "FinanceBot/2.1"})
+                with urllib.request.urlopen(req, timeout=5) as r:
                     remote_obj = json.loads(r.read().decode("utf-8"))
                 if remote_obj and remote_obj.get("metadata"):
                     loc_ts = (data_obj or {}).get("metadata", {}).get("last_price_update", "")
                     rem_ts = remote_obj.get("metadata", {}).get("last_price_update", "")
                     loc_sim = (data_obj or {}).get("metadata", {}).get("last_simulation_run", "")
                     rem_sim = remote_obj.get("metadata", {}).get("last_simulation_run", "")
-                    if rem_sim > loc_sim or rem_ts > loc_ts:
+                    loc_ver = (data_obj or {}).get("learning_report", {}).get("metadata", {}).get("last_verified", "")
+                    rem_ver = remote_obj.get("learning_report", {}).get("metadata", {}).get("last_verified", "")
+                    if rem_sim > loc_sim or rem_ts > loc_ts or rem_ver > loc_ver:
                         data_obj = remote_obj
                         try:
                             with open(TMP_ANALYSIS_FILE, "w", encoding="utf-8") as tf:
@@ -196,9 +200,18 @@ def app(environ, start_response):
         try:
             from core import price_updater
             updated = price_updater.update_prices_only(refresh_news=False)
+            lr_stats = (updated or {}).get("learning_report", {}).get("stats", {})
+            md = (updated or {}).get("metadata", {})
             return json_response(start_response, cors_headers, {
                 "status": "ok",
-                "message": "Hisse fiyatları, portföy kârları ve doğrulama istatistikleri güncellendi.",
+                "message": "Fiyatlar, portföy, Zaman Makinesi simülasyonu ve Kendi Kendini Geliştirme doğrulaması güncellendi.",
+                "refresh_summary": {
+                    "last_price_update": md.get("last_price_update"),
+                    "last_simulation_run": md.get("last_simulation_run"),
+                    "simulation_recalibrated_assets": md.get("simulation_recalibrated_assets", 0),
+                    "win_rate_percent": lr_stats.get("win_rate_percent"),
+                    "pending_active_count": lr_stats.get("pending_active_count", 0)
+                },
                 "analysis": updated
             })
         except Exception as e:

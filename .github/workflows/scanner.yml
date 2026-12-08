@@ -47,6 +47,18 @@ jobs:
         run: |
           pip install -r requirements-ml.txt
 
+      - name: Sync Latest Prediction Ledger from 'data' Branch (Preserve Verification History)
+        run: |
+          mkdir -p data
+          curl -fsSL "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/prediction_ledger.json?t=$(date +%s)" -o data/prediction_ledger_remote.json || true
+          if [ -s data/prediction_ledger_remote.json ] && python -c "import json; d=json.load(open('data/prediction_ledger_remote.json', encoding='utf-8')); assert 'recent_15_learnings' in d"; then
+            mv data/prediction_ledger_remote.json data/prediction_ledger.json
+            echo "Synced latest prediction_ledger.json from data branch."
+          else
+            rm -f data/prediction_ledger_remote.json
+            echo "Kept existing main prediction_ledger.json."
+          fi
+
       - name: Run Full Quant ML Engine + SEC EDGAR + EVDS + Telegram Alerts
         env:
           TCMB_EVDS_API_KEY: ${{ secrets.TCMB_EVDS_API_KEY }}

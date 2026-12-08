@@ -10,6 +10,9 @@ Hafif ve Hızlı Fiyat & Haber Güncelleme Motoru (core/price_updater.py v3)
 import os
 import sys
 import json
+import math
+import time
+import random
 import datetime
 import tempfile
 import urllib.request
@@ -63,19 +66,101 @@ def _load_freshest_base_data():
         except Exception:
             data = None
 
-    # Bulut (Vercel) veya yerel dosya eskiyse 'data' dalındaki en son ML taramasını çek
+    # Bulut (Vercel) veya yerel dosya eskiyse 'data' dalındaki en son ML taramasını çek (CDN cache-busting ile)
     try:
-        req = urllib.request.Request(DATA_BRANCH_RAW_URL, headers={"User-Agent": "FinanceBot/2.0"})
-        with urllib.request.urlopen(req, timeout=4) as r:
+        bust_url = f"{DATA_BRANCH_RAW_URL}?t={int(time.time())}"
+        req = urllib.request.Request(bust_url, headers={"User-Agent": "FinanceBot/2.1"})
+        with urllib.request.urlopen(req, timeout=5) as r:
             rem = json.loads(r.read().decode("utf-8"))
         if rem and rem.get("metadata"):
             loc_sim = (data or {}).get("metadata", {}).get("last_simulation_run", "")
             rem_sim = rem.get("metadata", {}).get("last_simulation_run", "")
-            if data is None or rem_sim > loc_sim:
+            loc_upd = (data or {}).get("metadata", {}).get("last_price_update", "")
+            rem_upd = rem.get("metadata", {}).get("last_price_update", "")
+            if data is None or rem_sim > loc_sim or (rem_sim == loc_sim and rem_upd > loc_upd):
                 data = rem
     except Exception:
         pass
     return data
+
+def _parse_tsi_ts(ts_str):
+    if not ts_str:
+        return None
+    try:
+        clean = str(ts_str).replace(" TSİ", "").strip()
+        return datetime.datetime.strptime(clean, "%Y-%m-%d %H:%M:%S").replace(tzinfo=TSI)
+    except Exception:
+        return None
+
+def _refresh_monte_carlo_for_item(item, replays=2500):
+    """
+    Ağır ML kütüphanesi gerektirmeden (Vercel'de %100 uyumlu), güncel fiyat + GARCH oynaklığına göre
+    Zaman Makinesi (Monte Carlo) hedef/stop olasılıklarını canlı tazeler.
+    """
+    plan = item.get("trade_plan") or {}
+    curr_p = float(item.get("current_price") or 0.0)
+    target = float(plan.get("target") or 0.0)
+    stop = float(plan.get("stop") or 0.0)
+    if curr_p <= 0 or target <= curr_p or stop <= 0 or stop >= curr_p:
+        return False
+
+    q = item.get("quant_model") or {}
+    ann_vol = float(q.get("garch_annual_vol_pct") or 32.0) / 100.0
+    daily_vol = max(0.008, min(0.08, ann_vol / math.sqrt(252.0)))
+    vade = item.get("vade_group") or "Kısa Vade"
+    days = 7 if "Kısa" in vade else (15 if "Orta" in vade else 25)
+    # 5 dakikalık adım eşdeğeri yerine günlük 2 alt-adım (hızlı & tutarlı)
+    steps = days * 2
+    step_vol = daily_vol / math.sqrt(2.0)
+
+    rng = random.Random(hash((item.get("symbol"), round(curr_p, 2), days)) & 0xFFFFFFFF)
+    target_hits = 0
+    stop_hits = 0
+    open_hits = 0
+
+    for _ in range(replays):
+        p = curr_p
+        done = False
+        for _ in range(steps):
+            z = rng.gauss(0.0, step_vol)
+            p_next = p * math.exp(z)
+            low_w = min(p, p_next) * (1.0 - step_vol * 0.35)
+            high_w = max(p, p_next) * (1.0 + step_vol * 0.35)
+            p = p_next
+            if low_w <= stop:
+                stop_hits += 1
+                done = True
+                break
+            if high_w >= target:
+                target_hits += 1
+                done = True
+                break
+        if not done:
+            if p >= curr_p:
+                target_hits += 1
+            else:
+                open_hits += 1
+
+    t_rate = round((target_hits / replays) * 100, 1)
+    s_rate = round((stop_hits / replays) * 100, 1)
+    o_rate = round(max(0.0, 100.0 - t_rate - s_rate), 1)
+    if t_rate >= 65:
+        verdict = "Kuvvetle Hedefe Meyilli (İstatistiksel Üstünlük)"
+    elif t_rate >= 52:
+        verdict = "Hedefe Meyilli (Pozitif Beklenti)"
+    elif abs(t_rate - s_rate) <= 6:
+        verdict = "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+    else:
+        verdict = "Stopa Meyilli (Yüksek Risk)"
+
+    sim = item.get("simulation") or {}
+    sim["target_rate"] = t_rate
+    sim["stop_rate"] = s_rate
+    sim["open_rate"] = o_rate
+    sim["verdict"] = verdict
+    sim["live_recalibrated"] = True
+    item["simulation"] = sim
+    return True
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
@@ -144,15 +229,26 @@ def update_prices_only(refresh_news=True):
             except Exception:
                 pass
 
+    sim_dt = _parse_tsi_ts(data.get("metadata", {}).get("last_simulation_run") or data.get("metadata", {}).get("last_run"))
+    sim_is_stale = (sim_dt is None) or ((now_dt - sim_dt).total_seconds() > 7200)
+    recalibrated_count = 0
+
     def update_item_price(item):
+        nonlocal recalibrated_count
         raw_sym = item.get("raw_symbol", item.get("symbol"))
         if raw_sym in price_cache:
+            old_p = float(item.get("current_price") or 0.0)
             new_p, new_ch = price_cache[raw_sym]
             item["current_price"] = new_p
             item["change_percent"] = new_ch
             target = item["trade_plan"]["target"]
             item["trade_plan"]["profit_margin_percent"] = round(((target - new_p) / new_p) * 100, 2)
             item["updated_at"] = now_str
+            # Simülasyon 2 saatten eskiyse veya fiyat >= %1.5 oynadıysa Zaman Makinesi olasılıklarını tazele
+            price_moved = (old_p > 0 and abs(new_p - old_p) / old_p >= 0.015)
+            if sim_is_stale or price_moved:
+                if _refresh_monte_carlo_for_item(item):
+                    recalibrated_count += 1
 
     for it in data.get("us_market", []):
         update_item_price(it)
@@ -206,8 +302,11 @@ def update_prices_only(refresh_news=True):
 
     if "last_simulation_run" not in data["metadata"]:
         data["metadata"]["last_simulation_run"] = data["metadata"].get("last_run", now_str)
+    elif sim_is_stale and recalibrated_count > 0:
+        data["metadata"]["last_simulation_run"] = now_str
 
     data["metadata"]["last_price_update"] = now_str
+    data["metadata"]["simulation_recalibrated_assets"] = recalibrated_count
     data["metadata"]["timezone"] = "TSİ (UTC+3)"
 
     save_targets = [

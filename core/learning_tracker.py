@@ -11,6 +11,7 @@ Kurallar:
 
 import os
 import json
+import time
 import datetime
 import tempfile
 import urllib.parse
@@ -21,6 +22,7 @@ TSI = datetime.timezone(datetime.timedelta(hours=3))
 MIN_DAYS_BEFORE_VERIFY = 1
 SHORT_TERM_HYBRID_MAX_DAYS = 10
 MIN_DAYS_MEDIUM_TERM = 14
+MIN_DAYS_LONG_TERM = 30
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 DATA_BRANCH_LEDGER_URL = "https://raw.githubusercontent.com/kutay-kocak/FinanceBot/data/data/prediction_ledger.json"
 
@@ -489,6 +491,47 @@ def _recompute_stats(verified_records):
         "system_health": health
     }
 
+def _merge_ledgers(primary, secondary):
+    """Yerel/tmp defter ile GitHub 'data' dalındaki defteri veri kaybı olmadan birleştirir."""
+    if not primary:
+        return secondary
+    if not secondary:
+        return primary
+
+    p_ver = primary.get("metadata", {}).get("last_verified", "")
+    s_ver = secondary.get("metadata", {}).get("last_verified", "")
+    base = dict(primary if p_ver >= s_ver else secondary)
+
+    # Doğrulanmış kayıtları (symbol, date[:10], vade_type) bazında birleştir
+    rec_map = {}
+    for src in (secondary, primary):
+        for r in src.get("recent_15_learnings", []):
+            sig = (r.get("signal_given") or "").upper()
+            if "TUT" in sig or "REALİZASYON" in sig or "REALIZASYON" in sig:
+                continue
+            key = (r.get("symbol"), str(r.get("date", ""))[:10], r.get("vade_type"))
+            if key not in rec_map or r.get("realized_price_3_7d") is not None:
+                rec_map[key] = r
+    merged_recent = sorted(rec_map.values(), key=lambda x: x.get("date", ""), reverse=True)
+    verified_keys = set(rec_map.keys())
+
+    # Bekleyen tahminleri birleştir (zaten doğrulanmış olanları çıkar)
+    pen_map = {}
+    for src in (secondary, primary):
+        for p in src.get("pending_predictions", []):
+            if not _is_buy_signal(p.get("signal_given", "")):
+                continue
+            key = (p.get("symbol"), str(p.get("date", ""))[:10], p.get("vade_type"))
+            if key in verified_keys:
+                continue
+            if key not in pen_map:
+                pen_map[key] = p
+    merged_pending = sorted(pen_map.values(), key=lambda x: x.get("date", ""))
+
+    base["recent_15_learnings"] = merged_recent
+    base["pending_predictions"] = merged_pending
+    return base
+
 def load_ledger():
     now_dt = now_tsi()
     candidates = [LEDGER_FILE, TMP_LEDGER_FILE]
@@ -496,31 +539,31 @@ def load_ledger():
         if os.path.getmtime(TMP_LEDGER_FILE) > os.path.getmtime(LEDGER_FILE):
             candidates = [TMP_LEDGER_FILE, LEDGER_FILE]
 
-    loaded = None
+    local_loaded = None
     for lf in candidates:
         if os.path.exists(lf):
             try:
                 with open(lf, "r", encoding="utf-8") as f:
                     data = json.load(f)
                     if "top_5_strategic_learnings" in data and "recent_15_learnings" in data:
-                        loaded = data
+                        local_loaded = data
                         break
             except Exception:
                 pass
 
-    # Vercel / bulut ortamında 'data' dalındaki daha güncel defter varsa senkronize et
-    if os.environ.get("VERCEL") or loaded is None:
-        try:
-            req = urllib.request.Request(DATA_BRANCH_LEDGER_URL, headers={"User-Agent": "FinanceBot/2.0"})
-            with urllib.request.urlopen(req, timeout=4) as r:
-                rem = json.loads(r.read().decode("utf-8"))
-            if rem and "recent_15_learnings" in rem:
-                loc_v = (loaded or {}).get("metadata", {}).get("last_verified", "")
-                rem_v = rem.get("metadata", {}).get("last_verified", "")
-                if loaded is None or rem_v > loc_v:
-                    loaded = rem
-        except Exception:
-            pass
+    # Her ortamda (Vercel, GitHub Actions, Lokal) 'data' dalındaki en güncel defteri çekip birleştir
+    remote_loaded = None
+    try:
+        bust_url = f"{DATA_BRANCH_LEDGER_URL}?t={int(time.time())}"
+        req = urllib.request.Request(bust_url, headers={"User-Agent": "FinanceBot/2.1"})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            rem = json.loads(r.read().decode("utf-8"))
+        if rem and "recent_15_learnings" in rem:
+            remote_loaded = rem
+    except Exception:
+        pass
+
+    loaded = _merge_ledgers(local_loaded, remote_loaded)
 
     if loaded is not None:
         cleaned = _sanitize_recent_list(loaded.get("recent_15_learnings", []), now_dt)
@@ -593,15 +636,22 @@ def verify_and_learn_from_history(current_results=None):
             if "raw_symbol" in asset:
                 price_map[asset["raw_symbol"]] = asset["current_price"]
 
-        # Bugünkü Kısa & Orta Vade AL / GÜÇLÜ AL tahminlerini bekleme havuzuna (pending) kaydet
+        # Bugünkü Kısa, Orta & Uzun Vade AL / GÜÇLÜ AL tahminlerini bekleme havuzuna (pending) kaydet
+        # Aynı hisse+vade için zaten son 3 gün içinde açık bir tahmin varsa gereksiz kopya oluşturma
         today_prefix = now_dt.strftime("%Y-%m-%d")
         existing_pending_keys = {(p.get("symbol"), p.get("date", "")[:10], p.get("vade_type")) for p in pending}
+        active_recent_sym_vade = set()
+        for p in pending:
+            pdt = _parse_date(p.get("date", ""))
+            if pdt and (now_dt - pdt).days <= 3:
+                active_recent_sym_vade.add((p.get("symbol"), p.get("vade_type")))
+
         for asset in current_results:
             vgrp = asset.get("vade_group", "")
             act = asset.get("action", "")
-            if vgrp in ("Kısa Vade", "Orta Vade") and _is_buy_signal(act):
+            if vgrp in ("Kısa Vade", "Orta Vade", "Uzun Vade") and _is_buy_signal(act):
                 key = (asset["symbol"], today_prefix, vgrp)
-                if key not in existing_pending_keys:
+                if key not in existing_pending_keys and (asset["symbol"], vgrp) not in active_recent_sym_vade:
                     tp = asset.get("trade_plan", {})
                     entry_p = tp.get("wait_for_dip_price") if tp.get("is_dip_entry") else tp.get("entry")
                     if entry_p and tp.get("target"):
@@ -618,6 +668,7 @@ def verify_and_learn_from_history(current_results=None):
                             "stop_price": round(float(tp.get("stop", entry_p * 0.95)), 2)
                         })
                         existing_pending_keys.add(key)
+                        active_recent_sym_vade.add((asset["symbol"], vgrp))
 
     # Kısa vade hibrit doğrulama için >= 1 günlük bekleyen sembollerin günlük OHLC barlarını paralel çek
     short_term_syms = set()
@@ -699,8 +750,9 @@ def verify_and_learn_from_history(current_results=None):
                 resolved_days = SHORT_TERM_HYBRID_MAX_DAYS
                 outcome_kind = "timeout"
         else:
-            # Orta Vade: >= 14 gün
-            if elapsed_days < MIN_DAYS_MEDIUM_TERM:
+            # Orta Vade: >= 14 gün | Uzun Vade: >= 30 gün
+            req_d = MIN_DAYS_LONG_TERM if p.get("vade_type") == "Uzun Vade" else MIN_DAYS_MEDIUM_TERM
+            if elapsed_days < req_d:
                 still_pending.append(p)
                 continue
             resolved_price = price_map.get(p["symbol"]) or price_map.get(p.get("raw_symbol"))
@@ -762,18 +814,56 @@ def verify_and_learn_from_history(current_results=None):
             "status_badge": status_badge
         })
 
-    # Yalnızca son 45 günün bekleyen tahminlerini tut
-    ledger["pending_predictions"] = [
+    # Yalnızca son 45 günün bekleyen tahminlerini tut ve canlı takip özetini üret
+    kept_pending = [
         p for p in still_pending
         if _parse_date(p.get("date", "")) and (now_dt - _parse_date(p["date"])).days <= 45
     ]
+    ledger["pending_predictions"] = kept_pending
+
+    # Bekleyen tahminlerin canlı durumunu (anlık fiyat, kâr/zarar, kalan gün) UI için tekilleştirerek hazırla
+    live_pending_summary = []
+    seen_pen_ui = set()
+    for p in sorted(kept_pending, key=lambda x: x.get("date", "")):
+        ukey = (p.get("symbol"), p.get("vade_type"))
+        if ukey in seen_pen_ui:
+            continue
+        seen_pen_ui.add(ukey)
+        p_dt = _parse_date(p.get("date", ""))
+        el_d = int((now_dt - p_dt).total_seconds() // 86400) if p_dt else 0
+        max_d = SHORT_TERM_HYBRID_MAX_DAYS if p.get("vade_type") == "Kısa Vade" else (MIN_DAYS_LONG_TERM if p.get("vade_type") == "Uzun Vade" else MIN_DAYS_MEDIUM_TERM)
+        rem_d = max(0, max_d - el_d)
+        curr_p = price_map.get(p["symbol"]) or price_map.get(p.get("raw_symbol"))
+        ep = float(p["entry_price"])
+        tp = float(p["target_price"])
+        sp = float(p.get("stop_price") or round(ep * 0.95, 2))
+        live_gain = round(((curr_p - ep) / ep) * 100, 2) if (curr_p and ep > 0) else None
+        live_pending_summary.append({
+            "date": p.get("date"),
+            "symbol": p.get("symbol"),
+            "market": p.get("market", "US"),
+            "currency": p.get("currency", "$"),
+            "vade_type": p.get("vade_type"),
+            "signal_given": p.get("signal_given"),
+            "entry_price": ep,
+            "target_price": tp,
+            "stop_price": sp,
+            "current_price": round(float(curr_p), 2) if curr_p else None,
+            "live_gain_pct": live_gain,
+            "elapsed_days": el_d,
+            "days_remaining": rem_d,
+            "max_days": max_d
+        })
 
     recent.sort(key=lambda x: x.get("date", ""), reverse=True)
     ledger["recent_15_learnings"] = recent[:15]
     ledger["post_mortems"] = recent[:15]
+    ledger["active_pending_status"] = live_pending_summary
     ledger["top_5_strategic_learnings"] = TOP_5_STRATEGIC_LEARNINGS
     ledger["active_rules_learned"] = [r["title"] for r in TOP_5_STRATEGIC_LEARNINGS]
     ledger["stats"] = _recompute_stats(ledger["recent_15_learnings"])
+    ledger["stats"]["pending_active_count"] = len(live_pending_summary)
+    ledger["stats"]["pending_total_records"] = len(kept_pending)
 
     save_ledger(ledger)
     return ledger
