@@ -119,7 +119,7 @@ OPPORTUNITY_BIST_TICKERS = [
 ]
 
 MANDATORY_BIST_SYMBOLS = {"ASELS", "TCELL", "TUPRS", "THYAO", "HALKB", "ENJSA"}
-MANDATORY_US_SYMBOLS = {"BBH", "IBB", "NVDA", "AVGO", "TSM", "AMD", "AEP", "ASML", "VIAV", "KOID", "AAPL", "PLTR", "IWM"}
+MANDATORY_US_SYMBOLS = {"BBH", "IBB", "NVDA", "AVGO", "TSM", "AMD", "AEP", "ASML", "VIAV", "KOID", "AAPL", "PLTR", "IWM", "LLY"}
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 os.makedirs(DATA_DIR, exist_ok=True)
