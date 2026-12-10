@@ -114,6 +114,38 @@ KUTAY_POSITIONS_DEF = [
                 "note": "60 günlük zirve ($296.18) üstü gerçekçi kanal"
             }
         }
+    },
+    {
+        "symbol": "LLY",
+        "raw_symbol": "LLY",
+        "name": "Eli Lilly and Company",
+        "market": "US",
+        "currency": "$",
+        "entry_cost": 1369.00,
+        "confidence": 86,
+        "estimated_accuracy": 82,
+        "accuracy_summary": "+%57 Gelir Büyümesi, $30B Geri Alım & EMA50 ($1,340) Destek Bölgesi",
+        "accuracy_details": "SEC EDGAR verisinde +%57 gelir büyümesi ve %31.2 net kâr marjıyla lider; $1,340.45 (EMA50) ve $1,178.07 (EMA200) üzerinde ana yükseliş trendi korunuyor. Yukarıda EMA20 ($1,392.04), $1,445 bandı ve 52h zirve ($1,475.25) üstü $1,510 basamakları yer alıyor.",
+        "recommended_key": "medium",
+        "recommended_vade": "Orta Vade (2 Hafta - 2 Ay)",
+        "recommended_reason": "$1,369.00 maliyetinizin ardından kısa vadeli haber gürültüsü soğuduğunda $30B geri alım desteğiyle 2 hafta - 2 ay içinde $1,430-$1,450 ($1,445 hedef, +%5.55 kâr) bandına dönüş en yüksek isabetli stratejidir.",
+        "targets": {
+            "short": {
+                "label": "Kısa Vade (3 - 10 Gün)",
+                "price": 1405.00,
+                "note": "EMA20 ($1,392.04) üstü ilk teknik toparlanma bandı"
+            },
+            "medium": {
+                "label": "Orta Vade (2 Hafta - 2 Ay)",
+                "price": 1445.00,
+                "note": "8 Aralık zirvesi ($1,451.26) ve $1,430-$1,450 hedef satış bölgesi"
+            },
+            "long": {
+                "label": "Uzun Vade (2 Ay - 6 Ay)",
+                "price": 1510.00,
+                "note": "52 hafta zirvesi ($1,475.25) kırılımı & Wall Street konsensüsü"
+            }
+        }
     }
 ]
 
@@ -171,7 +203,8 @@ def generate_dynamic_status(sym, curr_p, entry_c, diff, diff_pct, currency):
         "THYAO": "EMA20 (₺308.50) üzerinde dengeleniyor; kargo ve dış hat yolcu hacmi orta-uzun vadeli toparlanmayı destekliyor.",
         "TUPRS": "EMA200 (₺329.50) kurumsal desteği üzerinde güçlü duruyor; yüksek net nakit pozisyonu faiz ortamında ekstra getiri sağlıyor.",
         "AVGO": "Teknoloji satışlarıyla geri çekilse de Google ve Meta özel AI çip (ASIC) talebi ve VMware nakit akışı uzun vadeli ana katalizördür.",
-        "IWM": "ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($287.80) bandına yönelmesi beklenir."
+        "IWM": "ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($287.80) bandına yönelmesi beklenir.",
+        "LLY": "Mounjaro/Zepbound liderliği, +%57 gelir büyümesi ve $30B hisse geri alım desteğiyle EMA50 ($1,340) üzerinde ana yükseliş trendini koruyor."
     }
     base_thesis = theses.get(sym, "Teknik ve makro göstergeler izleniyor.")
 

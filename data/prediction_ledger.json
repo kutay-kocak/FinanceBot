@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-11-01",
-    "last_verified": "2026-12-10 23:45:01",
+    "last_verified": "2026-12-11 02:09:27",
     "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-    "total_simulation_runs": 851,
+    "total_simulation_runs": 856,
     "min_verification_days": 10,
     "short_term_max_days": 10,
     "medium_term_min_days": 14,
@@ -17,7 +17,7 @@
     "avg_profit_ratio": 2.1,
     "system_health": "DENGELİ / GELİŞİYOR ⭐⭐⭐⭐",
     "pending_active_count": 6,
-    "pending_total_records": 13
+    "pending_total_records": 12
   },
   "top_5_strategic_learnings": [
     {
@@ -88,6 +88,25 @@
     },
     {
       "id": "LOG-16",
+      "date": "2026-12-01 00:04",
+      "symbol": "THYAO",
+      "market": "BIST",
+      "currency": "₺",
+      "vade_type": "Kısa Vade",
+      "signal_given": "AL (Düşüşü Bekle)",
+      "entry_price": 306.03,
+      "target_price": 329.7,
+      "target_gain_pct": 7.73,
+      "realized_price_3_7d": 309.5,
+      "realized_gain_pct": 1.13,
+      "realized_duration": "10 günde pozitif sonuçlandı (Hibrit)",
+      "target_hit_rate_pct": 14.6,
+      "hit_verdict": "📈 %14 POZİTİF KAPANIŞ (10 Günde)",
+      "status_type": "success",
+      "status_badge": "KÂR ALINDI"
+    },
+    {
+      "id": "LOG-16",
       "date": "2026-11-30 08:05",
       "symbol": "THYAO",
       "market": "BIST",
@@ -332,25 +351,6 @@
       "hit_verdict": "🛑 %0 STOP DİSİPLİNİ (7 Günde)",
       "status_type": "danger",
       "status_badge": "STOP OLUNDU"
-    },
-    {
-      "id": "LOG-05",
-      "date": "2026-11-06 18:15",
-      "symbol": "XBI",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Kısa Vade",
-      "signal_given": "AL",
-      "entry_price": 152.21,
-      "target_price": 159.5,
-      "target_gain_pct": 4.79,
-      "realized_price_3_7d": 156.31,
-      "realized_gain_pct": 2.69,
-      "realized_duration": "5 günde pozitif sonuçlandı",
-      "target_hit_rate_pct": 56.2,
-      "hit_verdict": "📈 %56 POZİTİF KAPANIŞ (5 Günde)",
-      "status_type": "success",
-      "status_badge": "KÂR ALINDI"
     }
   ],
   "post_mortems": [
@@ -375,6 +375,25 @@
     },
     {
       "id": "LOG-16",
+      "date": "2026-12-01 00:04",
+      "symbol": "THYAO",
+      "market": "BIST",
+      "currency": "₺",
+      "vade_type": "Kısa Vade",
+      "signal_given": "AL (Düşüşü Bekle)",
+      "entry_price": 306.03,
+      "target_price": 329.7,
+      "target_gain_pct": 7.73,
+      "realized_price_3_7d": 309.5,
+      "realized_gain_pct": 1.13,
+      "realized_duration": "10 günde pozitif sonuçlandı (Hibrit)",
+      "target_hit_rate_pct": 14.6,
+      "hit_verdict": "📈 %14 POZİTİF KAPANIŞ (10 Günde)",
+      "status_type": "success",
+      "status_badge": "KÂR ALINDI"
+    },
+    {
+      "id": "LOG-16",
       "date": "2026-11-30 08:05",
       "symbol": "THYAO",
       "market": "BIST",
@@ -619,25 +638,6 @@
       "hit_verdict": "🛑 %0 STOP DİSİPLİNİ (7 Günde)",
       "status_type": "danger",
       "status_badge": "STOP OLUNDU"
-    },
-    {
-      "id": "LOG-05",
-      "date": "2026-11-06 18:15",
-      "symbol": "XBI",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Kısa Vade",
-      "signal_given": "AL",
-      "entry_price": 152.21,
-      "target_price": 159.5,
-      "target_gain_pct": 4.79,
-      "realized_price_3_7d": 156.31,
-      "realized_gain_pct": 2.69,
-      "realized_duration": "5 günde pozitif sonuçlandı",
-      "target_hit_rate_pct": 56.2,
-      "hit_verdict": "📈 %56 POZİTİF KAPANIŞ (5 Günde)",
-      "status_type": "success",
-      "status_badge": "KÂR ALINDI"
     }
   ],
   "active_rules_learned": [
@@ -707,18 +707,6 @@
       "entry_price": 212.1,
       "target_price": 236.16,
       "stop_price": 203.62
-    },
-    {
-      "date": "2026-12-01 00:04",
-      "symbol": "THYAO",
-      "raw_symbol": "THYAO.IS",
-      "market": "BIST",
-      "currency": "₺",
-      "vade_type": "Kısa Vade",
-      "signal_given": "AL (Düşüşü Bekle)",
-      "entry_price": 306.03,
-      "target_price": 329.7,
-      "stop_price": 298.38
     },
     {
       "date": "2026-12-02 00:11",
@@ -816,24 +804,24 @@
       "entry_price": 210.26,
       "target_price": 234.1,
       "stop_price": 201.85,
-      "current_price": null,
-      "live_gain_pct": null,
+      "current_price": 219.05,
+      "live_gain_pct": 4.18,
       "elapsed_days": 13,
       "days_remaining": 1,
       "max_days": 14
     },
     {
-      "date": "2026-12-01 00:04",
+      "date": "2026-12-02 00:11",
       "symbol": "THYAO",
       "market": "BIST",
       "currency": "₺",
       "vade_type": "Kısa Vade",
       "signal_given": "AL (Düşüşü Bekle)",
-      "entry_price": 306.03,
-      "target_price": 329.7,
-      "stop_price": 298.38,
-      "current_price": null,
-      "live_gain_pct": null,
+      "entry_price": 309.67,
+      "target_price": 333.61,
+      "stop_price": 301.91,
+      "current_price": 314.0,
+      "live_gain_pct": 1.4,
       "elapsed_days": 9,
       "days_remaining": 1,
       "max_days": 10
@@ -848,8 +836,8 @@
       "entry_price": 171.78,
       "target_price": 194.59,
       "stop_price": 163.98,
-      "current_price": null,
-      "live_gain_pct": null,
+      "current_price": 180.87,
+      "live_gain_pct": 5.29,
       "elapsed_days": 8,
       "days_remaining": 2,
       "max_days": 10
@@ -864,8 +852,8 @@
       "entry_price": 340.4,
       "target_price": 379.89,
       "stop_price": 326.78,
-      "current_price": null,
-      "live_gain_pct": null,
+      "current_price": 332.25,
+      "live_gain_pct": -2.39,
       "elapsed_days": 8,
       "days_remaining": 6,
       "max_days": 14
@@ -880,10 +868,10 @@
       "entry_price": 343.43,
       "target_price": 409.27,
       "stop_price": 321.11,
-      "current_price": null,
-      "live_gain_pct": null,
-      "elapsed_days": 1,
-      "days_remaining": 29,
+      "current_price": 341.43,
+      "live_gain_pct": -0.58,
+      "elapsed_days": 2,
+      "days_remaining": 28,
       "max_days": 30
     },
     {
@@ -896,10 +884,10 @@
       "entry_price": 122.4,
       "target_price": 145.87,
       "stop_price": 114.44,
-      "current_price": null,
-      "live_gain_pct": null,
-      "elapsed_days": 1,
-      "days_remaining": 29,
+      "current_price": 124.07,
+      "live_gain_pct": 1.36,
+      "elapsed_days": 2,
+      "days_remaining": 28,
       "max_days": 30
     }
   ]
