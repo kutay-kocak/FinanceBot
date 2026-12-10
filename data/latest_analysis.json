@@ -1,8 +1,8 @@
 {
   "metadata": {
     "last_run": "2026-12-10 11:56:53",
-    "last_simulation_run": "2026-12-10 20:26:43",
-    "last_price_update": "2026-12-10 22:21:41",
+    "last_simulation_run": "2026-12-10 22:28:54",
+    "last_price_update": "2026-12-10 23:44:54",
     "timezone": "TSİ (UTC+3)",
     "status": "Aktif",
     "total_analyzed": 51,
@@ -24,7 +24,7 @@
   "kutay_portfolio": {
     "metadata": {
       "owner": "Kutay",
-      "last_evaluated": "2026-12-10 22:21:44",
+      "last_evaluated": "2026-12-10 23:44:56",
       "total_positions": 3,
       "closed_count": 2,
       "profitable_count": 0,
@@ -91,17 +91,17 @@
         "market": "US",
         "currency": "$",
         "entry_cost": 353.87,
-        "current_price": 325.19,
-        "pnl_amount": -28.68,
-        "pnl_percent": -8.1,
+        "current_price": 326.51,
+        "pnl_amount": -27.36,
+        "pnl_percent": -7.73,
         "is_profitable": false,
         "confidence": 85,
         "estimated_accuracy": 80,
         "accuracy_summary": "Aşırı Satım Tepkisi (RSI ~40) & Özel AI Çip (ASIC) Bilançosu",
         "accuracy_details": "Sert düzeltme sonrası RSI 40 destek bölgesinde dengeleniyor; yukarıda EMA20 ($327.20), EMA50 ($339.60) ve EMA200 ($369.53) teknik basamakları yer alıyor.",
-        "status_tag": "GERİ ÇEKİLMEDE (-%8.1)",
+        "status_tag": "GERİ ÇEKİLMEDE (-%7.73)",
         "status_type": "loss",
-        "special_analysis": "Anlık fiyat ($325.19), alış maliyetinizin ($353.87) -%8.1 (-$28.68 / hisse) altında. Teknoloji satışlarıyla geri çekilse de Google ve Meta özel AI çip (ASIC) talebi ve VMware nakit akışı uzun vadeli ana katalizördür.",
+        "special_analysis": "Anlık fiyat ($326.51), alış maliyetinizin ($353.87) -%7.73 (-$27.36 / hisse) altında. Teknoloji satışlarıyla geri çekilse de Google ve Meta özel AI çip (ASIC) talebi ve VMware nakit akışı uzun vadeli ana katalizördür.",
         "recommended_key": "long",
         "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
         "recommended_reason": "$353.87 maliyetiniz mevcut düzeltme fiyatının üzerinde kaldığı için kısa vadeli tepkiler başabaşa yetmez; Aralık bilançosu ve 2027 AI çip siparişleriyle EMA200 ($372.00, +%5.12 kâr) hedefini beklemek en rasyonel yaklaşımdır.",
@@ -112,7 +112,7 @@
             "price": 322.0,
             "note": "EMA20 ($327.20) öncesi ilk teknik tepki bandı",
             "gain_from_cost_pct": -9.01,
-            "gain_from_current_pct": -0.98,
+            "gain_from_current_pct": -1.38,
             "is_recommended": false
           },
           "medium": {
@@ -120,7 +120,7 @@
             "price": 348.0,
             "note": "Bilanço dönemi EMA50 ($339.60) üstü toparlanma",
             "gain_from_cost_pct": -1.66,
-            "gain_from_current_pct": 7.01,
+            "gain_from_current_pct": 6.58,
             "is_recommended": false
           },
           "long": {
@@ -128,7 +128,7 @@
             "price": 372.0,
             "note": "EMA200 ($369.53) ve son 20g zirve ($369.82) bölgesi",
             "gain_from_cost_pct": 5.12,
-            "gain_from_current_pct": 14.39,
+            "gain_from_current_pct": 13.93,
             "is_recommended": true
           }
         }
@@ -140,17 +140,17 @@
         "market": "US",
         "currency": "$",
         "entry_cost": 288.0,
-        "current_price": 264.95,
-        "pnl_amount": -23.05,
-        "pnl_percent": -8.0,
+        "current_price": 264.77,
+        "pnl_amount": -23.23,
+        "pnl_percent": -8.07,
         "is_profitable": false,
         "confidence": 75,
         "estimated_accuracy": 74,
         "accuracy_summary": "Tahvil Faizi Hassasiyeti & EMA200 ($287.82) Mıknatıs Etkisi",
         "accuracy_details": "Günlük oynaklığı düşük (%2.18 ATR) bir endeks ETF'sidir; sırasıyla EMA50 ($277.54), EMA200 ($287.82) ve 60 günlük tepe ($296.18) seviyeleri gerçekçi hedeflerdir.",
-        "status_tag": "GERİ ÇEKİLMEDE (-%8.0)",
+        "status_tag": "GERİ ÇEKİLMEDE (-%8.07)",
         "status_type": "loss",
-        "special_analysis": "Anlık fiyat ($264.95), alış maliyetinizin ($288.00) -%8.0 (-$23.05 / hisse) altında. ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($287.80) bandına yönelmesi beklenir.",
+        "special_analysis": "Anlık fiyat ($264.77), alış maliyetinizin ($288.00) -%8.07 (-$23.23 / hisse) altında. ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($287.80) bandına yönelmesi beklenir.",
         "recommended_key": "long",
         "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
         "recommended_reason": "ABD 10Y tahvil faizi (%4.85) baskısı nedeniyle orta vadede $287.50 başabaş bölgesine ulaşması, 2-6 aylık vadede ise $298.00 (+%3.47 net kâr) hedefine geçmesi gerçekçi senaryodur.",
@@ -161,7 +161,7 @@
             "price": 275.5,
             "note": "EMA20 ($272.12) üstü & EMA50 ($277.54) testi",
             "gain_from_cost_pct": -4.34,
-            "gain_from_current_pct": 3.98,
+            "gain_from_current_pct": 4.05,
             "is_recommended": false
           },
           "medium": {
@@ -169,7 +169,7 @@
             "price": 287.5,
             "note": "EMA200 ($287.82) ve başabaş denge bölgesi",
             "gain_from_cost_pct": -0.17,
-            "gain_from_current_pct": 8.51,
+            "gain_from_current_pct": 8.58,
             "is_recommended": false
           },
           "long": {
@@ -177,7 +177,7 @@
             "price": 298.0,
             "note": "60 günlük zirve ($296.18) üstü gerçekçi kanal",
             "gain_from_cost_pct": 3.47,
-            "gain_from_current_pct": 12.47,
+            "gain_from_current_pct": 12.55,
             "is_recommended": true
           }
         }
@@ -215,9 +215,9 @@
   "learning_report": {
     "metadata": {
       "created_at": "2026-11-01",
-      "last_verified": "2026-12-10 22:21:45",
+      "last_verified": "2026-12-10 23:44:57",
       "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-      "total_simulation_runs": 839,
+      "total_simulation_runs": 850,
       "min_verification_days": 10,
       "short_term_max_days": 10,
       "medium_term_min_days": 14,
@@ -1030,8 +1030,8 @@
         "entry_price": 210.26,
         "target_price": 234.1,
         "stop_price": 201.85,
-        "current_price": 219.04,
-        "live_gain_pct": 4.18,
+        "current_price": 219.28,
+        "live_gain_pct": 4.29,
         "elapsed_days": 13,
         "days_remaining": 1,
         "max_days": 14
@@ -1062,8 +1062,8 @@
         "entry_price": 171.78,
         "target_price": 194.59,
         "stop_price": 163.98,
-        "current_price": 182.41,
-        "live_gain_pct": 6.19,
+        "current_price": 181.26,
+        "live_gain_pct": 5.52,
         "elapsed_days": 8,
         "days_remaining": 2,
         "max_days": 10
@@ -1094,8 +1094,8 @@
         "entry_price": 343.43,
         "target_price": 409.27,
         "stop_price": 321.11,
-        "current_price": 342.83,
-        "live_gain_pct": -0.17,
+        "current_price": 342.29,
+        "live_gain_pct": -0.33,
         "elapsed_days": 1,
         "days_remaining": 29,
         "max_days": 30
@@ -1110,8 +1110,8 @@
         "entry_price": 122.4,
         "target_price": 145.87,
         "stop_price": 114.44,
-        "current_price": 124.66,
-        "live_gain_pct": 1.85,
+        "current_price": 124.27,
+        "live_gain_pct": 1.53,
         "elapsed_days": 1,
         "days_remaining": 29,
         "max_days": 30
@@ -1121,7 +1121,7 @@
   "market_outlook": {
     "bist": {
       "market": "BIST",
-      "last_updated": "2026-12-10 22:21 TSİ",
+      "last_updated": "2026-12-10 23:44 TSİ",
       "market_trends": {
         "benchmark": "BIST 100",
         "short": {
@@ -1151,22 +1151,22 @@
       },
       "live_news": [
         {
-          "title": "SABAH RAPORU: Borsa İstanbul’da tepki alımları güçlendi, gözler TCMB faiz kararı ve ABD enflasyonunda",
-          "source": "Para Analiz",
-          "published_at": "10.12.2026 08:51 TSİ",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVk91U0l5VlQzbFhqdDlXNWtoWHhjdXNmQUQwbjRUbWVzNHlQLThrbktZZzlNT2pIMEYwQ2NEZGFJbkFWa2N3dXgzVzM4dG9maUZQZHp6Q1FfTlkyLU9lZkwxQ2JPS0VweTJweE5iaTlOeGJlU21DbkQ5aExScHM2TFI1WThkT0ZwUUt3QVB2RGViMTNPX0xqQjF6akdMeG5odjdRYkZMRnZob2dUSzJYVE50bDhDcTg?oc=5"
-        },
-        {
           "title": "Borsada gözler Merkez Bankası'na çevrildi! BIST 100 endeksi 10.800 puanın altında",
           "source": "İstanbul Ticaret Gazetesi",
           "published_at": "10.12.2026 10:45 TSİ",
           "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPREhHVE1LQl9DLVNCMDZtMnprZElKMXJtNTVQaW1UMF9wZ2pwc0dRbG1RQjlEM2M5TlhtVjhPbVVSQlVIOExYY19hN0lSaFF4YnRaYXdhQ3pGM1pXSS01T0JFSkhDNS13eGJLQTVDbWxlVWhwY0twVjJPMVhhakIxTXRXTHJEblQ1MlBsVGVVTnlXWHRHYS1xbVF1bGRrYXNGSl8wS0JweTFId3dwWUdNVUVJV2c?oc=5"
         },
         {
-          "title": "Borsa güne düşüşle başladı",
-          "source": "Anadolu Ajansı",
-          "published_at": "10.12.2026 10:04 TSİ",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBVOV9tYkRVcEROMVZ1NTlmdXVRMWtSS3lfRG0zdEVGR1FWVThUOHR2NnlHOHE4bnA0SnlBM2ZvTTZGU3N0OWVSXzNybmNCRkNTd0NncXhVYUdlVm9QSWd5OVBybHlZVFFjLVBod2ZGTXY?oc=5"
+          "title": "SABAH RAPORU: Borsa İstanbul’da tepki alımları güçlendi, gözler TCMB faiz kararı ve ABD enflasyonunda",
+          "source": "Para Analiz",
+          "published_at": "10.12.2026 08:51 TSİ",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVk91U0l5VlQzbFhqdDlXNWtoWHhjdXNmQUQwbjRUbWVzNHlQLThrbktZZzlNT2pIMEYwQ2NEZGFJbkFWa2N3dXgzVzM4dG9maUZQZHp6Q1FfTlkyLU9lZkwxQ2JPS0VweTJweE5iaTlOeGJlU21DbkQ5aExScHM2TFI1WThkT0ZwUUt3QVB2RGViMTNPX0xqQjF6akdMeG5odjdRYkZMRnZob2dUSzJYVE50bDhDcTg?oc=5"
+        },
+        {
+          "title": "SON DAKİKA | Borsa İstanbul güne düşüşle başladı! Gözler Merkez Bankası'nın faiz kararında",
+          "source": "CNN Türk Finans",
+          "published_at": "10.12.2026 10:00 TSİ",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPLXNiM0pfWGtXT1RfcGxMNS00WlN0RmdTY3lfbzBpTk1jNXMxbEFac2dXbGRXbTR3cjdRMjRVVzdOLWJQUklBbDk2Nk9VeUtQdEJpcEZGc0FTaG1ITno3UUFNaUhCVG5faVhWOFlvU3pkNEs2RE5tMmY2d1p4WXZVVGYwSVBkdFAyZjBPQkVxZGRxZ0dLc09FSmRrLVc0aDNqbUp6RDRCSi1idG00eVdIMnU3VGdEQ0hlUk5kd1F2TllNb05MbThzV0wzd3A5TTdSRFB3?oc=5"
         }
       ],
       "current_regime": {
@@ -1216,34 +1216,34 @@
     },
     "us": {
       "market": "US",
-      "last_updated": "2026-12-10 22:21 TSİ",
+      "last_updated": "2026-12-10 23:44 TSİ",
       "market_trends": {
         "benchmark": "S&P 500",
         "short": {
           "window": "Kısa Vade (5-20g)",
           "label": "Düşüş",
-          "score": 18.2,
-          "ret_pct": -7.23,
-          "ret_5d_pct": -4.56
+          "score": 18.1,
+          "ret_pct": -7.25,
+          "ret_5d_pct": -4.58
         },
         "medium": {
           "window": "Orta Vade (20-60g)",
           "label": "Düşüş",
-          "score": 29.3,
-          "ret_pct": -6.4
+          "score": 29.2,
+          "ret_pct": -6.42
         },
         "long": {
           "window": "Uzun Vade (60-200g)",
           "label": "Yatay",
           "score": 41.8,
-          "ret_pct": -5.41
+          "ret_pct": -5.43
         }
       },
       "live_indicators": {
-        "S&P 500": "7,068.46 (%-2.61)",
-        "NASDAQ": "23,406.37 (%-2.73)",
-        "VIX": "26.05",
-        "ABD 10Y Tahvil": "%4.92"
+        "S&P 500": "7,067.09 (%-2.63)",
+        "NASDAQ": "23,413.95 (%-2.7)",
+        "VIX": "26.13",
+        "ABD 10Y Tahvil": "%4.93"
       },
       "live_news": [
         {
@@ -1266,10 +1266,10 @@
         }
       ],
       "current_regime": {
-        "title": "S&P 500: 7,068.46 (%-2.61) • ABD 10Y Tahvil: %4.92",
+        "title": "S&P 500: 7,067.09 (%-2.63) • ABD 10Y Tahvil: %4.93",
         "mood": "YÜKSEK VOLATİLİTE & ŞAHİN FED BASKISI",
-        "summary": "ABD piyasalarında S&P 500 7,068.46 (%-2.61), Nasdaq 23,406.37 (%-2.73) seviyesinde seyrederken, korku endeksi YÜKSEK (VIX: 26.05 • %+25.66) ve ABD 10 Yıllık Tahvil getirisi %4.92 düzeyinde bulunuyor. Tahvil faizlerindeki yüksek seyir ve 9 Aralık FOMC toplantısı öncesi şahin Fed beklentileri teknoloji (AVGO, NVDA) ve küçük ölçekli şirketlerde (IWM) sert dalgalanmalar yaratıyor.",
-        "volatility_index": "YÜKSEK (VIX: 26.05 • %+25.66)"
+        "summary": "ABD piyasalarında S&P 500 7,067.09 (%-2.63), Nasdaq 23,413.95 (%-2.7) seviyesinde seyrederken, korku endeksi YÜKSEK (VIX: 26.13 • %+26.05) ve ABD 10 Yıllık Tahvil getirisi %4.93 düzeyinde bulunuyor. Tahvil faizlerindeki yüksek seyir ve 9 Aralık FOMC toplantısı öncesi şahin Fed beklentileri teknoloji (AVGO, NVDA) ve küçük ölçekli şirketlerde (IWM) sert dalgalanmalar yaratıyor.",
+        "volatility_index": "YÜKSEK (VIX: 26.13 • %+26.05)"
       },
       "forecast_7d": {
         "period": "Önümüzdeki 7 Gün",
@@ -1311,9 +1311,9 @@
       },
       "fed_rate_decision": {
         "status": "active",
-        "last_updated": "2026-12-10 22:21 TSİ",
+        "last_updated": "2026-12-10 23:45 TSİ",
         "regime_bias": "HAWKISH_HIKE",
-        "us_10y_numeric": 4.92,
+        "us_10y_numeric": 4.93,
         "us_3m_numeric": 4.24,
         "decision_info": {
           "title": "FED Faiz Kararı & Konsensüs Radarı",
@@ -1323,7 +1323,7 @@
           "current_rate_range": "%3.75 - %4.00",
           "expected_rate_range": "%4.00 - %4.25 (+25 bps)",
           "us_3m_tbill": "%4.24",
-          "us_10y_yield": "%4.92"
+          "us_10y_yield": "%4.93"
         },
         "consensus_percentages": {
           "cut_percent": 0.0,
@@ -1348,7 +1348,7 @@
           "dominant_verdict": "FAİZ ARTIRIMI (+25 bps • %88.0)",
           "dominant_color": "rose",
           "sector_tilt_note": "Faiz artırımı beklentisi baskın: Büyük ölçekli, yüksek nakitli ve düşük borçlu şirketler öne çıkar; borçlu/küçük ölçekli hisseler baskı görür.",
-          "rationale": "25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: 22 Artırım (18 ekonomist, 4 medya) • 3 Sabit (2 ekonomist, 1 medya) • 0 İndirim (0 ekonomist, 0 medya). ABD 3A Bono: %4.24 | 10Y Tahvil: %4.92."
+          "rationale": "25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: 22 Artırım (18 ekonomist, 4 medya) • 3 Sabit (2 ekonomist, 1 medya) • 0 İndirim (0 ekonomist, 0 medya). ABD 3A Bono: %4.24 | 10Y Tahvil: %4.93."
         },
         "total_commentators_count": 20,
         "total_media_count": 5,
@@ -1486,9 +1486,9 @@
   },
   "fed_rate_decision": {
     "status": "active",
-    "last_updated": "2026-12-10 22:21 TSİ",
+    "last_updated": "2026-12-10 23:45 TSİ",
     "regime_bias": "HAWKISH_HIKE",
-    "us_10y_numeric": 4.92,
+    "us_10y_numeric": 4.93,
     "us_3m_numeric": 4.24,
     "decision_info": {
       "title": "FED Faiz Kararı & Konsensüs Radarı",
@@ -1498,7 +1498,7 @@
       "current_rate_range": "%3.75 - %4.00",
       "expected_rate_range": "%4.00 - %4.25 (+25 bps)",
       "us_3m_tbill": "%4.24",
-      "us_10y_yield": "%4.92"
+      "us_10y_yield": "%4.93"
     },
     "consensus_percentages": {
       "cut_percent": 0.0,
@@ -1523,7 +1523,7 @@
       "dominant_verdict": "FAİZ ARTIRIMI (+25 bps • %88.0)",
       "dominant_color": "rose",
       "sector_tilt_note": "Faiz artırımı beklentisi baskın: Büyük ölçekli, yüksek nakitli ve düşük borçlu şirketler öne çıkar; borçlu/küçük ölçekli hisseler baskı görür.",
-      "rationale": "25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: 22 Artırım (18 ekonomist, 4 medya) • 3 Sabit (2 ekonomist, 1 medya) • 0 İndirim (0 ekonomist, 0 medya). ABD 3A Bono: %4.24 | 10Y Tahvil: %4.92."
+      "rationale": "25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: 22 Artırım (18 ekonomist, 4 medya) • 3 Sabit (2 ekonomist, 1 medya) • 0 İndirim (0 ekonomist, 0 medya). ABD 3A Bono: %4.24 | 10Y Tahvil: %4.93."
     },
     "total_commentators_count": 20,
     "total_media_count": 5,
@@ -1837,7 +1837,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "MRVL",
@@ -1848,8 +1848,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 148.31,
-        "change_percent": -3.62,
+        "current_price": 147.39,
+        "change_percent": -4.22,
         "action": "İZLE / DİP BEKLE",
         "confidence": 57,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -1860,7 +1860,7 @@
           "target": 173.21,
           "stop": 135.45,
           "risk_reward": "1:2.52",
-          "profit_margin_percent": 16.79,
+          "profit_margin_percent": 17.52,
           "loss_risk_percent": 7.35,
           "rule": "146.19 güçlü desteğine inmesini İZLE ve BEKLE, 173.21 hedef, 135.45 zarar kes",
           "is_dip_entry": true,
@@ -1956,13 +1956,13 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 44.7,
-          "stop_rate": 48.4,
-          "open_rate": 6.9,
+          "target_rate": 43.3,
+          "stop_rate": 51.2,
+          "open_rate": 5.5,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
           "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -2024,7 +2024,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "PLTR",
@@ -2035,8 +2035,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 182.41,
-        "change_percent": -3.18,
+        "current_price": 181.26,
+        "change_percent": -3.79,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 55,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -2047,7 +2047,7 @@
           "target": 200.96,
           "stop": 181.44,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 10.17,
+          "profit_margin_percent": 10.87,
           "loss_risk_percent": 3.7,
           "rule": "188.41 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -2143,9 +2143,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 25.8,
-          "stop_rate": 74.1,
-          "open_rate": 0.1,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
@@ -2211,7 +2211,7 @@
           }
         },
         "macro_avg_score": 83.2,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "MU",
@@ -2222,8 +2222,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 721.43,
-        "change_percent": -2.39,
+        "current_price": 722.28,
+        "change_percent": -2.27,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 50,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -2234,7 +2234,7 @@
           "target": 829.1,
           "stop": 689.07,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 14.92,
+          "profit_margin_percent": 14.79,
           "loss_risk_percent": 6.77,
           "rule": "739.08 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -2330,9 +2330,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 38.1,
-          "stop_rate": 60.8,
-          "open_rate": 1.1,
+          "target_rate": 29.5,
+          "stop_rate": 70.0,
+          "open_rate": 0.5,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
@@ -2398,7 +2398,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "YKBNK",
@@ -2578,19 +2578,19 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "CRWD",
         "raw_symbol": "CRWD",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "CrowdStrike Holdings",
         "category": "Siber Güvenlik Lideri",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 234.48,
-        "change_percent": -4.83,
+        "current_price": 234.56,
+        "change_percent": -4.79,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 46,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -2601,7 +2601,7 @@
           "target": 270.38,
           "stop": 233.03,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 15.31,
+          "profit_margin_percent": 15.27,
           "loss_risk_percent": 5.41,
           "rule": "246.37 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -2697,9 +2697,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 20.7,
-          "stop_rate": 79.2,
-          "open_rate": 0.1,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 12,
           "replays": 10000,
@@ -2765,7 +2765,7 @@
           }
         },
         "macro_avg_score": 73.4,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "MPWR",
@@ -2776,8 +2776,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 1304.8,
-        "change_percent": -3.9,
+        "current_price": 1309.09,
+        "change_percent": -3.59,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 43,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -2788,7 +2788,7 @@
           "target": 1492.69,
           "stop": 1282.86,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 14.4,
+          "profit_margin_percent": 14.03,
           "loss_risk_percent": 5.52,
           "rule": "1357.8 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -2884,8 +2884,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 22.0,
-          "stop_rate": 78.0,
+          "target_rate": 19.4,
+          "stop_rate": 80.6,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 12,
@@ -2952,7 +2952,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "GARAN",
@@ -3132,7 +3132,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "THYAO",
@@ -3312,7 +3312,7 @@
           }
         },
         "macro_avg_score": 80.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "XBI",
@@ -3323,8 +3323,8 @@
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 156.22,
-        "change_percent": -2.68,
+        "current_price": 156.84,
+        "change_percent": -2.3,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 38,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -3335,7 +3335,7 @@
           "target": 167.74,
           "stop": 156.51,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 7.37,
+          "profit_margin_percent": 6.95,
           "loss_risk_percent": 2.5,
           "rule": "160.52 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -3492,7 +3492,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "AVGO",
@@ -3503,8 +3503,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 325.19,
-        "change_percent": 2.79,
+        "current_price": 326.51,
+        "change_percent": 3.21,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 37,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -3515,7 +3515,7 @@
           "target": 341.68,
           "stop": 302.31,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 5.07,
+          "profit_margin_percent": 4.65,
           "loss_risk_percent": 4.44,
           "rule": "316.37 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -3611,9 +3611,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 59.5,
-          "stop_rate": 37.4,
-          "open_rate": 3.1,
+          "target_rate": 61.8,
+          "stop_rate": 35.8,
+          "open_rate": 2.4,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
@@ -3679,7 +3679,7 @@
           }
         },
         "macro_avg_score": 80.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "AMD",
@@ -3690,8 +3690,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 412.94,
-        "change_percent": -5.69,
+        "current_price": 415.33,
+        "change_percent": -5.14,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -3702,7 +3702,7 @@
           "target": 492.41,
           "stop": 407.54,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 19.24,
+          "profit_margin_percent": 18.56,
           "loss_risk_percent": 6.92,
           "rule": "437.85 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -3798,9 +3798,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 19.4,
-          "stop_rate": 80.5,
-          "open_rate": 0.1,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
@@ -3866,7 +3866,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "VRT",
@@ -3877,8 +3877,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 171.3,
-        "change_percent": -7.42,
+        "current_price": 171.52,
+        "change_percent": -7.3,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -3889,7 +3889,7 @@
           "target": 206.74,
           "stop": 172.97,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 20.69,
+          "profit_margin_percent": 20.53,
           "loss_risk_percent": 6.52,
           "rule": "185.03 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -4053,7 +4053,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "NVDA",
@@ -4064,8 +4064,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 126.31,
-        "change_percent": -4.9,
+        "current_price": 126.63,
+        "change_percent": -4.66,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Kısa Vade (3 - 7 Gün)",
@@ -4076,7 +4076,7 @@
           "target": 148.21,
           "stop": 124.27,
           "risk_reward": "1:1.8",
-          "profit_margin_percent": 17.34,
+          "profit_margin_percent": 17.04,
           "loss_risk_percent": 6.44,
           "rule": "132.82 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -4172,9 +4172,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 18.6,
-          "stop_rate": 81.3,
-          "open_rate": 0.1,
+          "target_rate": 17.6,
+          "stop_rate": 82.4,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
@@ -4240,7 +4240,7 @@
           }
         },
         "macro_avg_score": 82.6,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "HALKB",
@@ -4420,7 +4420,7 @@
           }
         },
         "macro_avg_score": 73.6,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       }
     ],
     "orta_vade": [
@@ -4433,8 +4433,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 60.7,
-        "change_percent": -1.42,
+        "current_price": 60.64,
+        "change_percent": -1.51,
         "action": "İZLE / DİP BEKLE",
         "confidence": 64,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -4445,7 +4445,7 @@
           "target": 66.49,
           "stop": 56.15,
           "risk_reward": "1:3.42",
-          "profit_margin_percent": 9.54,
+          "profit_margin_percent": 9.65,
           "loss_risk_percent": 4.0,
           "rule": "58.49 güçlü desteğine inmesini İZLE ve BEKLE, 66.49 hedef, 56.15 zarar kes",
           "is_dip_entry": true,
@@ -4541,13 +4541,13 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 52.2,
-          "stop_rate": 19.3,
-          "open_rate": 28.5,
+          "target_rate": 51.0,
+          "stop_rate": 22.0,
+          "open_rate": 27.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
           "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -4609,19 +4609,19 @@
           }
         },
         "macro_avg_score": 74.6,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "VIAV",
         "raw_symbol": "VIAV",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "Viavi Solutions Inc.",
         "category": "Optik Ağ & 5G/AI Test",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 30.8,
-        "change_percent": -5.11,
+        "current_price": 30.53,
+        "change_percent": -5.94,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 55,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -4632,7 +4632,7 @@
           "target": 36.62,
           "stop": 30.38,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 18.9,
+          "profit_margin_percent": 19.95,
           "loss_risk_percent": 6.41,
           "rule": "32.46 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -4728,8 +4728,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 27.2,
-          "stop_rate": 72.8,
+          "target_rate": 13.4,
+          "stop_rate": 86.6,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
@@ -4796,7 +4796,7 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "TCELL",
@@ -4976,7 +4976,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "KCHOL",
@@ -5156,19 +5156,19 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "PANW",
         "raw_symbol": "PANW",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "Palo Alto Networks",
         "category": "Kurumsal Siber Güvenlik",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 442.06,
-        "change_percent": -3.03,
+        "current_price": 438.71,
+        "change_percent": -3.76,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 51,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -5179,7 +5179,7 @@
           "target": 496.11,
           "stop": 435.75,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 12.23,
+          "profit_margin_percent": 13.08,
           "loss_risk_percent": 4.41,
           "rule": "455.87 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -5275,8 +5275,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 29.6,
-          "stop_rate": 70.4,
+          "target_rate": 19.8,
+          "stop_rate": 80.2,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
@@ -5343,19 +5343,19 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "IWM",
         "raw_symbol": "IWM",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "iShares Russell 2000 ETF",
         "category": "ABD Küçük Ölçekli",
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 264.95,
-        "change_percent": -2.75,
+        "current_price": 264.77,
+        "change_percent": -2.82,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 45,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -5366,7 +5366,7 @@
           "target": 294.24,
           "stop": 261.54,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 11.05,
+          "profit_margin_percent": 11.13,
           "loss_risk_percent": 4.0,
           "rule": "272.44 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -5455,9 +5455,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 29.7,
-          "stop_rate": 68.0,
-          "open_rate": 2.3,
+          "target_rate": 23.0,
+          "stop_rate": 75.6,
+          "open_rate": 1.4,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
@@ -5523,7 +5523,7 @@
           }
         },
         "macro_avg_score": 72.9,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "SAHOL",
@@ -5703,19 +5703,19 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ANET",
         "raw_symbol": "ANET",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "Arista Networks Inc.",
         "category": "AI Veri Merkezi Ağları",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 190.05,
-        "change_percent": -2.54,
+        "current_price": 189.83,
+        "change_percent": -2.65,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 44,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -5726,7 +5726,7 @@
           "target": 213.36,
           "stop": 185.82,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 12.27,
+          "profit_margin_percent": 12.4,
           "loss_risk_percent": 4.71,
           "rule": "195.0 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -5822,8 +5822,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 25.4,
-          "stop_rate": 74.6,
+          "target_rate": 21.0,
+          "stop_rate": 79.0,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
@@ -5890,19 +5890,19 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "BBH",
         "raw_symbol": "BBH",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "VanEck Biotech ETF",
         "category": "Büyük Ölçekli Biyoteknoloji",
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 260.47,
-        "change_percent": -2.63,
+        "current_price": 260.89,
+        "change_percent": -2.47,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 43,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -5913,7 +5913,7 @@
           "target": 288.83,
           "stop": 256.73,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 10.89,
+          "profit_margin_percent": 10.71,
           "loss_risk_percent": 4.0,
           "rule": "267.43 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -6002,9 +6002,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 28.2,
-          "stop_rate": 69.9,
-          "open_rate": 1.9,
+          "target_rate": 22.8,
+          "stop_rate": 76.4,
+          "open_rate": 0.8,
           "historical_setup_count": 24,
           "historical_win_count": 15,
           "replays": 10000,
@@ -6070,7 +6070,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "META",
@@ -6081,8 +6081,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 645.39,
-        "change_percent": -0.89,
+        "current_price": 647.82,
+        "change_percent": -0.51,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 42,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -6093,7 +6093,7 @@
           "target": 703.27,
           "stop": 625.12,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 8.97,
+          "profit_margin_percent": 8.56,
           "loss_risk_percent": 4.0,
           "rule": "651.17 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -6189,9 +6189,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 31.4,
-          "stop_rate": 68.0,
-          "open_rate": 0.6,
+          "target_rate": 31.8,
+          "stop_rate": 67.5,
+          "open_rate": 0.7,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
@@ -6257,19 +6257,19 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "IBB",
         "raw_symbol": "IBB",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "iShares Biotechnology ETF",
         "category": "Biyoteknoloji",
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 219.04,
-        "change_percent": -2.79,
+        "current_price": 219.28,
+        "change_percent": -2.68,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 40,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -6280,7 +6280,7 @@
           "target": 243.35,
           "stop": 216.32,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 11.1,
+          "profit_margin_percent": 10.98,
           "loss_risk_percent": 4.0,
           "rule": "225.33 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -6369,9 +6369,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 23.4,
-          "stop_rate": 75.3,
-          "open_rate": 1.3,
+          "target_rate": 19.6,
+          "stop_rate": 80.0,
+          "open_rate": 0.4,
           "historical_setup_count": 24,
           "historical_win_count": 13,
           "replays": 10000,
@@ -6437,19 +6437,19 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "NOW",
         "raw_symbol": "NOW",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "ServiceNow Inc.",
         "category": "Kurumsal AI İş Akışı",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 80.22,
-        "change_percent": -4.48,
+        "current_price": 80.08,
+        "change_percent": -4.64,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 39,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -6460,7 +6460,7 @@
           "target": 91.64,
           "stop": 80.15,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 14.24,
+          "profit_margin_percent": 14.44,
           "loss_risk_percent": 4.56,
           "rule": "83.98 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -6556,8 +6556,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 13.6,
-          "stop_rate": 86.4,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 8,
@@ -6624,7 +6624,7 @@
           }
         },
         "macro_avg_score": 75.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ASELS",
@@ -6804,7 +6804,7 @@
           }
         },
         "macro_avg_score": 82.6,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ORCL",
@@ -6815,8 +6815,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 96.78,
-        "change_percent": -2.58,
+        "current_price": 96.91,
+        "change_percent": -2.46,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -6827,7 +6827,7 @@
           "target": 110.45,
           "stop": 93.8,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 14.12,
+          "profit_margin_percent": 13.97,
           "loss_risk_percent": 5.59,
           "rule": "99.35 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -6923,9 +6923,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 30.9,
-          "stop_rate": 69.0,
-          "open_rate": 0.1,
+          "target_rate": 23.1,
+          "stop_rate": 76.9,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
@@ -6991,7 +6991,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "GEV",
@@ -7002,8 +7002,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 697.78,
-        "change_percent": -5.89,
+        "current_price": 697.32,
+        "change_percent": -5.96,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -7014,7 +7014,7 @@
           "target": 818.25,
           "stop": 703.11,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 17.26,
+          "profit_margin_percent": 17.34,
           "loss_risk_percent": 5.18,
           "rule": "741.49 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -7178,7 +7178,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "TSM",
@@ -7189,8 +7189,8 @@
         "type": "ADR",
         "market": "US",
         "currency": "$",
-        "current_price": 325.27,
-        "change_percent": -4.44,
+        "current_price": 325.9,
+        "change_percent": -4.25,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -7201,7 +7201,7 @@
           "target": 371.29,
           "stop": 326.5,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 14.15,
+          "profit_margin_percent": 13.93,
           "loss_risk_percent": 4.37,
           "rule": "341.43 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -7365,7 +7365,7 @@
           }
         },
         "macro_avg_score": 79.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ASML",
@@ -7376,8 +7376,8 @@
         "type": "ADR",
         "market": "US",
         "currency": "$",
-        "current_price": 1258.61,
-        "change_percent": -3.87,
+        "current_price": 1259.6,
+        "change_percent": -3.79,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -7388,7 +7388,7 @@
           "target": 1413.98,
           "stop": 1256.87,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 12.34,
+          "profit_margin_percent": 12.26,
           "loss_risk_percent": 4.0,
           "rule": "1309.24 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -7484,8 +7484,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 15.6,
-          "stop_rate": 84.4,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 8,
@@ -7552,7 +7552,7 @@
           }
         },
         "macro_avg_score": 73.4,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "CEG",
@@ -7563,8 +7563,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 233.68,
-        "change_percent": -3.57,
+        "current_price": 234.73,
+        "change_percent": -3.13,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -7575,7 +7575,7 @@
           "target": 261.7,
           "stop": 232.63,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 11.99,
+          "profit_margin_percent": 11.49,
           "loss_risk_percent": 4.0,
           "rule": "242.32 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -7671,8 +7671,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 22.1,
-          "stop_rate": 77.9,
+          "target_rate": 0.0,
+          "stop_rate": 100.0,
           "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
@@ -7739,7 +7739,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "INTU",
@@ -7750,8 +7750,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 274.33,
-        "change_percent": -3.55,
+        "current_price": 278.82,
+        "change_percent": -1.97,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 35,
         "vade": "Orta Vade (2 - 4 Hafta)",
@@ -7762,7 +7762,7 @@
           "target": 307.2,
           "stop": 273.06,
           "risk_reward": "1:2.0",
-          "profit_margin_percent": 11.98,
+          "profit_margin_percent": 10.18,
           "loss_risk_percent": 4.0,
           "rule": "284.44 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -7926,7 +7926,7 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "TUPRS",
@@ -8106,7 +8106,7 @@
           }
         },
         "macro_avg_score": 83.6,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       }
     ],
     "uzun_vade": [
@@ -8119,8 +8119,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 342.83,
-        "change_percent": -2.68,
+        "current_price": 342.29,
+        "change_percent": -2.83,
         "action": "AL (Düşüşü Bekle)",
         "confidence": 73,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -8131,7 +8131,7 @@
           "target": 407.23,
           "stop": 319.49,
           "risk_reward": "1:2.95",
-          "profit_margin_percent": 18.78,
+          "profit_margin_percent": 18.97,
           "loss_risk_percent": 6.5,
           "rule": "341.7 seviyesine çekilmesini BEKLE ve AL, 407.23 seviyesinde KÂR AL, 319.49 altına inerse ZARAR KES",
           "is_dip_entry": true,
@@ -8227,9 +8227,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 48.5,
-          "stop_rate": 23.2,
-          "open_rate": 28.3,
+          "target_rate": 48.0,
+          "stop_rate": 25.6,
+          "open_rate": 26.4,
           "historical_setup_count": 24,
           "historical_win_count": 13,
           "replays": 10000,
@@ -8295,19 +8295,19 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "AEP",
         "raw_symbol": "AEP",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "American Electric Power",
         "category": "Elektrik & Veri Merkezi Enerjisi",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 124.66,
-        "change_percent": -2.36,
+        "current_price": 124.27,
+        "change_percent": -2.66,
         "action": "İZLE / DİP BEKLE",
         "confidence": 66,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -8318,7 +8318,7 @@
           "target": 147.59,
           "stop": 113.41,
           "risk_reward": "1:3.34",
-          "profit_margin_percent": 18.39,
+          "profit_margin_percent": 18.77,
           "loss_risk_percent": 6.5,
           "rule": "121.29 güçlü desteğine inmesini İZLE ve BEKLE, 147.59 hedef, 113.41 zarar kes",
           "is_dip_entry": true,
@@ -8414,9 +8414,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 50.3,
-          "stop_rate": 7.0,
-          "open_rate": 42.7,
+          "target_rate": 50.4,
+          "stop_rate": 8.2,
+          "open_rate": 41.4,
           "historical_setup_count": 24,
           "historical_win_count": 13,
           "replays": 10000,
@@ -8482,19 +8482,19 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "GOOGL",
         "raw_symbol": "GOOGL",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "Alphabet Inc.",
         "category": "Arama, Bulut & AI",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 272.17,
-        "change_percent": -3.67,
+        "current_price": 271.62,
+        "change_percent": -3.86,
         "action": "İZLE / DİP BEKLE",
         "confidence": 58,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -8505,7 +8505,7 @@
           "target": 326.63,
           "stop": 250.96,
           "risk_reward": "1:3.34",
-          "profit_margin_percent": 20.01,
+          "profit_margin_percent": 20.25,
           "loss_risk_percent": 6.5,
           "rule": "268.41 güçlü desteğine inmesini İZLE ve BEKLE, 326.63 hedef, 250.96 zarar kes",
           "is_dip_entry": true,
@@ -8601,13 +8601,13 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 42.8,
-          "stop_rate": 48.2,
-          "open_rate": 9.0,
+          "target_rate": 41.1,
+          "stop_rate": 51.0,
+          "open_rate": 7.9,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
           "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -8669,7 +8669,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "GRID",
@@ -8680,8 +8680,8 @@
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 153.1,
-        "change_percent": -3.17,
+        "current_price": 152.89,
+        "change_percent": -3.31,
         "action": "İZLE / DİP BEKLE",
         "confidence": 57,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -8692,7 +8692,7 @@
           "target": 182.79,
           "stop": 140.45,
           "risk_reward": "1:3.34",
-          "profit_margin_percent": 19.39,
+          "profit_margin_percent": 19.56,
           "loss_risk_percent": 6.5,
           "rule": "150.21 güçlü desteğine inmesini İZLE ve BEKLE, 182.79 hedef, 140.45 zarar kes",
           "is_dip_entry": true,
@@ -8781,13 +8781,13 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 46.0,
-          "stop_rate": 36.6,
-          "open_rate": 17.4,
+          "target_rate": 45.9,
+          "stop_rate": 41.3,
+          "open_rate": 12.8,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
           "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sakin seyreden elektrik şebekesi hisseleri, 2023 sonrasında yapay zeka veri merkezlerinin devasa trafo ve şebeke ihtiyacıyla 2000'lerin başındaki telekom altyapı patlamasına benzer 10 yıllık mega-trende girdi.",
@@ -8849,7 +8849,7 @@
           }
         },
         "macro_avg_score": 80.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ETN",
@@ -8860,8 +8860,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 322.24,
-        "change_percent": -4.25,
+        "current_price": 322.07,
+        "change_percent": -4.31,
         "action": "İZLE / DİP BEKLE",
         "confidence": 57,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -8872,7 +8872,7 @@
           "target": 389.07,
           "stop": 298.95,
           "risk_reward": "1:3.34",
-          "profit_margin_percent": 20.74,
+          "profit_margin_percent": 20.8,
           "loss_risk_percent": 6.5,
           "rule": "319.73 güçlü desteğine inmesini İZLE ve BEKLE, 389.07 hedef, 298.95 zarar kes",
           "is_dip_entry": true,
@@ -8968,9 +8968,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 40.4,
-          "stop_rate": 55.9,
-          "open_rate": 3.7,
+          "target_rate": 34.2,
+          "stop_rate": 62.8,
+          "open_rate": 3.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
@@ -9036,7 +9036,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "AMZN",
@@ -9047,8 +9047,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 250.12,
-        "change_percent": -2.88,
+        "current_price": 249.89,
+        "change_percent": -2.97,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 49,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -9059,7 +9059,7 @@
           "target": 297.73,
           "stop": 240.81,
           "risk_reward": "1:2.4",
-          "profit_margin_percent": 19.03,
+          "profit_margin_percent": 19.14,
           "loss_risk_percent": 6.5,
           "rule": "257.55 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -9155,9 +9155,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 31.8,
-          "stop_rate": 65.8,
-          "open_rate": 2.4,
+          "target_rate": 29.4,
+          "stop_rate": 68.4,
+          "open_rate": 2.2,
           "historical_setup_count": 24,
           "historical_win_count": 12,
           "replays": 10000,
@@ -9223,7 +9223,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "LLY",
@@ -9234,8 +9234,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 1367.9,
-        "change_percent": -2.83,
+        "current_price": 1367.55,
+        "change_percent": -2.85,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 48,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -9246,7 +9246,7 @@
           "target": 1627.29,
           "stop": 1316.19,
           "risk_reward": "1:2.4",
-          "profit_margin_percent": 18.96,
+          "profit_margin_percent": 18.99,
           "loss_risk_percent": 6.5,
           "rule": "1407.69 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -9342,9 +9342,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 36.8,
-          "stop_rate": 56.4,
-          "open_rate": 6.8,
+          "target_rate": 32.4,
+          "stop_rate": 63.6,
+          "open_rate": 4.0,
           "historical_setup_count": 24,
           "historical_win_count": 15,
           "replays": 10000,
@@ -9410,19 +9410,19 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "KOID",
         "raw_symbol": "KOID",
-        "is_mandatory": true,
+        "is_mandatory": false,
         "name": "KraneShares Humanoid & AI Robotics ETF",
         "category": "İnsansı Robotik & AI",
         "type": "ETF",
         "market": "US",
         "currency": "$",
-        "current_price": 31.96,
-        "change_percent": -2.89,
+        "current_price": 31.98,
+        "change_percent": -2.81,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 42,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -9433,7 +9433,7 @@
           "target": 38.05,
           "stop": 30.77,
           "risk_reward": "1:2.4",
-          "profit_margin_percent": 19.06,
+          "profit_margin_percent": 18.98,
           "loss_risk_percent": 6.5,
           "rule": "32.91 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -9522,9 +9522,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 24.9,
-          "stop_rate": 74.1,
-          "open_rate": 1.0,
+          "target_rate": 21.5,
+          "stop_rate": 78.2,
+          "open_rate": 0.3,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
@@ -9590,7 +9590,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "ENJSA",
@@ -9770,7 +9770,7 @@
           }
         },
         "macro_avg_score": 81.8,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "UNH",
@@ -9781,8 +9781,8 @@
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 348.73,
-        "change_percent": -3.04,
+        "current_price": 347.86,
+        "change_percent": -3.29,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 39,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -9793,7 +9793,7 @@
           "target": 415.79,
           "stop": 336.3,
           "risk_reward": "1:2.4",
-          "profit_margin_percent": 19.23,
+          "profit_margin_percent": 19.53,
           "loss_risk_percent": 6.5,
           "rule": "359.68 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -9889,8 +9889,8 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 29.2,
-          "stop_rate": 69.4,
+          "target_rate": 25.3,
+          "stop_rate": 73.3,
           "open_rate": 1.4,
           "historical_setup_count": 24,
           "historical_win_count": 11,
@@ -9957,7 +9957,7 @@
           }
         },
         "macro_avg_score": 75.0,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "BIMAS",
@@ -10137,19 +10137,19 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "MSFT",
         "raw_symbol": "MSFT",
-        "is_mandatory": false,
+        "is_mandatory": true,
         "name": "Microsoft Corp.",
         "category": "Yazılım, Bulut & AI",
         "type": "Hisse",
         "market": "US",
         "currency": "$",
-        "current_price": 443.48,
-        "change_percent": -3.15,
+        "current_price": 442.33,
+        "change_percent": -3.4,
         "action": "TUT / KÂR REALİZASYONU",
         "confidence": 38,
         "vade": "Uzun Vade (1 - 6 Ay)",
@@ -10160,7 +10160,7 @@
           "target": 529.31,
           "stop": 428.13,
           "risk_reward": "1:2.4",
-          "profit_margin_percent": 19.35,
+          "profit_margin_percent": 19.66,
           "loss_risk_percent": 6.5,
           "rule": "457.89 seviyesinde kâr realizasyonu yap veya uzak dur",
           "is_dip_entry": false,
@@ -10256,9 +10256,9 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 30.6,
-          "stop_rate": 67.2,
-          "open_rate": 2.2,
+          "target_rate": 26.2,
+          "stop_rate": 72.7,
+          "open_rate": 1.1,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
@@ -10324,7 +10324,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "FROTO",
@@ -10504,7 +10504,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       },
       {
         "symbol": "AKSEN",
@@ -10684,7 +10684,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-10 22:21:41"
+        "updated_at": "2026-12-10 23:44:54"
       }
     ]
   },
@@ -10698,8 +10698,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 342.83,
-      "change_percent": -2.68,
+      "current_price": 342.29,
+      "change_percent": -2.83,
       "action": "AL (Düşüşü Bekle)",
       "confidence": 73,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -10710,7 +10710,7 @@
         "target": 407.23,
         "stop": 319.49,
         "risk_reward": "1:2.95",
-        "profit_margin_percent": 18.78,
+        "profit_margin_percent": 18.97,
         "loss_risk_percent": 6.5,
         "rule": "341.7 seviyesine çekilmesini BEKLE ve AL, 407.23 seviyesinde KÂR AL, 319.49 altına inerse ZARAR KES",
         "is_dip_entry": true,
@@ -10806,9 +10806,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 48.5,
-        "stop_rate": 23.2,
-        "open_rate": 28.3,
+        "target_rate": 48.0,
+        "stop_rate": 25.6,
+        "open_rate": 26.4,
         "historical_setup_count": 24,
         "historical_win_count": 13,
         "replays": 10000,
@@ -10874,19 +10874,19 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "AEP",
       "raw_symbol": "AEP",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "American Electric Power",
       "category": "Elektrik & Veri Merkezi Enerjisi",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 124.66,
-      "change_percent": -2.36,
+      "current_price": 124.27,
+      "change_percent": -2.66,
       "action": "İZLE / DİP BEKLE",
       "confidence": 66,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -10897,7 +10897,7 @@
         "target": 147.59,
         "stop": 113.41,
         "risk_reward": "1:3.34",
-        "profit_margin_percent": 18.39,
+        "profit_margin_percent": 18.77,
         "loss_risk_percent": 6.5,
         "rule": "121.29 güçlü desteğine inmesini İZLE ve BEKLE, 147.59 hedef, 113.41 zarar kes",
         "is_dip_entry": true,
@@ -10993,9 +10993,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 50.3,
-        "stop_rate": 7.0,
-        "open_rate": 42.7,
+        "target_rate": 50.4,
+        "stop_rate": 8.2,
+        "open_rate": 41.4,
         "historical_setup_count": 24,
         "historical_win_count": 13,
         "replays": 10000,
@@ -11061,7 +11061,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "UBER",
@@ -11072,8 +11072,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 60.7,
-      "change_percent": -1.42,
+      "current_price": 60.64,
+      "change_percent": -1.51,
       "action": "İZLE / DİP BEKLE",
       "confidence": 64,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -11084,7 +11084,7 @@
         "target": 66.49,
         "stop": 56.15,
         "risk_reward": "1:3.42",
-        "profit_margin_percent": 9.54,
+        "profit_margin_percent": 9.65,
         "loss_risk_percent": 4.0,
         "rule": "58.49 güçlü desteğine inmesini İZLE ve BEKLE, 66.49 hedef, 56.15 zarar kes",
         "is_dip_entry": true,
@@ -11180,13 +11180,13 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 52.2,
-        "stop_rate": 19.3,
-        "open_rate": 28.5,
+        "target_rate": 51.0,
+        "stop_rate": 22.0,
+        "open_rate": 27.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
         "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -11248,19 +11248,19 @@
         }
       },
       "macro_avg_score": 74.6,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "GOOGL",
       "raw_symbol": "GOOGL",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "Alphabet Inc.",
       "category": "Arama, Bulut & AI",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 272.17,
-      "change_percent": -3.67,
+      "current_price": 271.62,
+      "change_percent": -3.86,
       "action": "İZLE / DİP BEKLE",
       "confidence": 58,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -11271,7 +11271,7 @@
         "target": 326.63,
         "stop": 250.96,
         "risk_reward": "1:3.34",
-        "profit_margin_percent": 20.01,
+        "profit_margin_percent": 20.25,
         "loss_risk_percent": 6.5,
         "rule": "268.41 güçlü desteğine inmesini İZLE ve BEKLE, 326.63 hedef, 250.96 zarar kes",
         "is_dip_entry": true,
@@ -11367,13 +11367,13 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 42.8,
-        "stop_rate": 48.2,
-        "open_rate": 9.0,
+        "target_rate": 41.1,
+        "stop_rate": 51.0,
+        "open_rate": 7.9,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
         "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -11435,7 +11435,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "GRID",
@@ -11446,8 +11446,8 @@
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 153.1,
-      "change_percent": -3.17,
+      "current_price": 152.89,
+      "change_percent": -3.31,
       "action": "İZLE / DİP BEKLE",
       "confidence": 57,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -11458,7 +11458,7 @@
         "target": 182.79,
         "stop": 140.45,
         "risk_reward": "1:3.34",
-        "profit_margin_percent": 19.39,
+        "profit_margin_percent": 19.56,
         "loss_risk_percent": 6.5,
         "rule": "150.21 güçlü desteğine inmesini İZLE ve BEKLE, 182.79 hedef, 140.45 zarar kes",
         "is_dip_entry": true,
@@ -11547,13 +11547,13 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 46.0,
-        "stop_rate": 36.6,
-        "open_rate": 17.4,
+        "target_rate": 45.9,
+        "stop_rate": 41.3,
+        "open_rate": 12.8,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
         "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sakin seyreden elektrik şebekesi hisseleri, 2023 sonrasında yapay zeka veri merkezlerinin devasa trafo ve şebeke ihtiyacıyla 2000'lerin başındaki telekom altyapı patlamasına benzer 10 yıllık mega-trende girdi.",
@@ -11615,7 +11615,7 @@
         }
       },
       "macro_avg_score": 80.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ETN",
@@ -11626,8 +11626,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 322.24,
-      "change_percent": -4.25,
+      "current_price": 322.07,
+      "change_percent": -4.31,
       "action": "İZLE / DİP BEKLE",
       "confidence": 57,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -11638,7 +11638,7 @@
         "target": 389.07,
         "stop": 298.95,
         "risk_reward": "1:3.34",
-        "profit_margin_percent": 20.74,
+        "profit_margin_percent": 20.8,
         "loss_risk_percent": 6.5,
         "rule": "319.73 güçlü desteğine inmesini İZLE ve BEKLE, 389.07 hedef, 298.95 zarar kes",
         "is_dip_entry": true,
@@ -11734,9 +11734,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 40.4,
-        "stop_rate": 55.9,
-        "open_rate": 3.7,
+        "target_rate": 34.2,
+        "stop_rate": 62.8,
+        "open_rate": 3.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
@@ -11802,7 +11802,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "MRVL",
@@ -11813,8 +11813,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 148.31,
-      "change_percent": -3.62,
+      "current_price": 147.39,
+      "change_percent": -4.22,
       "action": "İZLE / DİP BEKLE",
       "confidence": 57,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -11825,7 +11825,7 @@
         "target": 173.21,
         "stop": 135.45,
         "risk_reward": "1:2.52",
-        "profit_margin_percent": 16.79,
+        "profit_margin_percent": 17.52,
         "loss_risk_percent": 7.35,
         "rule": "146.19 güçlü desteğine inmesini İZLE ve BEKLE, 173.21 hedef, 135.45 zarar kes",
         "is_dip_entry": true,
@@ -11921,13 +11921,13 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 44.7,
-        "stop_rate": 48.4,
-        "open_rate": 6.9,
+        "target_rate": 43.3,
+        "stop_rate": 51.2,
+        "open_rate": 5.5,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
         "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
@@ -11989,19 +11989,19 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "VIAV",
       "raw_symbol": "VIAV",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "Viavi Solutions Inc.",
       "category": "Optik Ağ & 5G/AI Test",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 30.8,
-      "change_percent": -5.11,
+      "current_price": 30.53,
+      "change_percent": -5.94,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 55,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -12012,7 +12012,7 @@
         "target": 36.62,
         "stop": 30.38,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 18.9,
+        "profit_margin_percent": 19.95,
         "loss_risk_percent": 6.41,
         "rule": "32.46 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -12108,8 +12108,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 27.2,
-        "stop_rate": 72.8,
+        "target_rate": 13.4,
+        "stop_rate": 86.6,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
@@ -12176,7 +12176,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "PLTR",
@@ -12187,8 +12187,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 182.41,
-      "change_percent": -3.18,
+      "current_price": 181.26,
+      "change_percent": -3.79,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 55,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -12199,7 +12199,7 @@
         "target": 200.96,
         "stop": 181.44,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 10.17,
+        "profit_margin_percent": 10.87,
         "loss_risk_percent": 3.7,
         "rule": "188.41 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -12295,9 +12295,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 25.8,
-        "stop_rate": 74.1,
-        "open_rate": 0.1,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
@@ -12363,19 +12363,19 @@
         }
       },
       "macro_avg_score": 83.2,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "PANW",
       "raw_symbol": "PANW",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "Palo Alto Networks",
       "category": "Kurumsal Siber Güvenlik",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 442.06,
-      "change_percent": -3.03,
+      "current_price": 438.71,
+      "change_percent": -3.76,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 51,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -12386,7 +12386,7 @@
         "target": 496.11,
         "stop": 435.75,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 12.23,
+        "profit_margin_percent": 13.08,
         "loss_risk_percent": 4.41,
         "rule": "455.87 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -12482,8 +12482,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 29.6,
-        "stop_rate": 70.4,
+        "target_rate": 19.8,
+        "stop_rate": 80.2,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
@@ -12550,7 +12550,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "MU",
@@ -12561,8 +12561,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 721.43,
-      "change_percent": -2.39,
+      "current_price": 722.28,
+      "change_percent": -2.27,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 50,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -12573,7 +12573,7 @@
         "target": 829.1,
         "stop": 689.07,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 14.92,
+        "profit_margin_percent": 14.79,
         "loss_risk_percent": 6.77,
         "rule": "739.08 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -12669,9 +12669,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 38.1,
-        "stop_rate": 60.8,
-        "open_rate": 1.1,
+        "target_rate": 29.5,
+        "stop_rate": 70.0,
+        "open_rate": 0.5,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
@@ -12737,7 +12737,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "AMZN",
@@ -12748,8 +12748,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 250.12,
-      "change_percent": -2.88,
+      "current_price": 249.89,
+      "change_percent": -2.97,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 49,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -12760,7 +12760,7 @@
         "target": 297.73,
         "stop": 240.81,
         "risk_reward": "1:2.4",
-        "profit_margin_percent": 19.03,
+        "profit_margin_percent": 19.14,
         "loss_risk_percent": 6.5,
         "rule": "257.55 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -12856,9 +12856,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 31.8,
-        "stop_rate": 65.8,
-        "open_rate": 2.4,
+        "target_rate": 29.4,
+        "stop_rate": 68.4,
+        "open_rate": 2.2,
         "historical_setup_count": 24,
         "historical_win_count": 12,
         "replays": 10000,
@@ -12924,7 +12924,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "LLY",
@@ -12935,8 +12935,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 1367.9,
-      "change_percent": -2.83,
+      "current_price": 1367.55,
+      "change_percent": -2.85,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 48,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -12947,7 +12947,7 @@
         "target": 1627.29,
         "stop": 1316.19,
         "risk_reward": "1:2.4",
-        "profit_margin_percent": 18.96,
+        "profit_margin_percent": 18.99,
         "loss_risk_percent": 6.5,
         "rule": "1407.69 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13043,9 +13043,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 36.8,
-        "stop_rate": 56.4,
-        "open_rate": 6.8,
+        "target_rate": 32.4,
+        "stop_rate": 63.6,
+        "open_rate": 4.0,
         "historical_setup_count": 24,
         "historical_win_count": 15,
         "replays": 10000,
@@ -13111,19 +13111,19 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "CRWD",
       "raw_symbol": "CRWD",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "CrowdStrike Holdings",
       "category": "Siber Güvenlik Lideri",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 234.48,
-      "change_percent": -4.83,
+      "current_price": 234.56,
+      "change_percent": -4.79,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 46,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -13134,7 +13134,7 @@
         "target": 270.38,
         "stop": 233.03,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 15.31,
+        "profit_margin_percent": 15.27,
         "loss_risk_percent": 5.41,
         "rule": "246.37 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13230,9 +13230,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 20.7,
-        "stop_rate": 79.2,
-        "open_rate": 0.1,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 12,
         "replays": 10000,
@@ -13298,19 +13298,19 @@
         }
       },
       "macro_avg_score": 73.4,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "IWM",
       "raw_symbol": "IWM",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "iShares Russell 2000 ETF",
       "category": "ABD Küçük Ölçekli",
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 264.95,
-      "change_percent": -2.75,
+      "current_price": 264.77,
+      "change_percent": -2.82,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 45,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -13321,7 +13321,7 @@
         "target": 294.24,
         "stop": 261.54,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 11.05,
+        "profit_margin_percent": 11.13,
         "loss_risk_percent": 4.0,
         "rule": "272.44 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13410,9 +13410,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 29.7,
-        "stop_rate": 68.0,
-        "open_rate": 2.3,
+        "target_rate": 23.0,
+        "stop_rate": 75.6,
+        "open_rate": 1.4,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
@@ -13478,19 +13478,19 @@
         }
       },
       "macro_avg_score": 72.9,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ANET",
       "raw_symbol": "ANET",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "Arista Networks Inc.",
       "category": "AI Veri Merkezi Ağları",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 190.05,
-      "change_percent": -2.54,
+      "current_price": 189.83,
+      "change_percent": -2.65,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 44,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -13501,7 +13501,7 @@
         "target": 213.36,
         "stop": 185.82,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 12.27,
+        "profit_margin_percent": 12.4,
         "loss_risk_percent": 4.71,
         "rule": "195.0 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13597,8 +13597,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 25.4,
-        "stop_rate": 74.6,
+        "target_rate": 21.0,
+        "stop_rate": 79.0,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
@@ -13665,7 +13665,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "MPWR",
@@ -13676,8 +13676,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 1304.8,
-      "change_percent": -3.9,
+      "current_price": 1309.09,
+      "change_percent": -3.59,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 43,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -13688,7 +13688,7 @@
         "target": 1492.69,
         "stop": 1282.86,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 14.4,
+        "profit_margin_percent": 14.03,
         "loss_risk_percent": 5.52,
         "rule": "1357.8 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13784,8 +13784,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 22.0,
-        "stop_rate": 78.0,
+        "target_rate": 19.4,
+        "stop_rate": 80.6,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 12,
@@ -13852,19 +13852,19 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "BBH",
       "raw_symbol": "BBH",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "VanEck Biotech ETF",
       "category": "Büyük Ölçekli Biyoteknoloji",
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 260.47,
-      "change_percent": -2.63,
+      "current_price": 260.89,
+      "change_percent": -2.47,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 43,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -13875,7 +13875,7 @@
         "target": 288.83,
         "stop": 256.73,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 10.89,
+        "profit_margin_percent": 10.71,
         "loss_risk_percent": 4.0,
         "rule": "267.43 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -13964,9 +13964,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 28.2,
-        "stop_rate": 69.9,
-        "open_rate": 1.9,
+        "target_rate": 22.8,
+        "stop_rate": 76.4,
+        "open_rate": 0.8,
         "historical_setup_count": 24,
         "historical_win_count": 15,
         "replays": 10000,
@@ -14032,19 +14032,19 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "KOID",
       "raw_symbol": "KOID",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "KraneShares Humanoid & AI Robotics ETF",
       "category": "İnsansı Robotik & AI",
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 31.96,
-      "change_percent": -2.89,
+      "current_price": 31.98,
+      "change_percent": -2.81,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 42,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -14055,7 +14055,7 @@
         "target": 38.05,
         "stop": 30.77,
         "risk_reward": "1:2.4",
-        "profit_margin_percent": 19.06,
+        "profit_margin_percent": 18.98,
         "loss_risk_percent": 6.5,
         "rule": "32.91 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -14144,9 +14144,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 24.9,
-        "stop_rate": 74.1,
-        "open_rate": 1.0,
+        "target_rate": 21.5,
+        "stop_rate": 78.2,
+        "open_rate": 0.3,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
@@ -14212,7 +14212,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "META",
@@ -14223,8 +14223,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 645.39,
-      "change_percent": -0.89,
+      "current_price": 647.82,
+      "change_percent": -0.51,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 42,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -14235,7 +14235,7 @@
         "target": 703.27,
         "stop": 625.12,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 8.97,
+        "profit_margin_percent": 8.56,
         "loss_risk_percent": 4.0,
         "rule": "651.17 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -14331,9 +14331,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 31.4,
-        "stop_rate": 68.0,
-        "open_rate": 0.6,
+        "target_rate": 31.8,
+        "stop_rate": 67.5,
+        "open_rate": 0.7,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
@@ -14399,19 +14399,19 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "IBB",
       "raw_symbol": "IBB",
-      "is_mandatory": true,
+      "is_mandatory": false,
       "name": "iShares Biotechnology ETF",
       "category": "Biyoteknoloji",
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 219.04,
-      "change_percent": -2.79,
+      "current_price": 219.28,
+      "change_percent": -2.68,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 40,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -14422,7 +14422,7 @@
         "target": 243.35,
         "stop": 216.32,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 11.1,
+        "profit_margin_percent": 10.98,
         "loss_risk_percent": 4.0,
         "rule": "225.33 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -14511,9 +14511,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 23.4,
-        "stop_rate": 75.3,
-        "open_rate": 1.3,
+        "target_rate": 19.6,
+        "stop_rate": 80.0,
+        "open_rate": 0.4,
         "historical_setup_count": 24,
         "historical_win_count": 13,
         "replays": 10000,
@@ -14579,7 +14579,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "UNH",
@@ -14590,8 +14590,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 348.73,
-      "change_percent": -3.04,
+      "current_price": 347.86,
+      "change_percent": -3.29,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 39,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -14602,7 +14602,7 @@
         "target": 415.79,
         "stop": 336.3,
         "risk_reward": "1:2.4",
-        "profit_margin_percent": 19.23,
+        "profit_margin_percent": 19.53,
         "loss_risk_percent": 6.5,
         "rule": "359.68 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -14698,8 +14698,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 29.2,
-        "stop_rate": 69.4,
+        "target_rate": 25.3,
+        "stop_rate": 73.3,
         "open_rate": 1.4,
         "historical_setup_count": 24,
         "historical_win_count": 11,
@@ -14766,19 +14766,19 @@
         }
       },
       "macro_avg_score": 75.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "NOW",
       "raw_symbol": "NOW",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "ServiceNow Inc.",
       "category": "Kurumsal AI İş Akışı",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 80.22,
-      "change_percent": -4.48,
+      "current_price": 80.08,
+      "change_percent": -4.64,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 39,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -14789,7 +14789,7 @@
         "target": 91.64,
         "stop": 80.15,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 14.24,
+        "profit_margin_percent": 14.44,
         "loss_risk_percent": 4.56,
         "rule": "83.98 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -14885,8 +14885,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 13.6,
-        "stop_rate": 86.4,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 8,
@@ -14953,19 +14953,19 @@
         }
       },
       "macro_avg_score": 75.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "MSFT",
       "raw_symbol": "MSFT",
-      "is_mandatory": false,
+      "is_mandatory": true,
       "name": "Microsoft Corp.",
       "category": "Yazılım, Bulut & AI",
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 443.48,
-      "change_percent": -3.15,
+      "current_price": 442.33,
+      "change_percent": -3.4,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 38,
       "vade": "Uzun Vade (1 - 6 Ay)",
@@ -14976,7 +14976,7 @@
         "target": 529.31,
         "stop": 428.13,
         "risk_reward": "1:2.4",
-        "profit_margin_percent": 19.35,
+        "profit_margin_percent": 19.66,
         "loss_risk_percent": 6.5,
         "rule": "457.89 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -15072,9 +15072,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 30.6,
-        "stop_rate": 67.2,
-        "open_rate": 2.2,
+        "target_rate": 26.2,
+        "stop_rate": 72.7,
+        "open_rate": 1.1,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
@@ -15140,7 +15140,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "XBI",
@@ -15151,8 +15151,8 @@
       "type": "ETF",
       "market": "US",
       "currency": "$",
-      "current_price": 156.22,
-      "change_percent": -2.68,
+      "current_price": 156.84,
+      "change_percent": -2.3,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 38,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -15163,7 +15163,7 @@
         "target": 167.74,
         "stop": 156.51,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 7.37,
+        "profit_margin_percent": 6.95,
         "loss_risk_percent": 2.5,
         "rule": "160.52 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -15320,7 +15320,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "AVGO",
@@ -15331,8 +15331,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 325.19,
-      "change_percent": 2.79,
+      "current_price": 326.51,
+      "change_percent": 3.21,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 37,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -15343,7 +15343,7 @@
         "target": 341.68,
         "stop": 302.31,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 5.07,
+        "profit_margin_percent": 4.65,
         "loss_risk_percent": 4.44,
         "rule": "316.37 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -15439,9 +15439,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 59.5,
-        "stop_rate": 37.4,
-        "open_rate": 3.1,
+        "target_rate": 61.8,
+        "stop_rate": 35.8,
+        "open_rate": 2.4,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
@@ -15507,7 +15507,7 @@
         }
       },
       "macro_avg_score": 80.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "AMD",
@@ -15518,8 +15518,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 412.94,
-      "change_percent": -5.69,
+      "current_price": 415.33,
+      "change_percent": -5.14,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -15530,7 +15530,7 @@
         "target": 492.41,
         "stop": 407.54,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 19.24,
+        "profit_margin_percent": 18.56,
         "loss_risk_percent": 6.92,
         "rule": "437.85 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -15626,9 +15626,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 19.4,
-        "stop_rate": 80.5,
-        "open_rate": 0.1,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
@@ -15694,7 +15694,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "VRT",
@@ -15705,8 +15705,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 171.3,
-      "change_percent": -7.42,
+      "current_price": 171.52,
+      "change_percent": -7.3,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -15717,7 +15717,7 @@
         "target": 206.74,
         "stop": 172.97,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 20.69,
+        "profit_margin_percent": 20.53,
         "loss_risk_percent": 6.52,
         "rule": "185.03 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -15881,7 +15881,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "NVDA",
@@ -15892,8 +15892,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 126.31,
-      "change_percent": -4.9,
+      "current_price": 126.63,
+      "change_percent": -4.66,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Kısa Vade (3 - 7 Gün)",
@@ -15904,7 +15904,7 @@
         "target": 148.21,
         "stop": 124.27,
         "risk_reward": "1:1.8",
-        "profit_margin_percent": 17.34,
+        "profit_margin_percent": 17.04,
         "loss_risk_percent": 6.44,
         "rule": "132.82 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16000,9 +16000,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 18.6,
-        "stop_rate": 81.3,
-        "open_rate": 0.1,
+        "target_rate": 17.6,
+        "stop_rate": 82.4,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
@@ -16068,7 +16068,7 @@
         }
       },
       "macro_avg_score": 82.6,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ORCL",
@@ -16079,8 +16079,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 96.78,
-      "change_percent": -2.58,
+      "current_price": 96.91,
+      "change_percent": -2.46,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -16091,7 +16091,7 @@
         "target": 110.45,
         "stop": 93.8,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 14.12,
+        "profit_margin_percent": 13.97,
         "loss_risk_percent": 5.59,
         "rule": "99.35 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16187,9 +16187,9 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 30.9,
-        "stop_rate": 69.0,
-        "open_rate": 0.1,
+        "target_rate": 23.1,
+        "stop_rate": 76.9,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
@@ -16255,7 +16255,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "GEV",
@@ -16266,8 +16266,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 697.78,
-      "change_percent": -5.89,
+      "current_price": 697.32,
+      "change_percent": -5.96,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -16278,7 +16278,7 @@
         "target": 818.25,
         "stop": 703.11,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 17.26,
+        "profit_margin_percent": 17.34,
         "loss_risk_percent": 5.18,
         "rule": "741.49 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16442,7 +16442,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "TSM",
@@ -16453,8 +16453,8 @@
       "type": "ADR",
       "market": "US",
       "currency": "$",
-      "current_price": 325.27,
-      "change_percent": -4.44,
+      "current_price": 325.9,
+      "change_percent": -4.25,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -16465,7 +16465,7 @@
         "target": 371.29,
         "stop": 326.5,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 14.15,
+        "profit_margin_percent": 13.93,
         "loss_risk_percent": 4.37,
         "rule": "341.43 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16629,7 +16629,7 @@
         }
       },
       "macro_avg_score": 79.3,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ASML",
@@ -16640,8 +16640,8 @@
       "type": "ADR",
       "market": "US",
       "currency": "$",
-      "current_price": 1258.61,
-      "change_percent": -3.87,
+      "current_price": 1259.6,
+      "change_percent": -3.79,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -16652,7 +16652,7 @@
         "target": 1413.98,
         "stop": 1256.87,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 12.34,
+        "profit_margin_percent": 12.26,
         "loss_risk_percent": 4.0,
         "rule": "1309.24 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16748,8 +16748,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 15.6,
-        "stop_rate": 84.4,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 8,
@@ -16816,7 +16816,7 @@
         }
       },
       "macro_avg_score": 73.4,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "CEG",
@@ -16827,8 +16827,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 233.68,
-      "change_percent": -3.57,
+      "current_price": 234.73,
+      "change_percent": -3.13,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -16839,7 +16839,7 @@
         "target": 261.7,
         "stop": 232.63,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 11.99,
+        "profit_margin_percent": 11.49,
         "loss_risk_percent": 4.0,
         "rule": "242.32 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -16935,8 +16935,8 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 22.1,
-        "stop_rate": 77.9,
+        "target_rate": 0.0,
+        "stop_rate": 100.0,
         "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
@@ -17003,7 +17003,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "INTU",
@@ -17014,8 +17014,8 @@
       "type": "Hisse",
       "market": "US",
       "currency": "$",
-      "current_price": 274.33,
-      "change_percent": -3.55,
+      "current_price": 278.82,
+      "change_percent": -1.97,
       "action": "TUT / KÂR REALİZASYONU",
       "confidence": 35,
       "vade": "Orta Vade (2 - 4 Hafta)",
@@ -17026,7 +17026,7 @@
         "target": 307.2,
         "stop": 273.06,
         "risk_reward": "1:2.0",
-        "profit_margin_percent": 11.98,
+        "profit_margin_percent": 10.18,
         "loss_risk_percent": 4.0,
         "rule": "284.44 seviyesinde kâr realizasyonu yap veya uzak dur",
         "is_dip_entry": false,
@@ -17190,7 +17190,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     }
   ],
   "bist_market": [
@@ -17372,7 +17372,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "TCELL",
@@ -17552,7 +17552,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "KCHOL",
@@ -17732,7 +17732,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "YKBNK",
@@ -17912,7 +17912,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "SAHOL",
@@ -18092,7 +18092,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ENJSA",
@@ -18272,7 +18272,7 @@
         }
       },
       "macro_avg_score": 81.8,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "GARAN",
@@ -18452,7 +18452,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "BIMAS",
@@ -18632,7 +18632,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "THYAO",
@@ -18812,7 +18812,7 @@
         }
       },
       "macro_avg_score": 80.0,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "ASELS",
@@ -18992,7 +18992,7 @@
         }
       },
       "macro_avg_score": 82.6,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "FROTO",
@@ -19172,7 +19172,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "AKSEN",
@@ -19352,7 +19352,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "TUPRS",
@@ -19532,7 +19532,7 @@
         }
       },
       "macro_avg_score": 83.6,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     },
     {
       "symbol": "HALKB",
@@ -19712,7 +19712,7 @@
         }
       },
       "macro_avg_score": 73.6,
-      "updated_at": "2026-12-10 22:21:41"
+      "updated_at": "2026-12-10 23:44:54"
     }
   ]
 }

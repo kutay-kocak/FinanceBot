@@ -58,7 +58,7 @@ CORE_US_TICKERS = [
     {"symbol": "AAPL", "name": "Apple Inc.", "category": "Mega-Cap Teknoloji & Nakit", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "fortress", "analyst_consensus": 84},
     {"symbol": "AMD", "name": "Advanced Micro Devices", "category": "İşlemci & AI", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "solid", "analyst_consensus": 84},
     {"symbol": "PLTR", "name": "Palantir Technologies Inc.", "category": "Büyük Veri & Savunma AI", "type": "Hisse", "vade_pref": "Kısa Vade", "cash_tier": "fortress", "analyst_consensus": 80},
-    {"symbol": "AEP", "name": "American Electric Power", "category": "Elektrik & Veri Merkezi Enerjisi", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "defensive", "analyst_consensus": 78},
+    {"symbol": "AEP", "name": "American Electric Power", "category": "Elektrik & Veri Merkezi Enerjisi", "type": "Hisse", "vade_pref": "Uzun Vade", "cash_tier": "sensitive", "analyst_consensus": 78},
     {"symbol": "VIAV", "name": "Viavi Solutions Inc.", "category": "Optik Ağ & 5G/AI Test", "type": "Hisse", "vade_pref": "Orta Vade", "cash_tier": "sensitive", "analyst_consensus": 76},
     {"symbol": "BBH", "name": "VanEck Biotech ETF", "category": "Büyük Ölçekli Biyoteknoloji", "type": "ETF", "vade_pref": "Orta Vade", "cash_tier": "solid", "analyst_consensus": 78},
     {"symbol": "IBB", "name": "iShares Biotechnology ETF", "category": "Biyoteknoloji", "type": "ETF", "vade_pref": "Orta Vade", "cash_tier": "sensitive", "analyst_consensus": 76},
@@ -119,7 +119,8 @@ OPPORTUNITY_BIST_TICKERS = [
 ]
 
 MANDATORY_BIST_SYMBOLS = {"ASELS", "TCELL", "TUPRS", "THYAO", "HALKB", "ENJSA"}
-MANDATORY_US_SYMBOLS = {"BBH", "IBB", "NVDA", "AVGO", "TSM", "AMD", "AEP", "ASML", "VIAV", "KOID", "AAPL", "PLTR", "IWM", "LLY"}
+# US Favoriler (14 Adet — Nakit Kalesi & Yüksek Faize Dayanıklı Liderler; borç/faiz duyarlı IWM, IBB, BBH, KOID, AEP, VIAV favorilerden çıkarıldı)
+MANDATORY_US_SYMBOLS = {"NVDA", "AVGO", "TSM", "AMD", "ASML", "AAPL", "PLTR", "LLY", "ANET", "GOOGL", "MSFT", "PANW", "CRWD", "NOW"}
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 os.makedirs(DATA_DIR, exist_ok=True)

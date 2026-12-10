@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-11-01",
-    "last_verified": "2026-12-10 22:21:45",
+    "last_verified": "2026-12-10 23:45:01",
     "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-    "total_simulation_runs": 839,
+    "total_simulation_runs": 851,
     "min_verification_days": 10,
     "short_term_max_days": 10,
     "medium_term_min_days": 14,
@@ -816,8 +816,8 @@
       "entry_price": 210.26,
       "target_price": 234.1,
       "stop_price": 201.85,
-      "current_price": 219.04,
-      "live_gain_pct": 4.18,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 13,
       "days_remaining": 1,
       "max_days": 14
@@ -832,8 +832,8 @@
       "entry_price": 306.03,
       "target_price": 329.7,
       "stop_price": 298.38,
-      "current_price": 314.0,
-      "live_gain_pct": 2.6,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 9,
       "days_remaining": 1,
       "max_days": 10
@@ -848,8 +848,8 @@
       "entry_price": 171.78,
       "target_price": 194.59,
       "stop_price": 163.98,
-      "current_price": 182.41,
-      "live_gain_pct": 6.19,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 8,
       "days_remaining": 2,
       "max_days": 10
@@ -864,8 +864,8 @@
       "entry_price": 340.4,
       "target_price": 379.89,
       "stop_price": 326.78,
-      "current_price": 332.25,
-      "live_gain_pct": -2.39,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 8,
       "days_remaining": 6,
       "max_days": 14
@@ -880,8 +880,8 @@
       "entry_price": 343.43,
       "target_price": 409.27,
       "stop_price": 321.11,
-      "current_price": 342.83,
-      "live_gain_pct": -0.17,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 1,
       "days_remaining": 29,
       "max_days": 30
@@ -896,8 +896,8 @@
       "entry_price": 122.4,
       "target_price": 145.87,
       "stop_price": 114.44,
-      "current_price": 124.66,
-      "live_gain_pct": 1.85,
+      "current_price": null,
+      "live_gain_pct": null,
       "elapsed_days": 1,
       "days_remaining": 29,
       "max_days": 30
