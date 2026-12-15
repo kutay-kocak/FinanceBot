@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-11-01",
-    "last_verified": "2026-12-16 01:23:33",
+    "last_verified": "2026-12-16 02:23:52",
     "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-    "total_simulation_runs": 841,
+    "total_simulation_runs": 849,
     "min_verification_days": 10,
     "short_term_max_days": 10,
     "medium_term_min_days": 14,
@@ -766,8 +766,8 @@
       "stop_price": 114.44,
       "current_price": null,
       "live_gain_pct": null,
-      "elapsed_days": 6,
-      "days_remaining": 24,
+      "elapsed_days": 7,
+      "days_remaining": 23,
       "max_days": 30
     },
     {
