@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-11-01",
-    "last_verified": "2026-12-16 00:08:08",
+    "last_verified": "2026-12-16 01:23:33",
     "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-    "total_simulation_runs": 830,
+    "total_simulation_runs": 841,
     "min_verification_days": 10,
     "short_term_max_days": 10,
     "medium_term_min_days": 14,
@@ -16,8 +16,8 @@
     "win_rate_percent": 86.7,
     "avg_profit_ratio": 2.1,
     "system_health": "YÜKSEK TUTARLILIK ⭐⭐⭐⭐⭐",
-    "pending_active_count": 5,
-    "pending_total_records": 7
+    "pending_active_count": 4,
+    "pending_total_records": 6
   },
   "top_5_strategic_learnings": [
     {
@@ -107,6 +107,25 @@
     },
     {
       "id": "LOG-16",
+      "date": "2026-12-02 00:11",
+      "symbol": "IBB",
+      "market": "US",
+      "currency": "$",
+      "vade_type": "Orta Vade",
+      "signal_given": "AL (Düşüşü Bekle)",
+      "entry_price": 214.35,
+      "target_price": 238.66,
+      "target_gain_pct": 11.34,
+      "realized_price_3_7d": 215.01,
+      "realized_gain_pct": 0.31,
+      "realized_duration": "14 günde pozitif sonuçlandı (Orta Vade)",
+      "target_hit_rate_pct": 2.7,
+      "hit_verdict": "📈 %2 POZİTİF KAPANIŞ (14 Günde)",
+      "status_type": "success",
+      "status_badge": "KÂR ALINDI"
+    },
+    {
+      "id": "LOG-16",
       "date": "2026-12-01 17:45",
       "symbol": "PLTR",
       "market": "US",
@@ -332,25 +351,6 @@
       "hit_verdict": "🛑 %0 STOP KORUMASI DEVREDE (6 Günde)",
       "status_type": "danger",
       "status_badge": "STOP OLUNDU"
-    },
-    {
-      "id": "LOG-13",
-      "date": "2026-11-16 17:45",
-      "symbol": "NVDA",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Kısa Vade",
-      "signal_given": "GÜÇLÜ AL",
-      "entry_price": 156.14,
-      "target_price": 164.5,
-      "target_gain_pct": 5.35,
-      "realized_price_3_7d": 165.05,
-      "realized_gain_pct": 5.71,
-      "realized_duration": "7 günde hedefe ulaştı",
-      "target_hit_rate_pct": 106.7,
-      "hit_verdict": "🎯 %107 HEDEFE TAM İSABET (7 Günde)",
-      "status_type": "success",
-      "status_badge": "TAM İSABET"
     }
   ],
   "post_mortems": [
@@ -394,6 +394,25 @@
     },
     {
       "id": "LOG-16",
+      "date": "2026-12-02 00:11",
+      "symbol": "IBB",
+      "market": "US",
+      "currency": "$",
+      "vade_type": "Orta Vade",
+      "signal_given": "AL (Düşüşü Bekle)",
+      "entry_price": 214.35,
+      "target_price": 238.66,
+      "target_gain_pct": 11.34,
+      "realized_price_3_7d": 215.01,
+      "realized_gain_pct": 0.31,
+      "realized_duration": "14 günde pozitif sonuçlandı (Orta Vade)",
+      "target_hit_rate_pct": 2.7,
+      "hit_verdict": "📈 %2 POZİTİF KAPANIŞ (14 Günde)",
+      "status_type": "success",
+      "status_badge": "KÂR ALINDI"
+    },
+    {
+      "id": "LOG-16",
       "date": "2026-12-01 17:45",
       "symbol": "PLTR",
       "market": "US",
@@ -619,25 +638,6 @@
       "hit_verdict": "🛑 %0 STOP KORUMASI DEVREDE (6 Günde)",
       "status_type": "danger",
       "status_badge": "STOP OLUNDU"
-    },
-    {
-      "id": "LOG-13",
-      "date": "2026-11-16 17:45",
-      "symbol": "NVDA",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Kısa Vade",
-      "signal_given": "GÜÇLÜ AL",
-      "entry_price": 156.14,
-      "target_price": 164.5,
-      "target_gain_pct": 5.35,
-      "realized_price_3_7d": 165.05,
-      "realized_gain_pct": 5.71,
-      "realized_duration": "7 günde hedefe ulaştı",
-      "target_hit_rate_pct": 106.7,
-      "hit_verdict": "🎯 %107 HEDEFE TAM İSABET (7 Günde)",
-      "status_type": "success",
-      "status_badge": "TAM İSABET"
     }
   ],
   "active_rules_learned": [
@@ -648,18 +648,6 @@
     "BIST Yüksek Enflasyon & Net Nakit Zırhı Katalizörü"
   ],
   "pending_predictions": [
-    {
-      "date": "2026-12-02 00:11",
-      "symbol": "IBB",
-      "raw_symbol": "IBB",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Orta Vade",
-      "signal_given": "AL (Düşüşü Bekle)",
-      "entry_price": 214.35,
-      "target_price": 238.66,
-      "stop_price": 205.78
-    },
     {
       "date": "2026-12-02 11:47",
       "symbol": "TUPRS",
@@ -735,22 +723,6 @@
   ],
   "active_pending_status": [
     {
-      "date": "2026-12-02 00:11",
-      "symbol": "IBB",
-      "market": "US",
-      "currency": "$",
-      "vade_type": "Orta Vade",
-      "signal_given": "AL (Düşüşü Bekle)",
-      "entry_price": 214.35,
-      "target_price": 238.66,
-      "stop_price": 205.78,
-      "current_price": null,
-      "live_gain_pct": null,
-      "elapsed_days": 13,
-      "days_remaining": 1,
-      "max_days": 14
-    },
-    {
       "date": "2026-12-02 11:47",
       "symbol": "TUPRS",
       "market": "BIST",
@@ -778,8 +750,8 @@
       "stop_price": 321.11,
       "current_price": null,
       "live_gain_pct": null,
-      "elapsed_days": 6,
-      "days_remaining": 24,
+      "elapsed_days": 7,
+      "days_remaining": 23,
       "max_days": 30
     },
     {

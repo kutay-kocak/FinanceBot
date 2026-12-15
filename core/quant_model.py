@@ -267,6 +267,107 @@ def compute_trend_profile(daily_bars, vade="Kısa Vade"):
     }
 
 # ---------------------------------------------------------------------------
+# AŞAMA 1D: 2 Hafta (10g) / 1 Ay (20g) / 3 Ay (60g) Tavan–Taban Fiyat Kanalı
+# ---------------------------------------------------------------------------
+def _score_channel_window(pos, ret3, ret5):
+    """
+    Fiyatın [Taban=0.0, Tavan=1.0] kanalındaki konumuna göre 0-100 arası alım/fiyatlama skoru:
+      - %18–%48 bandı: Destekten tepki / alt-orta alım kanalı (en yüksek skor: ~72-82)
+      - %0–%18 bandı: Tabana çok yakın; düşüş yavaşlıyorsa (+ret3) fırsat, sert çöküşte (-%5+) düşen bıçak freni
+      - %48–%75 bandı: Kanal ortası / dengeli
+      - %75–%100 bandı: Tavana yapışık / aşırı primli (tepeden alma riski, düşük skor: 26-44)
+    """
+    p = _clamp(pos, 0.0, 1.0)
+    if p <= 0.30:
+        base = 64.0 + (p / 0.30) * 16.0  # 64 -> 80
+    elif p <= 0.55:
+        base = 80.0 - ((p - 0.30) / 0.25) * 18.0  # 80 -> 62
+    elif p <= 0.80:
+        base = 62.0 - ((p - 0.55) / 0.25) * 20.0  # 62 -> 42
+    else:
+        base = 42.0 - ((p - 0.80) / 0.20) * 16.0  # 42 -> 26
+
+    # Tabandan dönüş teyidi veya düşen bıçak koruması
+    if p <= 0.35 and ret3 > 0.005:
+        base += 5.0
+    elif p <= 0.15 and ret5 < -0.05:
+        base -= 8.0
+
+    return round(_clamp(base, 22.0, 86.0), 1)
+
+def compute_price_channel_profile(daily_bars):
+    """
+    Önceki 2 hafta (10 iş günü), 1 ay (20 iş günü) ve 3 ay (60 iş günü) tavan/taban
+    fiyatlarına göre hissenin kanal konumunu ve Seçenek 1 (%5 + %5 + %5 = %15) kanal skorunu hesaplar.
+    """
+    if not daily_bars or len(daily_bars) < 12:
+        empty_w = {"low": 0.0, "high": 0.0, "pos_pct": 50.0, "dist_high_pct": 0.0, "dist_low_pct": 0.0, "score": 50.0}
+        return {
+            "score": 50.0,
+            "label": "Nötr Kanal",
+            "avg_pos_pct": 50.0,
+            "w2": dict(empty_w),
+            "m1": dict(empty_w),
+            "m3": dict(empty_w),
+            "weights_pct": {"w2": 5, "m1": 5, "m3": 5, "total": 15}
+        }
+
+    closes = [b["close"] for b in daily_bars]
+    highs = [b["high"] for b in daily_bars]
+    lows = [b["low"] for b in daily_bars]
+    n = len(closes)
+    c = closes[-1]
+    ret3 = (c / closes[max(0, n - 4)]) - 1.0
+    ret5 = (c / closes[max(0, n - 6)]) - 1.0
+
+    def _calc_win(days):
+        k = min(days, n)
+        hi = max(highs[-k:])
+        lo = min(lows[-k:])
+        span = max(hi - lo, 1e-6)
+        pos = _clamp((c - lo) / span, 0.0, 1.0)
+        dist_hi = ((hi - c) / max(c, 1e-6)) * 100.0
+        dist_lo = ((c - lo) / max(lo, 1e-6)) * 100.0
+        sc = _score_channel_window(pos, ret3, ret5)
+        return {
+            "low": round(lo, 2),
+            "high": round(hi, 2),
+            "pos_pct": round(pos * 100.0, 1),
+            "dist_high_pct": round(max(0.0, dist_hi), 2),
+            "dist_low_pct": round(max(0.0, dist_lo), 2),
+            "score": sc
+        }
+
+    w2 = _calc_win(10)
+    m1 = _calc_win(20)
+    m3 = _calc_win(60)
+
+    # Seçenek 1 eşit dağılımı: 2H (%5) + 1A (%5) + 3A (%5) = %15 toplam kanal ağırlığı
+    avg_score = round((w2["score"] + m1["score"] + m3["score"]) / 3.0, 1)
+    avg_pos = round((w2["pos_pct"] + m1["pos_pct"] + m3["pos_pct"]) / 3.0, 1)
+
+    if avg_pos <= 25.0:
+        lbl = "Taban / Destek Bölgesi"
+    elif avg_pos <= 48.0:
+        lbl = "Alım Kanalı (Alt-Orta)"
+    elif avg_pos <= 72.0:
+        lbl = "Kanal Ortası"
+    elif avg_pos <= 88.0:
+        lbl = "Tavana Yakın (Direnç)"
+    else:
+        lbl = "Tavan / Aşırı Primli"
+
+    return {
+        "score": avg_score,
+        "label": lbl,
+        "avg_pos_pct": avg_pos,
+        "w2": w2,
+        "m1": m1,
+        "m3": m3,
+        "weights_pct": {"w2": 5, "m1": 5, "m3": 5, "total": 15}
+    }
+
+# ---------------------------------------------------------------------------
 # AŞAMA 2: Walk-Forward LightGBM + CatBoost + Logistic/Ridge Ensemble
 # ---------------------------------------------------------------------------
 def _build_benchmark_lookup(benchmark_bars):
@@ -353,6 +454,22 @@ def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=7
 
         rel_strength_20 = ret20 - b_r20
 
+        # 2 Hafta (10g), 1 Ay (20g) ve 3 Ay (60g) Tavan–Taban Kanal Özellikleri (sıfır veri sızıntısı: i ve öncesi)
+        hi10 = max(highs[max(0, i - 9):i + 1])
+        lo10 = min(lows[max(0, i - 9):i + 1])
+        pos10 = _clamp((c - lo10) / max(hi10 - lo10, 1e-6), 0.0, 1.0)
+        dist_hi10 = (c / max(hi10, 1e-6)) - 1.0
+
+        hi20 = max(highs[max(0, i - 19):i + 1])
+        lo20 = min(lows[max(0, i - 19):i + 1])
+        pos20 = _clamp((c - lo20) / max(hi20 - lo20, 1e-6), 0.0, 1.0)
+        dist_hi20 = (c / max(hi20, 1e-6)) - 1.0
+
+        hi60 = max(highs[max(0, i - 59):i + 1])
+        lo60 = min(lows[max(0, i - 59):i + 1])
+        pos60 = _clamp((c - lo60) / max(hi60 - lo60, 1e-6), 0.0, 1.0)
+        dist_hi60 = (c / max(hi60, 1e-6)) - 1.0
+
         rows.append([
             ret1, ret3, ret5, ret10, ret20, ret60, ret120,
             rsi / 100.0,
@@ -367,7 +484,8 @@ def _build_features_from_daily(daily_bars, garch_vols, hmm_states, macro_score=7
             gv,
             float(hs),
             b_r5, b_r20, b_r60, b_ce50, b_ce200,
-            rel_strength_20
+            rel_strength_20,
+            pos10, pos20, pos60, dist_hi10, dist_hi20, dist_hi60
         ])
     return rows
 

@@ -76,6 +76,37 @@ def json_response(start_response, cors_headers, payload, status="200 OK"):
     start_response(status, headers)
     return [body]
 
+def _sync_kutay_portfolio_live(data_obj):
+    """
+    data dalından gelen önbellek JSON eski bir portföy listesi taşısa bile,
+    her zaman main dalındaki güncel core/kutay_portfolio.py kurallarıyla aktif ve eski
+    pozisyonları anlık fiyatlar üzerinden yeniden değerlendirir.
+    """
+    if not isinstance(data_obj, dict):
+        return
+    try:
+        from core import kutay_portfolio
+        assets = []
+        seen = set()
+        for grp_key in ("us_market", "bist_market"):
+            for it in data_obj.get(grp_key, []) or []:
+                sym = it.get("symbol")
+                p = it.get("current_price")
+                if sym and p:
+                    assets.append({"symbol": sym, "raw_symbol": it.get("raw_symbol", sym), "current_price": p})
+                    seen.add(sym)
+        # Eski/mevcut kutay_portfolio içinde kayıtlı canlı fiyatlar varsa yedek olarak ekle
+        old_kp = data_obj.get("kutay_portfolio") or {}
+        for pos in old_kp.get("positions", []) or []:
+            sym = pos.get("symbol")
+            p = pos.get("current_price")
+            if sym and p and sym not in seen:
+                assets.append({"symbol": sym, "raw_symbol": pos.get("raw_symbol", sym), "current_price": p})
+                seen.add(sym)
+        data_obj["kutay_portfolio"] = kutay_portfolio.evaluate_kutay_positions(assets)
+    except Exception as e:
+        print(f"Kutay portföy senkronizasyon notu: {e}")
+
 def read_post_json(environ):
     try:
         content_length = int(environ.get("CONTENT_LENGTH") or 0)
@@ -178,6 +209,7 @@ def app(environ, start_response):
                             data_obj = fresh
                     except Exception as e:
                         print(f"Otomatik tazeleme notu: {e}")
+                _sync_kutay_portfolio_live(data_obj)
                 return json_response(start_response, cors_headers, data_obj)
             except Exception as e:
                 return json_response(start_response, cors_headers, {"error": str(e)}, "500 Internal Server Error")

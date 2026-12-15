@@ -766,33 +766,57 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None, fed_data=Non
     market_trend_score = market_trend_prof["weighted_score"]
     combined_trend_score = round((stock_trend_score * 0.65) + (market_trend_score * 0.35), 1)
 
+    # 2 Hafta (10g) / 1 Ay (20g) / 3 Ay (60g) Tavan–Taban Kanal Skoru (Seçenek 1: %5 + %5 + %5 = %15)
+    price_channel = quant_model.compute_price_channel_profile(daily_bars)
+    channel_score = price_channel["score"]
+
     # Monte Carlo sadece geçmiş volatiliteye göre olasılık dağılımı (risk ölçümü) olarak kullanılır
     sim_comp = sim_result["target_rate"]
     f_score_pct = sec_fund["fundamental_score"] if sec_fund else ((side_tools["tool11_piotroski"]["score"] / 9.0) * 100)
     fundamental_analyst_score = round((f_score_pct * 0.45) + (avg_macro_score * 0.25) + (analyst_cons_score * 0.30), 1)
 
-    # FED Faiz Rejimi & Nakit Zırhı Çarpanı (US hisselerinde %8 doğrudan ağırlık)
+    # SEÇENEK 1: Dengeli + 2h/1a/3a Tavan–Taban Kanalı (%15) Ağırlık Profili
     if not is_bist:
         fed_score, fed_label = _compute_fed_regime_score(ticker_info, sec_fund, side_tools, fed_data)
         confidence = int(
-            (ml_prob * 0.42)
-            + (combined_trend_score * 0.22)
-            + (fundamental_analyst_score * 0.12)
-            + (news_sent_score * 0.08)
+            (ml_prob * 0.32)
+            + (channel_score * 0.15)
+            + (combined_trend_score * 0.19)
+            + (fundamental_analyst_score * 0.11)
+            + (news_sent_score * 0.07)
             + (fed_score * 0.08)
             + (sim_comp * 0.08)
         )
-        score_weights = {"ml": 42, "trend": 22, "fundamental_analyst": 12, "stock_news": 8, "fed_regime": 8, "monte_carlo": 8}
+        score_weights = {
+            "profile": "Seçenek 1: Dengeli + Tavan/Taban",
+            "ml": 32,
+            "price_channel": 15,
+            "trend": 19,
+            "fundamental_analyst": 11,
+            "stock_news": 7,
+            "fed_regime": 8,
+            "monte_carlo": 8
+        }
     else:
         fed_score, fed_label = None, "BIST (TCMB/Makro)"
         confidence = int(
-            (ml_prob * 0.44)
-            + (combined_trend_score * 0.24)
-            + (fundamental_analyst_score * 0.14)
-            + (news_sent_score * 0.10)
+            (ml_prob * 0.34)
+            + (channel_score * 0.15)
+            + (combined_trend_score * 0.21)
+            + (fundamental_analyst_score * 0.13)
+            + (news_sent_score * 0.09)
             + (sim_comp * 0.08)
         )
-        score_weights = {"ml": 44, "trend": 24, "fundamental_analyst": 14, "stock_news": 10, "fed_regime": 0, "monte_carlo": 8}
+        score_weights = {
+            "profile": "Seçenek 1: Dengeli + Tavan/Taban",
+            "ml": 34,
+            "price_channel": 15,
+            "trend": 21,
+            "fundamental_analyst": 13,
+            "stock_news": 9,
+            "fed_regime": 0,
+            "monte_carlo": 8
+        }
 
     # Ayı piyasasında hem hisse hem endeks düşüşteyse aşırı iyimserliği frenle
     if stock_trend_score < 42 and market_trend_score < 45:
@@ -905,6 +929,7 @@ def analyze_ticker(ticker_info, is_bist=False, benchmark_bars=None, fed_data=Non
             }
         },
         "quant_model": quant_res,
+        "price_channel": price_channel,
         "sec_fundamentals": sec_fund,
         "fundamental_analyst_score": fundamental_analyst_score,
         "stock_news": stock_news_pack["news"],
@@ -1005,7 +1030,8 @@ def run_full_pipeline():
             "status": "Aktif",
             "total_analyzed": len(all_assets),
             "simulations_per_asset": 10000,
-            "model_stack": "HMM + GARCH(1,1) -> Triple-Barrier Purged Walk-Forward LightGBM + CatBoost + Ridge -> 10k Monte Carlo (Risk)",
+            "model_stack": "HMM + GARCH(1,1) -> Triple-Barrier Purged Walk-Forward LightGBM + CatBoost + Ridge + 2h/1a/3a Tavan-Taban Kanalı -> 10k Monte Carlo (Risk)",
+            "weighting_profile": "Seçenek 1: Dengeli + Tavan/Taban Kanalı (%15)",
             "active_data_sources": data_sources.get_active_sources_status(),
             "macro_tools_active": 11,
             "core_mission": "Güvenilir, tutarlı ve hesap verebilir finansal tahminler üretmek.",

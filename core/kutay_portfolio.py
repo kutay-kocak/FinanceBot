@@ -8,7 +8,8 @@ Kutay'ın Portföy ve Pozisyon Takip Modülü (core/kutay_portfolio.py v4)
     2) Orta Vade (2 Hafta - 2 Ay)
     3) Uzun Vade (2 Ay - 6 Ay)
 - En çok önerilen vade süresi net biçimde vurgulanır.
-- Kapatılan pozisyonlar (XBI: $157.50 -> $158.00) sade ve net biçimde Eski Pozisyonlar başlığında tutulur.
+- Kapatılan pozisyonlar (satış bildirilen hisseler otomatik olarak sitedeki alış maliyeti korunarak
+  KUTAY_CLOSED_POSITIONS_DEF listesine taşınır) sade ve net biçimde Eski Pozisyonlar başlığında tutulur.
 """
 
 import datetime
