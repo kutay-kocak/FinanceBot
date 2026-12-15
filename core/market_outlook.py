@@ -374,8 +374,7 @@ def get_market_outlook():
             "mood": bist_mood,
             "summary": (
                 f"BIST 100 endeksi anlık olarak {bist_level_txt} seviyesinde, USD/TRY kuru ise {usd_txt} düzeyinde işlem görüyor. "
-                f"TCMB'nin Ekim toplantısında politika faizini %36 seviyesine çekmesinin ardından gözler 10 Aralık 2026 Perşembe (14:00 TSİ) "
-                f"yılın son PPK kararına çevrildi. Kasasında güçlü net nakit tutan sanayi ve ulaştırma devleri (TUPRS, THYAO) endeksin ana taşıyıcısı konumunda."
+                f"TCMB 10 Aralık 2026 toplantısında politika faizini %36 seviyesinde sabit tuttu; gözler yıl sonu fon kapanışları ve 2027 para politikası patikasına çevrildi."
             ),
             "volatility_index": f"BIST 100: {bist_level_txt} | USD/TRY: {usd_txt}"
         },
@@ -435,8 +434,7 @@ def get_market_outlook():
             "mood": us_mood,
             "summary": (
                 f"ABD piyasalarında S&P 500 {sp_txt}, Nasdaq {ndx_txt} seviyesinde seyrederken, korku endeksi {vix_label} ve "
-                f"ABD 10 Yıllık Tahvil getirisi {tnx_txt} düzeyinde bulunuyor. Tahvil faizlerindeki yüksek seyir ve 9 Aralık FOMC toplantısı "
-                f"öncesi şahin Fed beklentileri teknoloji (AVGO, NVDA) ve küçük ölçekli şirketlerde (IWM) sert dalgalanmalar yaratıyor."
+                f"ABD 10 Yıllık Tahvil getirisi {tnx_txt} düzeyinde bulunuyor. FED'in 9 Aralık'ta politika faizini %4.00-%4.25 bandına yükseltmesinin ardından gözler 27 Ocak 2027 FOMC toplantısına çevrildi."
             ),
             "volatility_index": vix_label
         },

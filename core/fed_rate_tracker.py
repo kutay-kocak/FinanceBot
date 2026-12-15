@@ -73,20 +73,38 @@ def get_fed_rate_forecast():
             break
 
     days_remaining = max(0, (target_date - today).days)
-    current_mid = 3.875  # Mevcut politika faizi bandı: %3.75 - %4.00
+    # 9 Aralık 2026 FOMC (+25 bps artırım) sonrası güncel resmi politika faizi bandı: %4.00 - %4.25
+    # FRED DFF anahtarı tanımlıysa canlı politika faiziyle otomatik kalibre et
+    current_low, current_high = 4.00, 4.25
+    try:
+        try:
+            from core import data_sources as _ds
+        except ImportError:
+            import data_sources as _ds
+        fred = _ds.fetch_fred_macro()
+        if fred and fred.get("fed_funds"):
+            dff = float(fred["fed_funds"])
+            # En yakın 0.25'lik FED bandına yuvarla
+            q_low = round(int(dff * 4) / 4.0, 2)
+            current_low = q_low
+            current_high = round(q_low + 0.25, 2)
+    except Exception:
+        pass
+
+    current_mid = (current_low + current_high) / 2.0
+    current_rate_range = f"%{current_low:.2f} - %{current_high:.2f}"
 
     irx = _fetch_yield("^IRX")
     tnx = _fetch_yield("^TNX")
 
-    # 25 uzman kaynak + CME FedWatch tahvil fiyatlaması ağırlıklı konsensüsü
-    hike_pct = 88.0
-    hold_pct = 12.0
-    cut_pct = 0.0
+    # Sonraki FOMC toplantısı (target_date_str) için canlı ABD 3A Bono (^IRX) spread fiyatlaması
+    hike_pct = 24.0
+    hold_pct = 64.0
+    cut_pct = 12.0
 
     if irx is not None and irx > 0:
         diff_bps = (irx - current_mid) * 100.0
         if diff_bps >= 20:
-            # 25 kaynağın 22'si + CME FedWatch (+25 bps artırım)
             hike_pct = 88.0
             hold_pct = 12.0
             cut_pct = 0.0
@@ -108,19 +126,19 @@ def get_fed_rate_forecast():
             cut_pct = round(100.0 - hold_pct - hike_pct, 1)
 
     if hike_pct >= hold_pct and hike_pct >= cut_pct:
-        expected_range = "%4.00 - %4.25 (+25 bps)"
+        expected_range = f"%{current_low + 0.25:.2f} - %{current_high + 0.25:.2f} (+25 bps)"
         dominant_verdict = f"FAİZ ARTIRIMI (+25 bps • %{hike_pct})"
         dominant_color = "rose"
         regime_bias = "HAWKISH_HIKE"
         sector_tilt_note = "Faiz artırımı beklentisi baskın: Büyük ölçekli, yüksek nakitli ve düşük borçlu şirketler öne çıkar; borçlu/küçük ölçekli hisseler baskı görür."
     elif hold_pct >= cut_pct:
-        expected_range = "%3.75 - %4.00 (Sabit)"
+        expected_range = f"{current_rate_range} (Sabit)"
         dominant_verdict = f"SABİT TUTMA (%{hold_pct})"
         dominant_color = "sky"
         regime_bias = "NEUTRAL_HOLD"
         sector_tilt_note = "Sabit faiz beklentisi baskın: Dengeli bilanço kalitesi ve kazanç büyümesi ana belirleyici."
     else:
-        expected_range = "%3.50 - %3.75 (-25 bps)"
+        expected_range = f"%{max(0.0, current_low - 0.25):.2f} - %{max(0.25, current_high - 0.25):.2f} (-25 bps)"
         dominant_verdict = f"FAİZ İNDİRİMİ (-25 bps • %{cut_pct})"
         dominant_color = "emerald"
         regime_bias = "DOVISH_CUT"
@@ -154,7 +172,7 @@ def get_fed_rate_forecast():
             "subtitle": "20 Wall Street Ekonomisti • 5 Küresel Medya & ABD Tahvil Fiyatlaması",
             "target_date_str": target_date_str,
             "days_remaining": days_remaining,
-            "current_rate_range": "%3.75 - %4.00",
+            "current_rate_range": current_rate_range,
             "expected_rate_range": expected_range,
             "us_3m_tbill": irx_note,
             "us_10y_yield": tnx_note
@@ -183,11 +201,11 @@ def get_fed_rate_forecast():
             "dominant_color": dominant_color,
             "sector_tilt_note": sector_tilt_note,
             "rationale": (
-                f"25 referans kaynaktan (20 ekonomist + 5 medya) tahvil fiyatlamasına göre dağılım: "
+                f"Sonraki FOMC ({target_date_str}) için ABD 3A Bono ({irx_note}) / 10Y Tahvil ({tnx_note}) fiyatlamasının "
+                f"25 kurumsal kaynağa orantılı dağılımı: "
                 f"{hike_count} Artırım ({econ_hike} ekonomist, {media_hike} medya) • "
                 f"{hold_count} Sabit ({econ_hold} ekonomist, {media_hold} medya) • "
-                f"{cut_count} İndirim ({econ_cut} ekonomist, {media_cut} medya). "
-                f"ABD 3A Bono: {irx_note} | 10Y Tahvil: {tnx_note}."
+                f"{cut_count} İndirim ({econ_cut} ekonomist, {media_cut} medya)."
             )
         },
         "total_commentators_count": len(ECONOMISTS_20),

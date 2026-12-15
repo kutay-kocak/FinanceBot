@@ -20,98 +20,34 @@ def now_tsi_str():
 
 KUTAY_POSITIONS_DEF = [
     {
-        "symbol": "THYAO",
-        "raw_symbol": "THYAO.IS",
-        "name": "Türk Hava Yolları",
+        "symbol": "TAVHL",
+        "raw_symbol": "TAVHL.IS",
+        "name": "TAV Havalimanları Holding",
         "market": "BIST",
         "currency": "₺",
-        "entry_cost": 327.00,
-        "confidence": 84,
-        "estimated_accuracy": 81,
-        "accuracy_summary": "EMA20 Desteği Üzerinde Tutunma & Güçlü Kargo Geliri",
-        "accuracy_details": "Hisse ₺308.50 (EMA20) ve ₺303.90 (EMA200) desteklerinin üzerinde tutunuyor; 20/60 günlük ₺333.50 ve 6 aylık ₺355.50 dirençleri gerçekçi hedef basamaklarıdır.",
-        "recommended_key": "long",
-        "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
-        "recommended_reason": "₺327.00 maliyetinizin üzerinde anlamlı net kâr (+%8.56) elde etmek için kış sezonu sonrasında 6 aylık zirve olan ₺355.00 bandının beklenmesi en yüksek isabetli stratejidir.",
-        "targets": {
-            "short": {
-                "label": "Kısa Vade (3 - 10 Gün)",
-                "price": 324.00,
-                "note": "Ara tepki direnci (maliyete yaklaşma)"
-            },
-            "medium": {
-                "label": "Orta Vade (2 Hafta - 2 Ay)",
-                "price": 336.00,
-                "note": "Son 20 ve 60 günlük tepe (₺333.50) kırılım bandı"
-            },
-            "long": {
-                "label": "Uzun Vade (2 Ay - 6 Ay)",
-                "price": 355.00,
-                "note": "Son 6 aylık zirve (₺355.50) ana direnç hedefi"
-            }
-        }
-    },
-    {
-        "symbol": "AVGO",
-        "raw_symbol": "AVGO",
-        "name": "Broadcom Inc.",
-        "market": "US",
-        "currency": "$",
-        "entry_cost": 353.87,
+        "entry_cost": 283.25,
         "confidence": 85,
-        "estimated_accuracy": 80,
-        "accuracy_summary": "Aşırı Satım Tepkisi (RSI ~40) & Özel AI Çip (ASIC) Bilançosu",
-        "accuracy_details": "Sert düzeltme sonrası RSI 40 destek bölgesinde dengeleniyor; yukarıda EMA20 ($327.20), EMA50 ($339.60) ve EMA200 ($369.53) teknik basamakları yer alıyor.",
-        "recommended_key": "long",
-        "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
-        "recommended_reason": "$353.87 maliyetiniz mevcut düzeltme fiyatının üzerinde kaldığı için kısa vadeli tepkiler başabaşa yetmez; Aralık bilançosu ve 2027 AI çip siparişleriyle EMA200 ($372.00, +%5.12 kâr) hedefini beklemek en rasyonel yaklaşımdır.",
+        "estimated_accuracy": 81,
+        "accuracy_summary": "EMA50 (₺284) & EMA20 (₺287.50) Üstünde Güçlü Tutunma • Döviz Bazlı Gelir",
+        "accuracy_details": "Hisse ₺284.06 (EMA50) ve ₺287.52 (EMA20) desteklerinin üzerinde dengeleniyor; hemen yukarıda ₺289.58 (EMA200), 20/60 günlük ₺308-₺311 zirvesi ve ₺332 orta-uzun kanal hedefleri yer alıyor.",
+        "recommended_key": "medium",
+        "recommended_vade": "Orta Vade (2 Hafta - 2 Ay)",
+        "recommended_reason": "₺283.25 maliyetinizin ardından EMA200 (₺289.58) kırılımıyla 20/60 günlük tepe bölgesi olan ₺310.00 (+%9.44 net kâr) hedefini beklemek en yüksek risk/ödül dengesini sunar.",
         "targets": {
             "short": {
                 "label": "Kısa Vade (3 - 10 Gün)",
-                "price": 322.00,
-                "note": "EMA20 ($327.20) öncesi ilk teknik tepki bandı"
-            },
-            "medium": {
-                "label": "Orta Vade (2 Hafta - 2 Ay)",
-                "price": 348.00,
-                "note": "Bilanço dönemi EMA50 ($339.60) üstü toparlanma"
-            },
-            "long": {
-                "label": "Uzun Vade (2 Ay - 6 Ay)",
-                "price": 372.00,
-                "note": "EMA200 ($369.53) ve son 20g zirve ($369.82) bölgesi"
-            }
-        }
-    },
-    {
-        "symbol": "IWM",
-        "raw_symbol": "IWM",
-        "name": "iShares Russell 2000 ETF",
-        "market": "US",
-        "currency": "$",
-        "entry_cost": 288.00,
-        "confidence": 75,
-        "estimated_accuracy": 74,
-        "accuracy_summary": "Tahvil Faizi Hassasiyeti & EMA200 ($287.82) Mıknatıs Etkisi",
-        "accuracy_details": "Günlük oynaklığı düşük (%2.18 ATR) bir endeks ETF'sidir; sırasıyla EMA50 ($277.54), EMA200 ($287.82) ve 60 günlük tepe ($296.18) seviyeleri gerçekçi hedeflerdir.",
-        "recommended_key": "long",
-        "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
-        "recommended_reason": "ABD 10Y tahvil faizi (%4.85) baskısı nedeniyle orta vadede $287.50 başabaş bölgesine ulaşması, 2-6 aylık vadede ise $298.00 (+%3.47 net kâr) hedefine geçmesi gerçekçi senaryodur.",
-        "targets": {
-            "short": {
-                "label": "Kısa Vade (3 - 10 Gün)",
-                "price": 275.50,
-                "note": "EMA20 ($272.12) üstü & EMA50 ($277.54) testi"
-            },
-            "medium": {
-                "label": "Orta Vade (2 Hafta - 2 Ay)",
-                "price": 287.50,
-                "note": "EMA200 ($287.82) ve başabaş denge bölgesi"
-            },
-            "long": {
-                "label": "Uzun Vade (2 Ay - 6 Ay)",
                 "price": 298.00,
-                "note": "60 günlük zirve ($296.18) üstü gerçekçi kanal"
+                "note": "EMA200 (₺289.58) kırılımı & ilk ara direnç"
+            },
+            "medium": {
+                "label": "Orta Vade (2 Hafta - 2 Ay)",
+                "price": 310.00,
+                "note": "Son 20 ve 60 günlük güçlü zirve (₺308 - ₺311) bandı"
+            },
+            "long": {
+                "label": "Uzun Vade (2 Ay - 6 Ay)",
+                "price": 332.00,
+                "note": "Yeni sezon yolcu büyümesi & aracı kurum hedef kanalı"
             }
         }
     },
@@ -121,19 +57,19 @@ KUTAY_POSITIONS_DEF = [
         "name": "Eli Lilly and Company",
         "market": "US",
         "currency": "$",
-        "entry_cost": 1369.00,
+        "entry_cost": 1368.23,
         "confidence": 86,
         "estimated_accuracy": 82,
-        "accuracy_summary": "+%57 Gelir Büyümesi, $30B Geri Alım & EMA50 ($1,340) Destek Bölgesi",
-        "accuracy_details": "SEC EDGAR verisinde +%57 gelir büyümesi ve %31.2 net kâr marjıyla lider; $1,340.45 (EMA50) ve $1,178.07 (EMA200) üzerinde ana yükseliş trendi korunuyor. Yukarıda EMA20 ($1,392.04), $1,445 bandı ve 52h zirve ($1,475.25) üstü $1,510 basamakları yer alıyor.",
+        "accuracy_summary": "+%57 Gelir Büyümesi, $30B Geri Alım & EMA50 ($1,343) Destek Bölgesi",
+        "accuracy_details": "SEC EDGAR verisinde +%57 gelir büyümesi ve %31.2 net kâr marjıyla lider; $1,343.14 (EMA50) ve $1,183.42 (EMA200) üzerinde ana yükseliş trendi korunuyor. Yukarıda EMA20 ($1,384.73), $1,445 bandı ve 52h zirve ($1,475.25) üstü $1,510 basamakları yer alıyor.",
         "recommended_key": "medium",
         "recommended_vade": "Orta Vade (2 Hafta - 2 Ay)",
-        "recommended_reason": "$1,369.00 maliyetinizin ardından kısa vadeli haber gürültüsü soğuduğunda $30B geri alım desteğiyle 2 hafta - 2 ay içinde $1,430-$1,450 ($1,445 hedef, +%5.55 kâr) bandına dönüş en yüksek isabetli stratejidir.",
+        "recommended_reason": "$1,368.23 maliyetinizin ardından kısa vadeli haber gürültüsü soğuduğunda $30B geri alım desteğiyle 2 hafta - 2 ay içinde $1,430-$1,450 ($1,445 hedef, +%5.61 kâr) bandına dönüş en yüksek isabetli stratejidir.",
         "targets": {
             "short": {
                 "label": "Kısa Vade (3 - 10 Gün)",
                 "price": 1405.00,
-                "note": "EMA20 ($1,392.04) üstü ilk teknik toparlanma bandı"
+                "note": "EMA20 ($1,384.73) üstü ilk teknik toparlanma bandı"
             },
             "medium": {
                 "label": "Orta Vade (2 Hafta - 2 Ay)",
@@ -146,10 +82,68 @@ KUTAY_POSITIONS_DEF = [
                 "note": "52 hafta zirvesi ($1,475.25) kırılımı & Wall Street konsensüsü"
             }
         }
+    },
+    {
+        "symbol": "IWM",
+        "raw_symbol": "IWM",
+        "name": "iShares Russell 2000 ETF",
+        "market": "US",
+        "currency": "$",
+        "entry_cost": 288.00,
+        "confidence": 75,
+        "estimated_accuracy": 74,
+        "accuracy_summary": "Tahvil Faizi Hassasiyeti & EMA200 ($275.20) Toparlanma Takibi",
+        "accuracy_details": "Günlük oynaklığı düşük bir endeks ETF'sidir; sırasıyla EMA20 ($269.15), EMA200 ($275.20) ve 60 günlük tepe ($288.94) seviyeleri gerçekçi basamaklardır.",
+        "recommended_key": "long",
+        "recommended_vade": "Uzun Vade (2 Ay - 6 Ay)",
+        "recommended_reason": "FED %4.00-%4.25 faiz baskısı nedeniyle orta vadede $287.50 başabaş bölgesine ulaşması, 2-6 aylık vadede ise $298.00 (+%3.47 net kâr) hedefine geçmesi gerçekçi senaryodur.",
+        "targets": {
+            "short": {
+                "label": "Kısa Vade (3 - 10 Gün)",
+                "price": 275.50,
+                "note": "EMA20 ($269.15) üstü & EMA200 ($275.20) testi"
+            },
+            "medium": {
+                "label": "Orta Vade (2 Hafta - 2 Ay)",
+                "price": 287.50,
+                "note": "60 günlük zirve ($288.94) ve başabaş denge bölgesi"
+            },
+            "long": {
+                "label": "Uzun Vade (2 Ay - 6 Ay)",
+                "price": 298.00,
+                "note": "6 aylık kanal ($305.18 öncesi) gerçekçi hedef"
+            }
+        }
     }
 ]
 
 KUTAY_CLOSED_POSITIONS_DEF = [
+    {
+        "symbol": "AVGO",
+        "raw_symbol": "AVGO",
+        "name": "Broadcom Inc.",
+        "market": "US",
+        "currency": "$",
+        "entry_cost": 353.87,
+        "exit_price": 359.92,
+        "pnl_amount": 6.05,
+        "pnl_percent": 1.71,
+        "is_profitable": True,
+        "status_tag": "KAPATILDI (+%1.71)"
+    },
+    {
+        "symbol": "THYAO",
+        "raw_symbol": "THYAO.IS",
+        "name": "Türk Hava Yolları",
+        "market": "BIST",
+        "currency": "₺",
+        "entry_cost": 327.00,
+        "exit_price": 323.00,
+        "pnl_amount": -4.00,
+        "pnl_percent": -1.22,
+        "is_profitable": False,
+        "status_tag": "KAPATILDI (-%1.22)"
+    },
     {
         "symbol": "TUPRS",
         "raw_symbol": "TUPRS.IS",
@@ -200,11 +194,12 @@ def generate_dynamic_status(sym, curr_p, entry_c, diff, diff_pct, currency):
         status_type = "loss"
 
     theses = {
-        "THYAO": "EMA20 (₺308.50) üzerinde dengeleniyor; kargo ve dış hat yolcu hacmi orta-uzun vadeli toparlanmayı destekliyor.",
-        "TUPRS": "EMA200 (₺329.50) kurumsal desteği üzerinde güçlü duruyor; yüksek net nakit pozisyonu faiz ortamında ekstra getiri sağlıyor.",
-        "AVGO": "Teknoloji satışlarıyla geri çekilse de Google ve Meta özel AI çip (ASIC) talebi ve VMware nakit akışı uzun vadeli ana katalizördür.",
-        "IWM": "ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($287.80) bandına yönelmesi beklenir.",
-        "LLY": "Mounjaro/Zepbound liderliği, +%57 gelir büyümesi ve $30B hisse geri alım desteğiyle EMA50 ($1,340) üzerinde ana yükseliş trendini koruyor."
+        "TAVHL": "Döviz bazlı havalimanı gelirleri, uluslararası yolcu artışı ve EMA50 (₺284) üstündeki dengelenme orta vadede ₺310 zirve testini destekliyor.",
+        "THYAO": "EMA20 üzerinde dengeleniyor; kargo ve dış hat yolcu hacmi orta-uzun vadeli toparlanmayı destekliyor.",
+        "TUPRS": "EMA200 kurumsal desteği üzerinde güçlü duruyor; yüksek net nakit pozisyonu faiz ortamında ekstra getiri sağlıyor.",
+        "AVGO": "Google ve Meta özel AI çip (ASIC) talebi ve VMware nakit akışı ana katalizördür.",
+        "IWM": "ABD tahvil faizlerindeki hareketlere duyarlı seyrediyor; tahvil getirilerindeki sakinleşmeyle birlikte EMA200 ($275.20) ve başabaş bandına yönelmesi beklenir.",
+        "LLY": "Mounjaro/Zepbound liderliği, +%57 gelir büyümesi ve $30B hisse geri alım desteğiyle EMA50 ($1,343) üzerinde ana yükseliş trendini koruyor."
     }
     base_thesis = theses.get(sym, "Teknik ve makro göstergeler izleniyor.")
 
