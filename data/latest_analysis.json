@@ -1,8 +1,8 @@
 {
   "metadata": {
     "last_run": "2026-12-16 00:27:29",
-    "last_simulation_run": "2026-12-16 00:27:29",
-    "last_price_update": "2026-12-16 02:23:48",
+    "last_simulation_run": "2026-12-16 02:38:52",
+    "last_price_update": "2026-12-16 04:24:35",
     "timezone": "TSİ (UTC+3)",
     "status": "Aktif",
     "total_analyzed": 51,
@@ -25,7 +25,7 @@
   "kutay_portfolio": {
     "metadata": {
       "owner": "Kutay",
-      "last_evaluated": "2026-12-16 02:23:49",
+      "last_evaluated": "2026-12-16 04:24:36",
       "total_positions": 4,
       "closed_count": 2,
       "profitable_count": 1,
@@ -265,9 +265,9 @@
   "learning_report": {
     "metadata": {
       "created_at": "2026-11-01",
-      "last_verified": "2026-12-16 02:23:50",
+      "last_verified": "2026-12-16 04:24:36",
       "core_mission": "Piyasa gürültüsünden arındırılmış, güvenilir ve tutarlı tahminler yapmak.",
-      "total_simulation_runs": 848,
+      "total_simulation_runs": 864,
       "min_verification_days": 10,
       "short_term_max_days": 10,
       "medium_term_min_days": 14,
@@ -1055,7 +1055,7 @@
   "market_outlook": {
     "bist": {
       "market": "BIST",
-      "last_updated": "2026-12-16 02:23 TSİ",
+      "last_updated": "2026-12-16 04:24 TSİ",
       "market_trends": {
         "benchmark": "BIST 100",
         "short": {
@@ -1080,7 +1080,7 @@
       },
       "live_indicators": {
         "BIST 100": "10,896.56 (%+1.12)",
-        "USD/TRY": "₺51.24",
+        "USD/TRY": "₺51.26",
         "TCMB Politika Faizi": "%36.00"
       },
       "live_news": [
@@ -1097,17 +1097,17 @@
           "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNY2hMWkVWeGdaNWJDaDh6amVKbi1tRmJzRlhFZm5JazhjeDhhTmw3TGV6NEpjOEI4WVN2QjdSNFpxcUJBTl9WSERaVGsyUUtVSm5BQ1Y2djVvWlZuWllsMzB5bmY2SHdWWUNqUktMUTVsWXRGSThJcGt4a3R2NWhRMUJPTklvYkZ4ZXc?oc=5"
         },
         {
-          "title": "Borsa günü yükselişle tamamladı",
-          "source": "Anadolu Ajansı",
-          "published_at": "09.12.2026 18:26 TSİ",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4wdUFqeHpEeUtDeFV0SWM0Y0FDV0FTeGpFN3RmLU9VNTdJSWx2Z041Yi1BeFVYNVY0UE9RQUVNQkloLXlRWVFOcWQ5UkZ1ZG5JbzVCZVBtWW8wTXdOaTJGZVN2ejh5cVNzamtfbEJBS1U3N0lxbExuNDNxU2M?oc=5"
+          "title": "Merkez Bankası faiz kararını açıkladı! Borsa İstanbul’da gözler banka hisselerine çevrildi",
+          "source": "Haberton",
+          "published_at": "10.12.2026 14:42 TSİ",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcVNvM2t5V3FFeWlMQUwtZFl1NFVkTkpqMW1PazJOc01Gc1pVT3JhU3hYRlVZT18ySmFscHBhZUpVSmpLOFFzUGkwZjg0WU9iUWhDVm5jMFpsQ00wWXBrbGhQMzY1Z0ZSX1lycGNYeEN6YTlHUzZEVXpQWm85a0o2ZFhpMmFYR1lQZ3liVmh3VTlJN1dRbkhVVWhpUXJIRzl3M2ZyWnhyRUFWel9nLVdB?oc=5"
         }
       ],
       "current_regime": {
         "title": "BIST 100: 10,896.56 (%+1.12) • TCMB %36 Faiz & Seçici Kurumsal Akım",
         "mood": "TEMKİNLİ İYİMSER",
-        "summary": "BIST 100 endeksi anlık olarak 10,896.56 (%+1.12) seviyesinde, USD/TRY kuru ise ₺51.24 düzeyinde işlem görüyor. TCMB'nin Ekim toplantısında politika faizini %36 seviyesine çekmesinin ardından gözler 10 Aralık 2026 Perşembe (14:00 TSİ) yılın son PPK kararına çevrildi. Kasasında güçlü net nakit tutan sanayi ve ulaştırma devleri (TUPRS, THYAO) endeksin ana taşıyıcısı konumunda.",
-        "volatility_index": "BIST 100: 10,896.56 (%+1.12) | USD/TRY: ₺51.24"
+        "summary": "BIST 100 endeksi anlık olarak 10,896.56 (%+1.12) seviyesinde, USD/TRY kuru ise ₺51.26 düzeyinde işlem görüyor. TCMB'nin Ekim toplantısında politika faizini %36 seviyesine çekmesinin ardından gözler 10 Aralık 2026 Perşembe (14:00 TSİ) yılın son PPK kararına çevrildi. Kasasında güçlü net nakit tutan sanayi ve ulaştırma devleri (TUPRS, THYAO) endeksin ana taşıyıcısı konumunda.",
+        "volatility_index": "BIST 100: 10,896.56 (%+1.12) | USD/TRY: ₺51.26"
       },
       "forecast_7d": {
         "period": "Önümüzdeki 7 Gün",
@@ -1150,7 +1150,7 @@
     },
     "us": {
       "market": "US",
-      "last_updated": "2026-12-16 02:23 TSİ",
+      "last_updated": "2026-12-16 04:24 TSİ",
       "market_trends": {
         "benchmark": "S&P 500",
         "short": {
@@ -1245,7 +1245,7 @@
       },
       "fed_rate_decision": {
         "status": "active",
-        "last_updated": "2026-12-16 02:23 TSİ",
+        "last_updated": "2026-12-16 04:24 TSİ",
         "regime_bias": "HAWKISH_HIKE",
         "us_10y_numeric": 4.84,
         "us_3m_numeric": 4.27,
@@ -1420,7 +1420,7 @@
   },
   "fed_rate_decision": {
     "status": "active",
-    "last_updated": "2026-12-16 02:23 TSİ",
+    "last_updated": "2026-12-16 04:24 TSİ",
     "regime_bias": "HAWKISH_HIKE",
     "us_10y_numeric": 4.84,
     "us_3m_numeric": 4.27,
@@ -1740,13 +1740,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 43.4,
-          "stop_rate": 18.4,
-          "open_rate": 38.2,
+          "target_rate": 53.1,
+          "stop_rate": 10.3,
+          "open_rate": 36.6,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -1807,7 +1808,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "MRVL",
@@ -1963,13 +1964,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 43.7,
-          "stop_rate": 23.8,
-          "open_rate": 32.5,
+          "target_rate": 40.6,
+          "stop_rate": 55.7,
+          "open_rate": 3.7,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -2030,7 +2032,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "CRWD",
@@ -2186,13 +2188,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 48.2,
-          "stop_rate": 16.6,
-          "open_rate": 35.2,
+          "target_rate": 40.5,
+          "stop_rate": 57.3,
+          "open_rate": 2.2,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -2253,7 +2256,7 @@
           }
         },
         "macro_avg_score": 73.4,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "PLTR",
@@ -2409,13 +2412,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 47.8,
-          "stop_rate": 22.4,
-          "open_rate": 29.8,
+          "target_rate": 39.1,
+          "stop_rate": 59.3,
+          "open_rate": 1.6,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2020 halka arzından sonra 2022 teknoloji ayı piyasasında %70 değer kaybetti; ancak sıfır borçlu yapısı ve savunma yazılımlarındaki hakimiyetiyle 2023-2026 jeopolitik krizlerinde tarihin en güçlü kâr sıçramasını yaptı.",
         "side_tools": {
@@ -2476,7 +2480,7 @@
           }
         },
         "macro_avg_score": 83.2,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "YKBNK",
@@ -2625,13 +2629,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 45.1,
-          "stop_rate": 18.1,
-          "open_rate": 36.8,
+          "target_rate": 40.2,
+          "stop_rate": 54.6,
+          "open_rate": 5.2,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -2692,7 +2697,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "AMD",
@@ -2848,13 +2853,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 46.6,
-          "stop_rate": 16.0,
-          "open_rate": 37.4,
+          "target_rate": 41.3,
+          "stop_rate": 55.6,
+          "open_rate": 3.1,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -2915,7 +2921,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "AVGO",
@@ -3071,13 +3077,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 48.3,
-          "stop_rate": 18.8,
-          "open_rate": 32.9,
+          "target_rate": 40.2,
+          "stop_rate": 58.8,
+          "open_rate": 1.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2015-2023 yılları arasında LSI, CA Tech, Symantec ve VMware satın almalarını yüksek borçla tamamlayıp 3 yıl içinde borçlarını eriterek marj rekoru kırdı. Yüksek faiz dönemlerini nakit akışıyla aşma ustası.",
         "side_tools": {
@@ -3138,7 +3145,7 @@
           }
         },
         "macro_avg_score": 80.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "GARAN",
@@ -3287,13 +3294,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 49.8,
-          "stop_rate": 18.6,
-          "open_rate": 31.6,
+          "target_rate": 42.1,
+          "stop_rate": 52.4,
+          "open_rate": 5.5,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -3354,7 +3362,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "MPWR",
@@ -3510,13 +3518,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 49.2,
-          "stop_rate": 18.9,
-          "open_rate": 31.9,
+          "target_rate": 39.2,
+          "stop_rate": 59.8,
+          "open_rate": 1.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -3577,7 +3586,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "THYAO",
@@ -3726,13 +3735,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 53.2,
-          "stop_rate": 14.3,
-          "open_rate": 32.5,
+          "target_rate": 39.8,
+          "stop_rate": 58.5,
+          "open_rate": 1.7,
           "historical_setup_count": 24,
           "historical_win_count": 12,
           "replays": 10000,
-          "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2016 darbe girişimi, 2018 kur şoku ve 2020 küresel karantina krizlerinin tamamından filo büyüterek ve kargo pazar payını 3 katına çıkararak çıktı. Gelirlerinin %85'i döviz bazlı olduğundan TL değer kayıplarına karşı doğal kalkan.",
         "side_tools": {
@@ -3793,7 +3803,7 @@
           }
         },
         "macro_avg_score": 80.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "MU",
@@ -3949,13 +3959,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 45.4,
-          "stop_rate": 19.0,
-          "open_rate": 35.6,
+          "target_rate": 39.8,
+          "stop_rate": 59.2,
+          "open_rate": 1.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -4016,7 +4027,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "VRT",
@@ -4172,13 +4183,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 45.3,
-          "stop_rate": 19.3,
-          "open_rate": 35.4,
+          "target_rate": 39.6,
+          "stop_rate": 57.4,
+          "open_rate": 3.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -4239,7 +4251,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "XBI",
@@ -4388,13 +4400,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 46.9,
-          "stop_rate": 20.7,
-          "open_rate": 32.4,
+          "target_rate": 40.4,
+          "stop_rate": 56.6,
+          "open_rate": 3.0,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2015 zirvesinden sonra 2018 ve özellikle 2022'de Fed faizleri sıfırdan %5'e çekerken %65 çöküş yaşadı. Tarihsel olarak faiz artış döngüsünün durduğu ve tahvil faizlerinin gevşediği dönemlerde %50-80 arası en sert toparlanmayı yapan sektördür.",
         "side_tools": {
@@ -4455,7 +4468,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "NVDA",
@@ -4611,13 +4624,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 36.8,
-          "stop_rate": 13.4,
-          "open_rate": 49.8,
+          "target_rate": 40.9,
+          "stop_rate": 56.4,
+          "open_rate": 2.7,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2018 Kripto çöküşü ve 2022 Fed faiz artış döngüsünde teknoloji çarpanları daraldı; ancak nakit akışı ve AI tekel marjı sayesinde 2023-2026 döneminde S&P'ye %400 rölatif fark attı.",
         "side_tools": {
@@ -4678,7 +4692,7 @@
           }
         },
         "macro_avg_score": 82.6,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "HALKB",
@@ -4827,13 +4841,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 44.0,
-          "stop_rate": 18.9,
-          "open_rate": 37.1,
+          "target_rate": 38.6,
+          "stop_rate": 59.2,
+          "open_rate": 2.2,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda ABD mahkeme süreçleri sebebiyle tarihsel defter değerinin %0.3-0.5 katına kadar geriledi. Yüksek işlem hacmiyle gün içi ve kısa vadeli volatil trade dalgaları için BIST'in en yüksek beta hisselerinden biridir.",
         "side_tools": {
@@ -4894,7 +4909,7 @@
           }
         },
         "macro_avg_score": 73.6,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       }
     ],
     "orta_vade": [
@@ -5052,13 +5067,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 47.8,
-          "stop_rate": 41.4,
-          "open_rate": 10.8,
+          "target_rate": 57.0,
+          "stop_rate": 34.6,
+          "open_rate": 8.4,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -5119,7 +5135,7 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "UBER",
@@ -5275,13 +5291,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 38.5,
-          "stop_rate": 29.2,
-          "open_rate": 32.3,
+          "target_rate": 49.0,
+          "stop_rate": 14.0,
+          "open_rate": 37.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -5342,7 +5359,7 @@
           }
         },
         "macro_avg_score": 74.6,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "TCELL",
@@ -5491,13 +5508,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 40.8,
-          "stop_rate": 24.8,
-          "open_rate": 34.4,
+          "target_rate": 54.0,
+          "stop_rate": 35.5,
+          "open_rate": 10.5,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -5558,7 +5576,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "KCHOL",
@@ -5707,13 +5725,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 39.3,
-          "stop_rate": 23.0,
-          "open_rate": 37.7,
+          "target_rate": 40.1,
+          "stop_rate": 53.8,
+          "open_rate": 6.1,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -5774,7 +5793,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "IBB",
@@ -5923,13 +5942,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 50.5,
-          "stop_rate": 12.5,
-          "open_rate": 37.0,
+          "target_rate": 42.9,
+          "stop_rate": 49.4,
+          "open_rate": 7.7,
           "historical_setup_count": 24,
           "historical_win_count": 12,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -5990,7 +6010,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "BBH",
@@ -6139,13 +6159,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 55.2,
-          "stop_rate": 30.3,
-          "open_rate": 14.5,
+          "target_rate": 43.6,
+          "stop_rate": 45.8,
+          "open_rate": 10.6,
           "historical_setup_count": 24,
           "historical_win_count": 13,
           "replays": 10000,
-          "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -6206,7 +6227,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "VIAV",
@@ -6362,13 +6383,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 43.0,
-          "stop_rate": 47.7,
-          "open_rate": 9.3,
+          "target_rate": 38.0,
+          "stop_rate": 62.0,
+          "open_rate": 0.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -6429,7 +6451,7 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ANET",
@@ -6585,13 +6607,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 42.8,
-          "stop_rate": 46.3,
-          "open_rate": 10.9,
+          "target_rate": 35.6,
+          "stop_rate": 63.8,
+          "open_rate": 0.6,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -6652,7 +6675,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "META",
@@ -6808,13 +6831,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 41.7,
-          "stop_rate": 38.6,
-          "open_rate": 19.7,
+          "target_rate": 35.7,
+          "stop_rate": 63.9,
+          "open_rate": 0.4,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -6875,7 +6899,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "TSM",
@@ -7031,13 +7055,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 34.0,
-          "stop_rate": 47.0,
-          "open_rate": 19.0,
+          "target_rate": 36.4,
+          "stop_rate": 63.5,
+          "open_rate": 0.1,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2011'den bu yana küresel yarı iletken döküm pazar payını %50'den %62'ye çıkardı; Apple, Nvidia ve AMD'nin tek üretim kapısı haline gelerek jeopolitik gerilim dönemlerinde bile marjlarını korudu.",
         "side_tools": {
@@ -7098,7 +7123,7 @@
           }
         },
         "macro_avg_score": 79.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "INTU",
@@ -7254,13 +7279,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 41.2,
-          "stop_rate": 43.3,
-          "open_rate": 15.5,
+          "target_rate": 37.2,
+          "stop_rate": 62.2,
+          "open_rate": 0.6,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -7321,7 +7347,7 @@
           }
         },
         "macro_avg_score": 73.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "SAHOL",
@@ -7470,13 +7496,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 40.3,
-          "stop_rate": 29.2,
-          "open_rate": 30.5,
+          "target_rate": 40.6,
+          "stop_rate": 53.4,
+          "open_rate": 6.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -7537,7 +7564,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "IWM",
@@ -7686,13 +7713,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 37.8,
-          "stop_rate": 5.3,
-          "open_rate": 56.9,
+          "target_rate": 45.2,
+          "stop_rate": 41.8,
+          "open_rate": 13.0,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda S&P 500'e karşı tarihsel en düşük çarpan iskontosuna (%35 iskonto) geriledi. Borçlarının %40'ı değişken faizli olduğu için 2022-2024 arasında baskılandı; faiz indirim döngüsü veya duraklamada devasa bir değerleme makası kapatma potansiyeline sahiptir.",
         "side_tools": {
@@ -7753,7 +7781,7 @@
           }
         },
         "macro_avg_score": 72.9,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "TAVHL",
@@ -7902,13 +7930,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 49.9,
-          "stop_rate": 26.0,
-          "open_rate": 24.1,
+          "target_rate": 38.1,
+          "stop_rate": 58.0,
+          "open_rate": 3.9,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -7969,7 +7998,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "CEG",
@@ -8125,13 +8154,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 40.0,
-          "stop_rate": 48.2,
-          "open_rate": 11.8,
+          "target_rate": 35.5,
+          "stop_rate": 64.1,
+          "open_rate": 0.4,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -8192,7 +8222,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ORCL",
@@ -8348,13 +8378,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 34.0,
-          "stop_rate": 51.9,
-          "open_rate": 14.1,
+          "target_rate": 36.6,
+          "stop_rate": 63.1,
+          "open_rate": 0.3,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -8415,7 +8446,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "NOW",
@@ -8571,13 +8602,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 34.5,
-          "stop_rate": 46.9,
-          "open_rate": 18.6,
+          "target_rate": 36.8,
+          "stop_rate": 62.9,
+          "open_rate": 0.3,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -8638,7 +8670,7 @@
           }
         },
         "macro_avg_score": 75.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "TUPRS",
@@ -8787,13 +8819,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 39.1,
-          "stop_rate": 37.0,
-          "open_rate": 23.9,
+          "target_rate": 34.6,
+          "stop_rate": 64.7,
+          "open_rate": 0.7,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2014 RUP (Fuel Oil Dönüşüm) yatırımı sonrasında Akdeniz rafineri marjlarının üzerinde prim üretti. 2022 Rusya-Ukrayna savaşıyla fırlayan motorin ve jet yakıtı crack marjları sayesinde BIST tarihinin en yüksek temettülerini dağıttı.",
         "side_tools": {
@@ -8854,7 +8887,7 @@
           }
         },
         "macro_avg_score": 83.6,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "GEV",
@@ -9010,13 +9043,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 38.5,
-          "stop_rate": 47.5,
-          "open_rate": 14.0,
+          "target_rate": 37.0,
+          "stop_rate": 62.5,
+          "open_rate": 0.5,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -9077,7 +9111,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ASML",
@@ -9233,13 +9267,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 35.0,
-          "stop_rate": 47.6,
-          "open_rate": 17.4,
+          "target_rate": 35.6,
+          "stop_rate": 64.3,
+          "open_rate": 0.1,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -9300,7 +9335,7 @@
           }
         },
         "macro_avg_score": 73.4,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ASELS",
@@ -9449,13 +9484,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 45.3,
-          "stop_rate": 33.0,
-          "open_rate": 21.7,
+          "target_rate": 36.8,
+          "stop_rate": 61.2,
+          "open_rate": 2.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2011'de $3 milyar olan bakiye sipariş stoğunu 2026 itibarıyla $13 milyar üzerine taşıdı. Ambargolar ve jeopolitik krizler şirketin yerlileştirme kabiliyetini artırarak krizleri pazar payı kazanımına çevirdi.",
         "side_tools": {
@@ -9516,7 +9552,7 @@
           }
         },
         "macro_avg_score": 82.6,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "MGROS",
@@ -9665,13 +9701,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 37.4,
-          "stop_rate": 25.9,
-          "open_rate": 36.7,
+          "target_rate": 37.8,
+          "stop_rate": 58.0,
+          "open_rate": 4.2,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -9732,7 +9769,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       }
     ],
     "uzun_vade": [
@@ -9890,13 +9927,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 44.4,
-          "stop_rate": 11.1,
-          "open_rate": 44.5,
+          "target_rate": 49.8,
+          "stop_rate": 11.2,
+          "open_rate": 39.0,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -9957,7 +9995,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "KOID",
@@ -10106,13 +10144,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 37.9,
-          "stop_rate": 40.3,
-          "open_rate": 21.8,
+          "target_rate": 48.0,
+          "stop_rate": 37.9,
+          "open_rate": 14.1,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -10173,7 +10212,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "AMZN",
@@ -10329,13 +10368,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 46.6,
-          "stop_rate": 26.1,
-          "open_rate": 27.3,
+          "target_rate": 42.0,
+          "stop_rate": 47.6,
+          "open_rate": 10.4,
           "historical_setup_count": 24,
           "historical_win_count": 11,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -10396,7 +10436,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "GRID",
@@ -10545,13 +10585,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 32.1,
-          "stop_rate": 26.7,
-          "open_rate": 41.2,
+          "target_rate": 42.1,
+          "stop_rate": 49.0,
+          "open_rate": 8.9,
           "historical_setup_count": 24,
           "historical_win_count": 7,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sakin seyreden elektrik şebekesi hisseleri, 2023 sonrasında yapay zeka veri merkezlerinin devasa trafo ve şebeke ihtiyacıyla 2000'lerin başındaki telekom altyapı patlamasına benzer 10 yıllık mega-trende girdi.",
         "side_tools": {
@@ -10612,7 +10653,7 @@
           }
         },
         "macro_avg_score": 80.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "LLY",
@@ -10768,13 +10809,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 60.3,
-          "stop_rate": 13.2,
-          "open_rate": 26.5,
+          "target_rate": 45.8,
+          "stop_rate": 41.4,
+          "open_rate": 12.8,
           "historical_setup_count": 24,
           "historical_win_count": 14,
           "replays": 10000,
-          "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -10835,7 +10877,7 @@
           }
         },
         "macro_avg_score": 76.3,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "AEP",
@@ -10991,13 +11033,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 52.4,
-          "stop_rate": 3.7,
-          "open_rate": 43.9,
+          "target_rate": 46.8,
+          "stop_rate": 35.6,
+          "open_rate": 17.6,
           "historical_setup_count": 24,
           "historical_win_count": 12,
           "replays": 10000,
-          "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -11058,7 +11101,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ENJSA",
@@ -11207,13 +11250,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 44.1,
-          "stop_rate": 24.0,
-          "open_rate": 31.9,
+          "target_rate": 39.0,
+          "stop_rate": 55.2,
+          "open_rate": 5.8,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "2018 halka arzından bu yana enflasyonun üzerinde reel getiri garantisi veren Regüle Varlık Tabanı (RAB) mekanizmasıyla çalıştı. Kriz dönemlerinde bile temettü verimi %8-12 bandında kalarak en defansif liman oldu.",
         "side_tools": {
@@ -11274,7 +11318,7 @@
           }
         },
         "macro_avg_score": 81.8,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "ETN",
@@ -11430,13 +11474,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 29.3,
-          "stop_rate": 54.8,
-          "open_rate": 15.9,
+          "target_rate": 35.1,
+          "stop_rate": 62.9,
+          "open_rate": 2.0,
           "historical_setup_count": 24,
           "historical_win_count": 7,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -11497,7 +11542,7 @@
           }
         },
         "macro_avg_score": 75.7,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "GOOGL",
@@ -11653,13 +11698,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 32.1,
-          "stop_rate": 38.4,
-          "open_rate": 29.5,
+          "target_rate": 38.8,
+          "stop_rate": 54.8,
+          "open_rate": 6.4,
           "historical_setup_count": 24,
           "historical_win_count": 7,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -11720,7 +11766,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "AKSEN",
@@ -11869,13 +11915,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 43.4,
-          "stop_rate": 39.1,
-          "open_rate": 17.5,
+          "target_rate": 35.8,
+          "stop_rate": 60.4,
+          "open_rate": 3.8,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -11936,7 +11983,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "MSFT",
@@ -12092,13 +12139,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 34.6,
-          "stop_rate": 27.2,
-          "open_rate": 38.2,
+          "target_rate": 38.0,
+          "stop_rate": 56.8,
+          "open_rate": 5.2,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -12159,7 +12207,7 @@
           }
         },
         "macro_avg_score": 73.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "UNH",
@@ -12316,12 +12364,13 @@
         },
         "simulation": {
           "target_rate": 40.3,
-          "stop_rate": 29.2,
-          "open_rate": 30.5,
+          "stop_rate": 52.3,
+          "open_rate": 7.4,
           "historical_setup_count": 24,
           "historical_win_count": 9,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -12382,7 +12431,7 @@
           }
         },
         "macro_avg_score": 75.0,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "BIMAS",
@@ -12531,13 +12580,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 43.1,
-          "stop_rate": 18.5,
-          "open_rate": 38.4,
+          "target_rate": 45.1,
+          "stop_rate": 40.5,
+          "open_rate": 14.4,
           "historical_setup_count": 24,
           "historical_win_count": 10,
           "replays": 10000,
-          "verdict": "Stopa Meyilli (Yüksek Risk)"
+          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -12598,7 +12648,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       },
       {
         "symbol": "FROTO",
@@ -12747,13 +12797,14 @@
           "monte_carlo": 8
         },
         "simulation": {
-          "target_rate": 34.3,
-          "stop_rate": 31.9,
-          "open_rate": 33.8,
+          "target_rate": 40.5,
+          "stop_rate": 52.6,
+          "open_rate": 6.9,
           "historical_setup_count": 24,
           "historical_win_count": 8,
           "replays": 10000,
-          "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+          "verdict": "Stopa Meyilli (Yüksek Risk)",
+          "live_recalibrated": true
         },
         "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
         "side_tools": {
@@ -12814,7 +12865,7 @@
           }
         },
         "macro_avg_score": 75.5,
-        "updated_at": "2026-12-16 02:23:48"
+        "updated_at": "2026-12-16 04:24:35"
       }
     ]
   },
@@ -12973,13 +13024,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 44.4,
-        "stop_rate": 11.1,
-        "open_rate": 44.5,
+        "target_rate": 49.8,
+        "stop_rate": 11.2,
+        "open_rate": 39.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -13040,7 +13092,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "PANW",
@@ -13196,13 +13248,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 47.8,
-        "stop_rate": 41.4,
-        "open_rate": 10.8,
+        "target_rate": 57.0,
+        "stop_rate": 34.6,
+        "open_rate": 8.4,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -13263,7 +13316,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "UBER",
@@ -13419,13 +13472,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 38.5,
-        "stop_rate": 29.2,
-        "open_rate": 32.3,
+        "target_rate": 49.0,
+        "stop_rate": 14.0,
+        "open_rate": 37.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -13486,7 +13540,7 @@
         }
       },
       "macro_avg_score": 74.6,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "KOID",
@@ -13635,13 +13689,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 37.9,
-        "stop_rate": 40.3,
-        "open_rate": 21.8,
+        "target_rate": 48.0,
+        "stop_rate": 37.9,
+        "open_rate": 14.1,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -13702,7 +13757,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "MRVL",
@@ -13858,13 +13913,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 43.7,
-        "stop_rate": 23.8,
-        "open_rate": 32.5,
+        "target_rate": 40.6,
+        "stop_rate": 55.7,
+        "open_rate": 3.7,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -13925,7 +13981,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "CRWD",
@@ -14081,13 +14137,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 48.2,
-        "stop_rate": 16.6,
-        "open_rate": 35.2,
+        "target_rate": 40.5,
+        "stop_rate": 57.3,
+        "open_rate": 2.2,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -14148,7 +14205,7 @@
         }
       },
       "macro_avg_score": 73.4,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "IBB",
@@ -14297,13 +14354,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 50.5,
-        "stop_rate": 12.5,
-        "open_rate": 37.0,
+        "target_rate": 42.9,
+        "stop_rate": 49.4,
+        "open_rate": 7.7,
         "historical_setup_count": 24,
         "historical_win_count": 12,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -14364,7 +14422,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "PLTR",
@@ -14520,13 +14578,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 47.8,
-        "stop_rate": 22.4,
-        "open_rate": 29.8,
+        "target_rate": 39.1,
+        "stop_rate": 59.3,
+        "open_rate": 1.6,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2020 halka arzından sonra 2022 teknoloji ayı piyasasında %70 değer kaybetti; ancak sıfır borçlu yapısı ve savunma yazılımlarındaki hakimiyetiyle 2023-2026 jeopolitik krizlerinde tarihin en güçlü kâr sıçramasını yaptı.",
       "side_tools": {
@@ -14587,7 +14646,7 @@
         }
       },
       "macro_avg_score": 83.2,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AMZN",
@@ -14743,13 +14802,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 46.6,
-        "stop_rate": 26.1,
-        "open_rate": 27.3,
+        "target_rate": 42.0,
+        "stop_rate": 47.6,
+        "open_rate": 10.4,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -14810,7 +14870,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "BBH",
@@ -14959,13 +15019,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 55.2,
-        "stop_rate": 30.3,
-        "open_rate": 14.5,
+        "target_rate": 43.6,
+        "stop_rate": 45.8,
+        "open_rate": 10.6,
         "historical_setup_count": 24,
         "historical_win_count": 13,
         "replays": 10000,
-        "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -15026,7 +15087,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "GRID",
@@ -15175,13 +15236,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 32.1,
-        "stop_rate": 26.7,
-        "open_rate": 41.2,
+        "target_rate": 42.1,
+        "stop_rate": 49.0,
+        "open_rate": 8.9,
         "historical_setup_count": 24,
         "historical_win_count": 7,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sakin seyreden elektrik şebekesi hisseleri, 2023 sonrasında yapay zeka veri merkezlerinin devasa trafo ve şebeke ihtiyacıyla 2000'lerin başındaki telekom altyapı patlamasına benzer 10 yıllık mega-trende girdi.",
       "side_tools": {
@@ -15242,7 +15304,7 @@
         }
       },
       "macro_avg_score": 80.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "LLY",
@@ -15398,13 +15460,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 60.3,
-        "stop_rate": 13.2,
-        "open_rate": 26.5,
+        "target_rate": 45.8,
+        "stop_rate": 41.4,
+        "open_rate": 12.8,
         "historical_setup_count": 24,
         "historical_win_count": 14,
         "replays": 10000,
-        "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -15465,7 +15528,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AEP",
@@ -15621,13 +15684,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 52.4,
-        "stop_rate": 3.7,
-        "open_rate": 43.9,
+        "target_rate": 46.8,
+        "stop_rate": 35.6,
+        "open_rate": 17.6,
         "historical_setup_count": 24,
         "historical_win_count": 12,
         "replays": 10000,
-        "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -15688,7 +15752,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "VIAV",
@@ -15844,13 +15908,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 43.0,
-        "stop_rate": 47.7,
-        "open_rate": 9.3,
+        "target_rate": 38.0,
+        "stop_rate": 62.0,
+        "open_rate": 0.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -15911,7 +15976,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ANET",
@@ -16067,13 +16132,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 42.8,
-        "stop_rate": 46.3,
-        "open_rate": 10.9,
+        "target_rate": 35.6,
+        "stop_rate": 63.8,
+        "open_rate": 0.6,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -16134,7 +16200,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AMD",
@@ -16290,13 +16356,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 46.6,
-        "stop_rate": 16.0,
-        "open_rate": 37.4,
+        "target_rate": 41.3,
+        "stop_rate": 55.6,
+        "open_rate": 3.1,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -16357,7 +16424,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AVGO",
@@ -16513,13 +16580,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 48.3,
-        "stop_rate": 18.8,
-        "open_rate": 32.9,
+        "target_rate": 40.2,
+        "stop_rate": 58.8,
+        "open_rate": 1.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2015-2023 yılları arasında LSI, CA Tech, Symantec ve VMware satın almalarını yüksek borçla tamamlayıp 3 yıl içinde borçlarını eriterek marj rekoru kırdı. Yüksek faiz dönemlerini nakit akışıyla aşma ustası.",
       "side_tools": {
@@ -16580,7 +16648,7 @@
         }
       },
       "macro_avg_score": 80.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "MPWR",
@@ -16736,13 +16804,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 49.2,
-        "stop_rate": 18.9,
-        "open_rate": 31.9,
+        "target_rate": 39.2,
+        "stop_rate": 59.8,
+        "open_rate": 1.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -16803,7 +16872,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "META",
@@ -16959,13 +17028,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 41.7,
-        "stop_rate": 38.6,
-        "open_rate": 19.7,
+        "target_rate": 35.7,
+        "stop_rate": 63.9,
+        "open_rate": 0.4,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -17026,7 +17096,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "MU",
@@ -17182,13 +17252,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 45.4,
-        "stop_rate": 19.0,
-        "open_rate": 35.6,
+        "target_rate": 39.8,
+        "stop_rate": 59.2,
+        "open_rate": 1.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -17249,7 +17320,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "TSM",
@@ -17405,13 +17476,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 34.0,
-        "stop_rate": 47.0,
-        "open_rate": 19.0,
+        "target_rate": 36.4,
+        "stop_rate": 63.5,
+        "open_rate": 0.1,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2011'den bu yana küresel yarı iletken döküm pazar payını %50'den %62'ye çıkardı; Apple, Nvidia ve AMD'nin tek üretim kapısı haline gelerek jeopolitik gerilim dönemlerinde bile marjlarını korudu.",
       "side_tools": {
@@ -17472,7 +17544,7 @@
         }
       },
       "macro_avg_score": 79.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "INTU",
@@ -17628,13 +17700,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 41.2,
-        "stop_rate": 43.3,
-        "open_rate": 15.5,
+        "target_rate": 37.2,
+        "stop_rate": 62.2,
+        "open_rate": 0.6,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -17695,7 +17768,7 @@
         }
       },
       "macro_avg_score": 73.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ETN",
@@ -17851,13 +17924,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 29.3,
-        "stop_rate": 54.8,
-        "open_rate": 15.9,
+        "target_rate": 35.1,
+        "stop_rate": 62.9,
+        "open_rate": 2.0,
         "historical_setup_count": 24,
         "historical_win_count": 7,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -17918,7 +17992,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "IWM",
@@ -18067,13 +18141,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 37.8,
-        "stop_rate": 5.3,
-        "open_rate": 56.9,
+        "target_rate": 45.2,
+        "stop_rate": 41.8,
+        "open_rate": 13.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda S&P 500'e karşı tarihsel en düşük çarpan iskontosuna (%35 iskonto) geriledi. Borçlarının %40'ı değişken faizli olduğu için 2022-2024 arasında baskılandı; faiz indirim döngüsü veya duraklamada devasa bir değerleme makası kapatma potansiyeline sahiptir.",
       "side_tools": {
@@ -18134,7 +18209,7 @@
         }
       },
       "macro_avg_score": 72.9,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "GOOGL",
@@ -18290,13 +18365,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 32.1,
-        "stop_rate": 38.4,
-        "open_rate": 29.5,
+        "target_rate": 38.8,
+        "stop_rate": 54.8,
+        "open_rate": 6.4,
         "historical_setup_count": 24,
         "historical_win_count": 7,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -18357,7 +18433,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "VRT",
@@ -18513,13 +18589,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 45.3,
-        "stop_rate": 19.3,
-        "open_rate": 35.4,
+        "target_rate": 39.6,
+        "stop_rate": 57.4,
+        "open_rate": 3.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -18580,7 +18657,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "CEG",
@@ -18736,13 +18813,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 40.0,
-        "stop_rate": 48.2,
-        "open_rate": 11.8,
+        "target_rate": 35.5,
+        "stop_rate": 64.1,
+        "open_rate": 0.4,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -18803,7 +18881,7 @@
         }
       },
       "macro_avg_score": 75.7,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ORCL",
@@ -18959,13 +19037,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 34.0,
-        "stop_rate": 51.9,
-        "open_rate": 14.1,
+        "target_rate": 36.6,
+        "stop_rate": 63.1,
+        "open_rate": 0.3,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -19026,7 +19105,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "NOW",
@@ -19182,13 +19261,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 34.5,
-        "stop_rate": 46.9,
-        "open_rate": 18.6,
+        "target_rate": 36.8,
+        "stop_rate": 62.9,
+        "open_rate": 0.3,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -19249,7 +19329,7 @@
         }
       },
       "macro_avg_score": 75.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "MSFT",
@@ -19405,13 +19485,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 34.6,
-        "stop_rate": 27.2,
-        "open_rate": 38.2,
+        "target_rate": 38.0,
+        "stop_rate": 56.8,
+        "open_rate": 5.2,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -19472,7 +19553,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "UNH",
@@ -19629,12 +19710,13 @@
       },
       "simulation": {
         "target_rate": 40.3,
-        "stop_rate": 29.2,
-        "open_rate": 30.5,
+        "stop_rate": 52.3,
+        "open_rate": 7.4,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -19695,7 +19777,7 @@
         }
       },
       "macro_avg_score": 75.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "GEV",
@@ -19851,13 +19933,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 38.5,
-        "stop_rate": 47.5,
-        "open_rate": 14.0,
+        "target_rate": 37.0,
+        "stop_rate": 62.5,
+        "open_rate": 0.5,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -19918,7 +20001,7 @@
         }
       },
       "macro_avg_score": 76.3,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ASML",
@@ -20074,13 +20157,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 35.0,
-        "stop_rate": 47.6,
-        "open_rate": 17.4,
+        "target_rate": 35.6,
+        "stop_rate": 64.3,
+        "open_rate": 0.1,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -20141,7 +20225,7 @@
         }
       },
       "macro_avg_score": 73.4,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "XBI",
@@ -20290,13 +20374,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 46.9,
-        "stop_rate": 20.7,
-        "open_rate": 32.4,
+        "target_rate": 40.4,
+        "stop_rate": 56.6,
+        "open_rate": 3.0,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2015 zirvesinden sonra 2018 ve özellikle 2022'de Fed faizleri sıfırdan %5'e çekerken %65 çöküş yaşadı. Tarihsel olarak faiz artış döngüsünün durduğu ve tahvil faizlerinin gevşediği dönemlerde %50-80 arası en sert toparlanmayı yapan sektördür.",
       "side_tools": {
@@ -20357,7 +20442,7 @@
         }
       },
       "macro_avg_score": 73.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "NVDA",
@@ -20513,13 +20598,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 36.8,
-        "stop_rate": 13.4,
-        "open_rate": 49.8,
+        "target_rate": 40.9,
+        "stop_rate": 56.4,
+        "open_rate": 2.7,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2018 Kripto çöküşü ve 2022 Fed faiz artış döngüsünde teknoloji çarpanları daraldı; ancak nakit akışı ve AI tekel marjı sayesinde 2023-2026 döneminde S&P'ye %400 rölatif fark attı.",
       "side_tools": {
@@ -20580,7 +20666,7 @@
         }
       },
       "macro_avg_score": 82.6,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     }
   ],
   "bist_market": [
@@ -20731,13 +20817,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 40.8,
-        "stop_rate": 24.8,
-        "open_rate": 34.4,
+        "target_rate": 54.0,
+        "stop_rate": 35.5,
+        "open_rate": 10.5,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -20798,7 +20885,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AKBNK",
@@ -20947,13 +21034,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 43.4,
-        "stop_rate": 18.4,
-        "open_rate": 38.2,
+        "target_rate": 53.1,
+        "stop_rate": 10.3,
+        "open_rate": 36.6,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Hedefe Meyilli (Pozitif Beklenti)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -21014,7 +21102,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "KCHOL",
@@ -21163,13 +21251,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 39.3,
-        "stop_rate": 23.0,
-        "open_rate": 37.7,
+        "target_rate": 40.1,
+        "stop_rate": 53.8,
+        "open_rate": 6.1,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -21230,7 +21319,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "YKBNK",
@@ -21379,13 +21468,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 45.1,
-        "stop_rate": 18.1,
-        "open_rate": 36.8,
+        "target_rate": 40.2,
+        "stop_rate": 54.6,
+        "open_rate": 5.2,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -21446,7 +21536,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ENJSA",
@@ -21595,13 +21685,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 44.1,
-        "stop_rate": 24.0,
-        "open_rate": 31.9,
+        "target_rate": 39.0,
+        "stop_rate": 55.2,
+        "open_rate": 5.8,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2018 halka arzından bu yana enflasyonun üzerinde reel getiri garantisi veren Regüle Varlık Tabanı (RAB) mekanizmasıyla çalıştı. Kriz dönemlerinde bile temettü verimi %8-12 bandında kalarak en defansif liman oldu.",
       "side_tools": {
@@ -21662,7 +21753,7 @@
         }
       },
       "macro_avg_score": 81.8,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "GARAN",
@@ -21811,13 +21902,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 49.8,
-        "stop_rate": 18.6,
-        "open_rate": 31.6,
+        "target_rate": 42.1,
+        "stop_rate": 52.4,
+        "open_rate": 5.5,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -21878,7 +21970,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "THYAO",
@@ -22027,13 +22119,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 53.2,
-        "stop_rate": 14.3,
-        "open_rate": 32.5,
+        "target_rate": 39.8,
+        "stop_rate": 58.5,
+        "open_rate": 1.7,
         "historical_setup_count": 24,
         "historical_win_count": 12,
         "replays": 10000,
-        "verdict": "Hedefe Meyilli (Pozitif Beklenti)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2016 darbe girişimi, 2018 kur şoku ve 2020 küresel karantina krizlerinin tamamından filo büyüterek ve kargo pazar payını 3 katına çıkararak çıktı. Gelirlerinin %85'i döviz bazlı olduğundan TL değer kayıplarına karşı doğal kalkan.",
       "side_tools": {
@@ -22094,7 +22187,7 @@
         }
       },
       "macro_avg_score": 80.0,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "SAHOL",
@@ -22243,13 +22336,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 40.3,
-        "stop_rate": 29.2,
-        "open_rate": 30.5,
+        "target_rate": 40.6,
+        "stop_rate": 53.4,
+        "open_rate": 6.0,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -22310,7 +22404,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "TAVHL",
@@ -22459,13 +22553,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 49.9,
-        "stop_rate": 26.0,
-        "open_rate": 24.1,
+        "target_rate": 38.1,
+        "stop_rate": 58.0,
+        "open_rate": 3.9,
         "historical_setup_count": 24,
         "historical_win_count": 11,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -22526,7 +22621,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "AKSEN",
@@ -22675,13 +22770,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 43.4,
-        "stop_rate": 39.1,
-        "open_rate": 17.5,
+        "target_rate": 35.8,
+        "stop_rate": 60.4,
+        "open_rate": 3.8,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -22742,7 +22838,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "TUPRS",
@@ -22891,13 +22987,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 39.1,
-        "stop_rate": 37.0,
-        "open_rate": 23.9,
+        "target_rate": 34.6,
+        "stop_rate": 64.7,
+        "open_rate": 0.7,
         "historical_setup_count": 24,
         "historical_win_count": 9,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2014 RUP (Fuel Oil Dönüşüm) yatırımı sonrasında Akdeniz rafineri marjlarının üzerinde prim üretti. 2022 Rusya-Ukrayna savaşıyla fırlayan motorin ve jet yakıtı crack marjları sayesinde BIST tarihinin en yüksek temettülerini dağıttı.",
       "side_tools": {
@@ -22958,7 +23055,7 @@
         }
       },
       "macro_avg_score": 83.6,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "BIMAS",
@@ -23107,13 +23204,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 43.1,
-        "stop_rate": 18.5,
-        "open_rate": 38.4,
+        "target_rate": 45.1,
+        "stop_rate": 40.5,
+        "open_rate": 14.4,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -23174,7 +23272,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "ASELS",
@@ -23323,13 +23421,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 45.3,
-        "stop_rate": 33.0,
-        "open_rate": 21.7,
+        "target_rate": 36.8,
+        "stop_rate": 61.2,
+        "open_rate": 2.0,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "2011'de $3 milyar olan bakiye sipariş stoğunu 2026 itibarıyla $13 milyar üzerine taşıdı. Ambargolar ve jeopolitik krizler şirketin yerlileştirme kabiliyetini artırarak krizleri pazar payı kazanımına çevirdi.",
       "side_tools": {
@@ -23390,7 +23489,7 @@
         }
       },
       "macro_avg_score": 82.6,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "HALKB",
@@ -23539,13 +23638,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 44.0,
-        "stop_rate": 18.9,
-        "open_rate": 37.1,
+        "target_rate": 38.6,
+        "stop_rate": 59.2,
+        "open_rate": 2.2,
         "historical_setup_count": 24,
         "historical_win_count": 10,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda ABD mahkeme süreçleri sebebiyle tarihsel defter değerinin %0.3-0.5 katına kadar geriledi. Yüksek işlem hacmiyle gün içi ve kısa vadeli volatil trade dalgaları için BIST'in en yüksek beta hisselerinden biridir.",
       "side_tools": {
@@ -23606,7 +23706,7 @@
         }
       },
       "macro_avg_score": 73.6,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "MGROS",
@@ -23755,13 +23855,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 37.4,
-        "stop_rate": 25.9,
-        "open_rate": 36.7,
+        "target_rate": 37.8,
+        "stop_rate": 58.0,
+        "open_rate": 4.2,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Stopa Meyilli (Yüksek Risk)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -23822,7 +23923,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     },
     {
       "symbol": "FROTO",
@@ -23971,13 +24072,14 @@
         "monte_carlo": 8
       },
       "simulation": {
-        "target_rate": 34.3,
-        "stop_rate": 31.9,
-        "open_rate": 33.8,
+        "target_rate": 40.5,
+        "stop_rate": 52.6,
+        "open_rate": 6.9,
         "historical_setup_count": 24,
         "historical_win_count": 8,
         "replays": 10000,
-        "verdict": "Yazı-Tura Düzeyi (Dengeli / Nötr)"
+        "verdict": "Stopa Meyilli (Yüksek Risk)",
+        "live_recalibrated": true
       },
       "historical_15y": "Son 15 yılda sektörünün döngüsel dalgalanmalarına paralel seyretti; kriz dönemlerinde pazar payını koruyan şirketler faiz ve talep toparlanmasında öncü rol oynadı.",
       "side_tools": {
@@ -24038,7 +24140,7 @@
         }
       },
       "macro_avg_score": 75.5,
-      "updated_at": "2026-12-16 02:23:48"
+      "updated_at": "2026-12-16 04:24:35"
     }
   ]
 }
