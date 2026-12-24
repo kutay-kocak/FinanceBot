@@ -279,20 +279,44 @@ def fetch_finnhub_market_news(limit=4):
     if not api_key:
         return []
     url = f"https://finnhub.io/api/v1/news?category=general&token={urllib.parse.quote(api_key)}"
+    market_kws = (
+        "fed", "fomc", "powell", "rate", "interest", "s&p", "nasdaq", "dow", "wall street",
+        "stock", "stocks", "market", "markets", "treasury", "yield", "bond", "inflation",
+        "cpi", "pce", "gdp", "jobs", "payroll", "unemployment", "earnings", "ai ", "chip",
+        "semiconductor", "nvidia", "apple", "microsoft", "tech", "tariff", "oil", "crude",
+        "economy", "recession", "rally", "selloff", "equity", "equities", "bank"
+    )
+    noise_kws = ("spy sheikh", "trump family", "crypto bank", "memecoin", "celebrity", "netflix show", "divorce")
     items = []
+    seen = set()
+    now_ts = datetime.datetime.now(TSI).timestamp()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
-        with urllib.request.urlopen(req, timeout=4) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             news = json.loads(resp.read().decode("utf-8"))
-        for n in news[:limit]:
-            ts = n.get("datetime")
+        for n in news[:35]:
+            title = (n.get("headline") or "").strip()
+            if not title or title in seen:
+                continue
+            tl = title.lower()
+            if any(nk in tl for nk in noise_kws):
+                continue
+            if not any(mk in tl for mk in market_kws):
+                continue
+            ts = n.get("datetime") or 0
+            if ts and (now_ts - ts) > (7 * 86400):
+                continue
+            seen.add(title)
             pub_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%d.%m.%Y %H:%M TSİ") if ts else ""
             items.append({
-                "title": (n.get("headline") or "").strip(),
+                "title": title,
                 "source": n.get("source") or "Finnhub",
                 "published_at": pub_str,
+                "published_ts": ts,
                 "link": n.get("url") or "#"
             })
+            if len(items) >= limit:
+                break
     except Exception:
         pass
     return items
@@ -362,41 +386,143 @@ def score_headlines_sentiment(headlines):
         label = "Nötr"
     return score, label
 
-def _fetch_finnhub_company_news(symbol, limit=3):
+# Hisse bazlı haber alaka filtresi için sembol/şirket takma ad sözlüğü (51 Hisse/ETF)
+STOCK_NEWS_ALIASES = {
+    # US
+    "NVDA": ("nvda", "nvidia"),
+    "AVGO": ("avgo", "broadcom"),
+    "ASML": ("asml",),
+    "TSM": ("tsm", "tsmc", "taiwan semiconductor"),
+    "AAPL": ("aapl", "apple", "iphone", "tim cook"),
+    "AMD": ("amd", "advanced micro", "lisa su"),
+    "PLTR": ("pltr", "palantir"),
+    "AEP": ("aep", "american electric power"),
+    "VIAV": ("viav", "viavi"),
+    "BBH": ("bbh", "biotech", "biotechnology", "amgen", "gilead", "vertex"),
+    "IBB": ("ibb", "biotech", "biotechnology", "pharma"),
+    "KOID": ("koid", "humanoid", "robotics", "robot"),
+    "IWM": ("iwm", "russell 2000", "small-cap", "small cap"),
+    "XBI": ("xbi", "biotech", "biotechnology"),
+    "GRID": ("grid", "smart grid", "power grid", "grid equipment", "eaton", "schneider", "abb"),
+    "MSFT": ("msft", "microsoft", "azure", "satya nadella"),
+    "AMZN": ("amzn", "amazon", "aws", "andy jassy"),
+    "META": ("meta", "facebook", "instagram", "whatsapp", "zuckerberg"),
+    "GOOGL": ("googl", "goog", "alphabet", "google", "waymo", "gemini"),
+    "CRWD": ("crwd", "crowdstrike"),
+    "PANW": ("panw", "palo alto networks", "palo alto"),
+    "MU": ("mu", "micron"),
+    "ANET": ("anet", "arista"),
+    "MRVL": ("mrvl", "marvell"),
+    "LLY": ("lly", "eli lilly", "lilly", "zepbound", "mounjaro"),
+    "UNH": ("unh", "unitedhealth", "optum"),
+    "VRT": ("vrt", "vertiv"),
+    "GEV": ("gev", "ge vernova", "vernova"),
+    "CEG": ("ceg", "constellation energy"),
+    "ETN": ("etn", "eaton"),
+    "UBER": ("uber",),
+    "NOW": ("now", "servicenow"),
+    "ORCL": ("orcl", "oracle"),
+    "INTU": ("intu", "intuit", "turbotax", "quickbooks"),
+    "MPWR": ("mpwr", "monolithic power"),
+    # BIST
+    "ASELS": ("asels", "aselsan"),
+    "TCELL": ("tcell", "turkcell"),
+    "TUPRS": ("tuprs", "tüpraş", "tupras"),
+    "THYAO": ("thyao", "türk hava yolları", "turk hava yollari", "thy "),
+    "HALKB": ("halkb", "halkbank", "halk bank"),
+    "ENJSA": ("enjsa", "enerjisa"),
+    "AKBNK": ("akbnk", "akbank"),
+    "GARAN": ("garan", "garanti bbva", "garanti bank"),
+    "KCHOL": ("kchol", "koç holding", "koc holding"),
+    "SAHOL": ("sahol", "sabancı holding", "sabanci holding"),
+    "BIMAS": ("bimas", "bim ", "b.i.m", "bim birleşik"),
+    "MGROS": ("mgros", "migros"),
+    "FROTO": ("froto", "ford otosan", "ford otomotiv"),
+    "TAVHL": ("tavhl", "tav havaliman", "tav "),
+    "YKBNK": ("ykbnk", "yapı kredi", "yapi kredi"),
+    "AKSEN": ("aksen", "aksa enerji"),
+}
+
+_SPAM_NEWS_PATTERNS = (
+    "tahmini — 2027 için fiyat hedefi",
+    "tahmini - 2027 için fiyat hedefi",
+    "tahmini — 2026 için fiyat hedefi",
+)
+
+def _is_headline_relevant(title, clean_sym, company_name=""):
+    """Haber başlığının gerçekten ilgili hisse/şirket hakkında olduğunu doğrular; genel gürültü ve SEO spamını eler."""
+    import re
+    if not title:
+        return False
+    tl = title.lower()
+    if any(sp in tl for sp in _SPAM_NEWS_PATTERNS):
+        return False
+
+    aliases = list(STOCK_NEWS_ALIASES.get(clean_sym, (clean_sym.lower(),)))
+    if company_name:
+        first_w = company_name.split()[0].lower().strip(".,()")
+        if len(first_w) >= 4 and first_w not in ("türkiye", "turkiye", "american", "first", "ishares", "spdr", "vaneck", "kraneshares"):
+            aliases.append(first_w)
+
+    for alias in aliases:
+        a = alias.strip().lower()
+        if not a:
+            continue
+        # Kısa sembollerde (<=4 karakter, örn. MU, NOW, AMD, AEP, TSM, LLY, UNH, VRT, GEV, CEG, ETN) tam kelime sınırı kontrolü
+        if len(a) <= 4 and " " not in a:
+            if a == "now":
+                # İngilizce "now" kelimesi her başlıkta geçer; yalnızca "(NOW)" veya "ServiceNow" eşleşsin
+                if re.search(r"\(\s*now\s*\)|\bservicenow\b", tl):
+                    return True
+            elif re.search(rf"(?<![a-z0-9çğıöşü]){re.escape(a)}(?![a-z0-9çğıöşü])", tl):
+                return True
+        else:
+            if a in tl:
+                return True
+    return False
+
+def _fetch_finnhub_company_news(symbol, company_name="", limit=3, max_age_days=21):
     api_key = os.environ.get("FINNHUB_API_KEY", "").strip()
     if not api_key or ".IS" in symbol:
         return []
     end_d = datetime.datetime.now(TSI).date()
-    start_d = end_d - datetime.timedelta(days=10)
+    start_d = end_d - datetime.timedelta(days=max_age_days)
     url = (
         f"https://finnhub.io/api/v1/company-news?symbol={urllib.parse.quote(symbol)}"
         f"&from={start_d.isoformat()}&to={end_d.isoformat()}&token={urllib.parse.quote(api_key)}"
     )
     items = []
+    now_ts = datetime.datetime.now(TSI).timestamp()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
         with urllib.request.urlopen(req, timeout=8) as resp:
             arr = json.loads(resp.read().decode("utf-8"))
-        for n in arr[:limit]:
+        for n in arr[:30]:
             title = (n.get("headline") or "").strip()
-            if not title:
+            if not _is_headline_relevant(title, symbol.upper(), company_name):
                 continue
-            ts = n.get("datetime")
+            ts = n.get("datetime") or 0
+            if ts and (now_ts - ts) > (max_age_days * 86400):
+                continue
             pub_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%d.%m %H:%M TSİ") if ts else ""
             items.append({
                 "title": title,
                 "source": n.get("source") or "Finnhub",
                 "published_at": pub_str,
+                "published_ts": ts,
                 "link": n.get("url") or "#"
             })
+            if len(items) >= limit:
+                break
     except Exception:
         pass
     return items
 
-def _fetch_yahoo_ticker_news(symbol, limit=3):
-    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(symbol)}&quotesCount=0&newsCount={limit + 2}"
+def _fetch_yahoo_ticker_news(symbol, company_name="", limit=3, max_age_days=21):
+    url = f"https://query2.finance.yahoo.com/v1/finance/search?q={urllib.parse.quote(symbol)}&quotesCount=0&newsCount=12"
     items = []
     seen = set()
+    now_ts = datetime.datetime.now(TSI).timestamp()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
         with urllib.request.urlopen(req, timeout=8) as resp:
@@ -405,13 +531,18 @@ def _fetch_yahoo_ticker_news(symbol, limit=3):
             title = (n.get("title") or "").strip()
             if not title or title in seen:
                 continue
+            if not _is_headline_relevant(title, symbol.replace(".IS", "").upper(), company_name):
+                continue
+            ts = n.get("providerPublishTime") or 0
+            if ts and (now_ts - ts) > (max_age_days * 86400):
+                continue
             seen.add(title)
-            ts = n.get("providerPublishTime")
             pub_str = datetime.datetime.fromtimestamp(ts, TSI).strftime("%d.%m %H:%M TSİ") if ts else ""
             items.append({
                 "title": title,
                 "source": n.get("publisher") or "Yahoo Finance",
                 "published_at": pub_str,
+                "published_ts": ts,
                 "link": n.get("link") or "#"
             })
             if len(items) >= limit:
@@ -420,19 +551,21 @@ def _fetch_yahoo_ticker_news(symbol, limit=3):
         pass
     return items
 
-def _fetch_google_stock_rss(query, is_bist=False, limit=3):
+def _fetch_google_stock_rss(query, clean_sym="", company_name="", is_bist=False, limit=3, max_age_days=21):
+    q_fresh = f"{query} when:{max_age_days}d"
     if is_bist:
-        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_fresh)}&hl=tr&gl=TR&ceid=TR:tr"
     else:
-        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=en-US&gl=US&ceid=US:en"
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_fresh)}&hl=en-US&gl=US&ceid=US:en"
     items = []
     seen = set()
+    now_ts = datetime.datetime.now(TSI).timestamp()
     try:
         import email.utils
         req = urllib.request.Request(url, headers={"User-Agent": WEB_USER_AGENT})
         with urllib.request.urlopen(req, timeout=10) as resp:
             root = ET.fromstring(resp.read())
-        for it in root.findall(".//item"):
+        for it in root.findall(".//item")[:20]:
             raw_title = (it.findtext("title") or "").strip()
             link = (it.findtext("link") or "#").strip()
             pub_raw = (it.findtext("pubDate") or "").strip()
@@ -446,18 +579,25 @@ def _fetch_google_stock_rss(query, is_bist=False, limit=3):
                     src = parts[1].strip()
             if not title or title in seen:
                 continue
-            seen.add(title)
+            if clean_sym and not _is_headline_relevant(title, clean_sym, company_name):
+                continue
             pub_str = ""
+            pub_ts = 0.0
             if pub_raw:
                 try:
                     dt = email.utils.parsedate_to_datetime(pub_raw).astimezone(TSI)
+                    pub_ts = dt.timestamp()
+                    if (now_ts - pub_ts) > (max_age_days * 86400):
+                        continue
                     pub_str = dt.strftime("%d.%m %H:%M TSİ")
                 except Exception:
                     pub_str = pub_raw[:16]
+            seen.add(title)
             items.append({
                 "title": title,
                 "source": src or ("BIST Haber" if is_bist else "US Market News"),
                 "published_at": pub_str,
+                "published_ts": pub_ts,
                 "link": link
             })
             if len(items) >= limit:
@@ -468,8 +608,8 @@ def _fetch_google_stock_rss(query, is_bist=False, limit=3):
 
 def fetch_stock_news_and_sentiment(symbol, company_name="", is_bist=False, limit=3):
     """
-    Hisse bazlı son haberleri (BIST: Google News TR; US: Finnhub + Yahoo + Google News US) çeker
-    ve 0-100 arası finansal duygu (sentiment) skoru döndürür.
+    Hisse bazlı son haberleri (BIST: Google News TR; US: Finnhub + Yahoo + Google News US) çeker,
+    alaka & tazelik filtresinden geçirir (<=21 gün, spam temizliği) ve 0-100 duygu skoru döndürür.
     """
     clean_sym = symbol.replace(".IS", "").upper()
     headlines = []
@@ -483,18 +623,33 @@ def fetch_stock_news_and_sentiment(symbol, company_name="", is_bist=False, limit
                 headlines.append(r)
 
     if is_bist:
-        short_name = company_name.split()[0] if company_name else clean_sym
-        q = f'{clean_sym} OR "{short_name}" hisse OR bilanço OR hedef fiyat'
-        _add(_fetch_google_stock_rss(q, is_bist=True, limit=limit))
+        aliases = STOCK_NEWS_ALIASES.get(clean_sym, ())
+        primary_name = aliases[1] if len(aliases) > 1 else (company_name.split()[0] if company_name else clean_sym)
+        q = f'"{clean_sym}" OR "{primary_name}" hisse OR bilanço OR hedef fiyat OR borsa'
+        _add(_fetch_google_stock_rss(q, clean_sym=clean_sym, company_name=company_name, is_bist=True, limit=limit, max_age_days=21))
+        if len(headlines) < limit:
+            # Son 21 günde yeterli başlık bulunamadıysa pencereyi 45 güne genişlet (hâlâ alaka filtreli, spam hariç)
+            _add(_fetch_google_stock_rss(q, clean_sym=clean_sym, company_name=company_name, is_bist=True, limit=limit, max_age_days=45))
     else:
-        _add(_fetch_finnhub_company_news(clean_sym, limit=limit))
+        _add(_fetch_finnhub_company_news(clean_sym, company_name=company_name, limit=limit, max_age_days=21))
         if len(headlines) < limit:
-            _add(_fetch_yahoo_ticker_news(clean_sym, limit=limit))
+            _add(_fetch_yahoo_ticker_news(clean_sym, company_name=company_name, limit=limit, max_age_days=21))
         if len(headlines) < limit:
-            q = f'{clean_sym} stock OR analyst OR earnings'
-            _add(_fetch_google_stock_rss(q, is_bist=False, limit=limit))
+            aliases = STOCK_NEWS_ALIASES.get(clean_sym, ())
+            brand = aliases[1] if len(aliases) > 1 else clean_sym
+            q = f'"{clean_sym}" OR "{brand}" stock OR earnings OR analyst'
+            _add(_fetch_google_stock_rss(q, clean_sym=clean_sym, company_name=company_name, is_bist=False, limit=limit, max_age_days=21))
 
-    top_news = headlines[:limit]
+    # En yeniden en eskiye sırala ve iç zaman damgası anahtarını temizle
+    headlines.sort(key=lambda x: x.get("published_ts", 0), reverse=True)
+    top_news = []
+    for h in headlines[:limit]:
+        top_news.append({
+            "title": h["title"],
+            "source": h["source"],
+            "published_at": h["published_at"],
+            "link": h["link"]
+        })
     score, label = score_headlines_sentiment(top_news)
     return {
         "news": top_news,

@@ -97,33 +97,24 @@ def get_fed_rate_forecast():
     irx = _fetch_yield("^IRX")
     tnx = _fetch_yield("^TNX")
 
-    # Sonraki FOMC toplantısı (target_date_str) için canlı ABD 3A Bono (^IRX) spread fiyatlaması
+    # Sonraki FOMC toplantısı (target_date_str) için canlı ABD 3A Bono (^IRX) spread fiyatlaması (pürüzsüz sürekli eğri)
     hike_pct = 24.0
     hold_pct = 64.0
     cut_pct = 12.0
 
     if irx is not None and irx > 0:
         diff_bps = (irx - current_mid) * 100.0
-        if diff_bps >= 20:
-            hike_pct = 88.0
-            hold_pct = 12.0
-            cut_pct = 0.0
-        elif diff_bps >= 8:
-            hike_pct = 68.0
-            hold_pct = 28.0
-            cut_pct = 4.0
-        elif diff_bps <= -20:
-            cut_pct = 76.0
-            hold_pct = 20.0
-            hike_pct = 4.0
-        elif diff_bps <= -8:
-            cut_pct = 56.0
-            hold_pct = 36.0
-            hike_pct = 8.0
+        # 25 bps FOMC adımı üzerinden sürekli olasılık dağılımı (ani basamak sıçramalarını önler)
+        if diff_bps >= 0:
+            ratio = min(1.0, diff_bps / 28.0)
+            hike_pct = round(18.0 + ratio * 66.0, 1)      # 0 bps -> %18, +25 bps -> %77, +28+ bps -> %84
+            cut_pct = round(max(0.0, 12.0 * (1.0 - ratio * 1.4)), 1)
+            hold_pct = round(max(0.0, 100.0 - hike_pct - cut_pct), 1)
         else:
-            hold_pct = 64.0
-            hike_pct = 24.0 if diff_bps >= 0 else 12.0
-            cut_pct = round(100.0 - hold_pct - hike_pct, 1)
+            ratio = min(1.0, abs(diff_bps) / 28.0)
+            cut_pct = round(14.0 + ratio * 66.0, 1)       # 0 bps -> %14, -25 bps -> %73, -28- bps -> %80
+            hike_pct = round(max(0.0, 12.0 * (1.0 - ratio * 1.4)), 1)
+            hold_pct = round(max(0.0, 100.0 - cut_pct - hike_pct), 1)
 
     if hike_pct >= hold_pct and hike_pct >= cut_pct:
         expected_range = f"%{current_low + 0.25:.2f} - %{current_high + 0.25:.2f} (+25 bps)"

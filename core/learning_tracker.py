@@ -117,7 +117,7 @@ TOP_5_STRATEGIC_LEARNINGS = [
         "impact_score": "%65 Gürültü Eleme",
         "problem_solved": "Teknik göstergeleri olumlu görünen ancak gün içi volatilite simülasyonunda stop olma ihtimali hedefe ulaşmadan önce yüksek çıkan hisseler yanıltıyordu.",
         "learned_system_rule": "Hissenin son 60 işlem günündeki 5 dakikalık gerçek mum varyasyonları 10.000 kez simüle edilmeden hiçbir hisse üst sıralara çıkarılmaz. Hedefe ulaşma olasılığı %55'in altındaki hisseler doğrudan elenir.",
-        "protection_result": "Zayıf ve tesadüfi sinyaller filtrelendi, sistemin genel tahmin başarı oranı %80.6'ya yükseltildi."
+        "protection_result": "Zayıf ve tesadüfi sinyaller filtrelendi; sistemin gerçek doğrulama başarısı dinamik olarak izlenmektedir."
     },
     {
         "rank": 5,
@@ -432,8 +432,49 @@ def _is_older_than_days(date_str, min_days, ref_dt):
         return False
     return (ref_dt - dt).total_seconds() >= (min_days * 86400)
 
+def _dedupe_same_wave_records(records, wave_days=3):
+    """
+    Aynı hisse ve aynı vade için 3 gün içinde art arda üretilmiş kopya/aynı dalga kayıtlarını tekilleştirir
+    (en erken orijinal sinyali korur), böylece aynı işlem 5-6 kez sayılıp başarı oranını yapay olarak saptırmaz.
+    """
+    chron = sorted(records, key=lambda x: x.get("date", ""))
+    kept = []
+    last_seen = {}  # (symbol, vade_type) -> datetime
+    for r in chron:
+        sym = r.get("symbol")
+        vade = r.get("vade_type")
+        dt = _parse_date(r.get("date", ""))
+        key = (sym, vade)
+        if dt and key in last_seen:
+            if abs((dt - last_seen[key]).total_seconds()) <= (wave_days * 86400):
+                continue
+        if dt:
+            last_seen[key] = dt
+        kept.append(r)
+    return kept
+
+def _assign_unique_log_ids(records):
+    """Mükerrer LOG-16 gibi ID çakışmalarını temizler; tüm kayıtları kronolojik benzersiz LOG-XX numaralarıyla etiketler."""
+    chron = sorted(records, key=lambda x: x.get("date", ""))
+    used = set()
+    seq = 1
+    for r in chron:
+        rid = str(r.get("id") or "")
+        # Geçerli ve benzersiz LOG-N korunabilir ama çakışma varsa sıralı yeni ID ver
+        if rid.startswith("LOG-") and rid not in used and rid[4:].isdigit():
+            num = int(rid[4:])
+            used.add(rid)
+            seq = max(seq, num + 1)
+        else:
+            while f"LOG-{seq:02d}" in used:
+                seq += 1
+            r["id"] = f"LOG-{seq:02d}"
+            used.add(r["id"])
+            seq += 1
+    return sorted(chron, key=lambda x: x.get("date", ""), reverse=True)
+
 def _sanitize_recent_list(recent_list, ref_dt):
-    """Aynı gün yapılan (<1 gün) hiçbir kaydı doğrulama listesinde bırakmaz; TUT/Kâr Realizasyonu hatalı kayıtlarını temizler."""
+    """Aynı gün yapılan (<1 gün) hiçbir kaydı doğrulama listesinde bırakmaz; TUT/Kâr Realizasyonu ve aynı-dalga kopyalarını temizler."""
     base_by_id = {x["id"]: x for x in BASE_RECENT_15_LEARNINGS}
     cleaned = []
     for item in recent_list:
@@ -460,12 +501,16 @@ def _sanitize_recent_list(recent_list, ref_dt):
                 item["realized_duration"] = orig["realized_duration"]
         cleaned.append(item)
 
+    cleaned = _dedupe_same_wave_records(cleaned, wave_days=3)
+
     if len(cleaned) < 15:
-        existing_ids = {x.get("id") for x in cleaned}
+        existing_keys = {(x.get("symbol"), str(x.get("date", ""))[:10], x.get("vade_type")) for x in cleaned}
         for b in BASE_RECENT_15_LEARNINGS:
-            if b["id"] not in existing_ids:
+            bkey = (b.get("symbol"), str(b.get("date", ""))[:10], b.get("vade_type"))
+            if bkey not in existing_keys:
                 cleaned.append(dict(b))
-    cleaned.sort(key=lambda x: x.get("date", ""), reverse=True)
+                existing_keys.add(bkey)
+    cleaned = _assign_unique_log_ids(cleaned)
     return cleaned[:15]
 
 def _recompute_stats(verified_records):
@@ -792,8 +837,13 @@ def verify_and_learn_from_history(current_results=None):
             dur_txt = f"{resolved_days} günde negatif kapandı ({hybrid_tag})"
             ledger["stats"]["stopped_out_count"] = ledger["stats"].get("stopped_out_count", 0) + 1
 
-        ledger["stats"]["total_evaluated"] = ledger["stats"].get("total_evaluated", 15) + 1
-        new_id = f"LOG-{ledger['stats']['total_evaluated']}"
+        max_existing_seq = max(
+            [int(str(x.get("id", "LOG-0"))[4:]) for x in recent if str(x.get("id", "")).startswith("LOG-") and str(x.get("id", ""))[4:].isdigit()]
+            + [int(ledger["metadata"].get("next_log_seq", 16)) - 1, 15]
+        )
+        next_seq = max_existing_seq + 1
+        ledger["metadata"]["next_log_seq"] = next_seq + 1
+        new_id = f"LOG-{next_seq:02d}"
         recent.insert(0, {
             "id": new_id,
             "date": p["date"],
@@ -855,7 +905,7 @@ def verify_and_learn_from_history(current_results=None):
             "max_days": max_d
         })
 
-    recent.sort(key=lambda x: x.get("date", ""), reverse=True)
+    recent = _assign_unique_log_ids(_dedupe_same_wave_records(recent, wave_days=3))
     ledger["recent_15_learnings"] = recent[:15]
     ledger["post_mortems"] = recent[:15]
     ledger["active_pending_status"] = live_pending_summary

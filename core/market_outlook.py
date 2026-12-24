@@ -195,14 +195,29 @@ def _fetch_us_direct_rss(limit=3):
                 return merged
     return merged[:limit]
 
-def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False):
-    url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
+def _parse_pub_ts(pub_str):
+    if not pub_str:
+        return 0.0
+    for fmt in ("%d.%m.%Y %H:%M TSİ", "%d.%m.%Y %H:%M"):
+        try:
+            return datetime.datetime.strptime(pub_str.strip(), fmt).replace(tzinfo=TSI).timestamp()
+        except Exception:
+            pass
+    try:
+        return email.utils.parsedate_to_datetime(pub_str).astimezone(TSI).timestamp()
+    except Exception:
+        return 0.0
+
+def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False, max_age_days=7):
+    q_fresh = f"{query} when:{max_age_days}d"
+    url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_fresh)}&hl=tr&gl=TR&ceid=TR:tr"
     headlines = []
+    now_ts = datetime.datetime.now(TSI).timestamp()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=10) as r:
             root = ET.fromstring(r.read())
-            for item in root.findall(".//item"):
+            for item in root.findall(".//item")[:20]:
                 raw_title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub_raw = (item.findtext("pubDate") or "").strip()
@@ -217,9 +232,13 @@ def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False):
                         source_name = parts[1].strip()
 
                 pub_str = ""
+                pub_ts = 0.0
                 if pub_raw:
                     try:
                         dt = email.utils.parsedate_to_datetime(pub_raw).astimezone(TSI)
+                        pub_ts = dt.timestamp()
+                        if (now_ts - pub_ts) > (max_age_days * 86400):
+                            continue
                         pub_str = dt.strftime("%d.%m.%Y %H:%M TSİ")
                     except Exception:
                         pub_str = pub_raw[:16]
@@ -229,12 +248,16 @@ def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False):
                         "title": clean_title,
                         "source": source_name or "Finans Haber",
                         "published_at": pub_str,
+                        "published_ts": pub_ts,
                         "link": link
                     })
-                if len(headlines) >= limit:
+                if len(headlines) >= limit * 2:
                     break
     except Exception:
         pass
+
+    headlines.sort(key=lambda x: x.get("published_ts", 0), reverse=True)
+    headlines = headlines[:limit]
 
     if not headlines and is_bist:
         headlines = _fetch_bloomberght_bist_fallback(limit=limit)
@@ -243,6 +266,24 @@ def _fetch_rss_headlines(query, fallback_symbols=None, limit=3, is_bist=False):
     if not headlines and fallback_symbols:
         headlines = _fetch_yahoo_news_fallback(fallback_symbols, limit=limit)
     return headlines
+
+TCMB_PPK_SCHEDULE_2027 = [
+    (datetime.date(2027, 1, 21), "21 Ocak 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 3, 18), "18 Mart 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 4, 22), "22 Nisan 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 6, 10), "10 Haziran 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 7, 22), "22 Temmuz 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 9, 16), "16 Eylül 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 10, 21), "21 Ekim 2027 (Perşembe) • 14:00 TSİ"),
+    (datetime.date(2027, 12, 16), "16 Aralık 2027 (Perşembe) • 14:00 TSİ"),
+]
+
+def _get_next_ppk_str(today_d):
+    for d, lbl in TCMB_PPK_SCHEDULE_2027:
+        if d >= today_d:
+            days_left = (d - today_d).days
+            return lbl, days_left
+    return TCMB_PPK_SCHEDULE_2027[-1][1], 0
 
 def get_market_outlook():
     now_tsi = datetime.datetime.now(TSI)
@@ -328,9 +369,36 @@ def get_market_outlook():
         except Exception:
             pass
 
-    # En önemli 3 başlık (sade, tekilleştirilmiş üst görünüm için)
-    bist_news = bist_news[:3]
-    us_news = us_news[:3]
+    # En taze ve alakasız gürültüden arındırılmış en önemli 3 başlık (<= 7 gün öncelikli, en yeniden eskiye)
+    now_ts = now_tsi.timestamp()
+    def _rank_fresh_news(items, max_days=7):
+        uniq = {}
+        for it in items:
+            t = (it.get("title") or "").strip()
+            if not t or t in uniq:
+                continue
+            ts = it.get("published_ts") or _parse_pub_ts(it.get("published_at", ""))
+            uniq[t] = {
+                "title": t,
+                "source": it.get("source") or "Finans Haber",
+                "published_at": it.get("published_at") or "",
+                "link": it.get("link") or "#",
+                "_ts": ts
+            }
+        all_rows = sorted(uniq.values(), key=lambda x: x["_ts"], reverse=True)
+        fresh = [r for r in all_rows if r["_ts"] == 0 or (now_ts - r["_ts"]) <= (max_days * 86400)]
+        chosen = fresh[:3] if len(fresh) >= 2 else all_rows[:3]
+        return [{k: v for k, v in r.items() if k != "_ts"} for r in chosen]
+
+    bist_news = _rank_fresh_news(bist_news, max_days=7)
+    us_news = _rank_fresh_news(us_news, max_days=7)
+
+    next_ppk_str, next_ppk_days = _get_next_ppk_str(now_tsi.date())
+    fed_forecast = fed_rate_tracker.get_fed_rate_forecast()
+    fed_info = fed_forecast.get("decision_info", {})
+    fed_next_str = fed_info.get("target_date_str", "27 Ocak 2027 (Çarşamba) • 22:00 TSİ")
+    fed_curr_band = fed_info.get("current_rate_range", "%4.00 - %4.25")
+    fed_exp_band = fed_info.get("expected_rate_range", "%4.25 - %4.50 (+25 bps)")
 
     bist_trends = _build_trend_summary("BIST 100", bist_bars)
     us_trends = _build_trend_summary("S&P 500", sp_bars)
@@ -384,9 +452,9 @@ def get_market_outlook():
             "expected_swing": "+%3.0 / -%2.2",
             "catalysts": [
                 {
-                    "event": "Kasım Ayı TÜFE Enflasyon Verisi & 10 Aralık PPK Öncesi Fiyatlama",
+                    "event": "Yıl Sonu Fon Kapanışları & Aylık TÜFE Enflasyon Beklentileri",
                     "date": "Önümüzdeki Hafta",
-                    "expectation": "Aylık enflasyon eğiliminin 10 Aralık PPK toplantısındaki faiz adımı beklentilerini şekillendirmesi.",
+                    "expectation": f"Aralık ayı enflasyon beklentilerinin ve yıl sonu fon dengelenmelerinin {next_ppk_str} PPK fiyatlamasını şekillendirmesi.",
                     "impact_range": "+%2.5 ile -%2.0 arası endeks hareketi"
                 },
                 {
@@ -399,19 +467,19 @@ def get_market_outlook():
         },
         "forecast_30d": {
             "period": "Önümüzdeki 30 Gün",
-            "net_bias": "FAİZ KARARI & YIL SONU PORTFÖY KAPANIŞI",
+            "net_bias": "OCAK 2027 PPK & 2027 BÜTÇE/ENFLASYON FİYATLAMASI",
             "expected_swing": "+%6.0 / -%4.5",
             "catalysts": [
                 {
-                    "event": "TCMB Yılın Son Para Politikası Kurulu (PPK) Faiz Kararı",
-                    "date": "10 Aralık 2026 • 14:00 TSİ",
-                    "expectation": "%36 seviyesindeki politika faizine ilişkin yılın son kararı ve 2027 para politikası metni.",
+                    "event": "TCMB Para Politikası Kurulu (PPK) Faiz Kararı",
+                    "date": f"{next_ppk_str} ({next_ppk_days} gün kaldı)",
+                    "expectation": "%36.00 seviyesindeki politika faizinde 2027 yılının ilk PPK kararı ve dezenflasyon yönlendirmesi.",
                     "impact_range": "+%3.5 ile -%3.0 arası banka ve sanayi fiyatlaması"
                 },
                 {
-                    "event": "2027 Asgari Ücret, Bütçe ve Yıl Sonu Fon Değerlemeleri",
-                    "date": "Aralık Ayı Boyunca",
-                    "expectation": "Yurt içi emeklilik ve yatırım fonlarının yıl sonu kapanış işlemleri ile 2027 beklentileri.",
+                    "event": "2027 Yılı 1. Çeyrek Kurumsal Portföy Rotasyonu & Bilanço Beklentileri",
+                    "date": "Ocak Ayı Boyunca",
+                    "expectation": "Yurt içi ve yabancı fonların 2027 model portföy güncellemeleri ile net nakitli liderlere odaklanması.",
                     "impact_range": "+%3.0 ile -%2.5 arası sektörel rotasyon"
                 }
             ]
@@ -434,49 +502,49 @@ def get_market_outlook():
             "mood": us_mood,
             "summary": (
                 f"ABD piyasalarında S&P 500 {sp_txt}, Nasdaq {ndx_txt} seviyesinde seyrederken, korku endeksi {vix_label} ve "
-                f"ABD 10 Yıllık Tahvil getirisi {tnx_txt} düzeyinde bulunuyor. FED'in 9 Aralık'ta politika faizini %4.00-%4.25 bandına yükseltmesinin ardından gözler 27 Ocak 2027 FOMC toplantısına çevrildi."
+                f"ABD 10 Yıllık Tahvil getirisi {tnx_txt} düzeyinde bulunuyor. FED'in mevcut {fed_curr_band} faiz bandının ardından gözler {fed_next_str} toplantısına çevrildi."
             ),
             "volatility_index": vix_label
         },
         "forecast_7d": {
             "period": "Önümüzdeki 7 Gün",
-            "net_bias": "YÜKSEK OYNAMALI & TAHVİL DUYARLI",
-            "expected_swing": "+%2.8 / -%3.2",
+            "net_bias": "TAHVİL DUYARLI & YIL SONU LİKİDİTESİ",
+            "expected_swing": "+%2.6 / -%2.8",
             "catalysts": [
                 {
-                    "event": "ABD Tarım Dışı İstihdam (NFP) & ISM Öncü Göstergeleri",
+                    "event": "ABD Tahvil Faizleri (10Y) & Yıl Sonu Fon Dengelemesi",
                     "date": "Önümüzdeki Hafta",
-                    "expectation": "8-9 Aralık FOMC toplantısı öncesindeki son kritik istihdam ve ücret artışı verileri.",
-                    "impact_range": "+%2.2 ile -%2.8 arası Nasdaq / Russell 2000 hareketi"
+                    "expectation": f"ABD 10Y tahvil getirisinin ({tnx_txt}) yönü ve {fed_next_str} FOMC öncesi pozisyon ayarlamaları.",
+                    "impact_range": "+%2.0 ile -%2.5 arası Nasdaq / Russell 2000 hareketi"
                 },
                 {
-                    "event": "FOMC Sessizlik Dönemi (Blackout Period) & Tahvil İhaleleri",
+                    "event": "Haftalık İşsizlik Başvuruları & ISM Öncü Verileri",
                     "date": "Hafta İçi",
-                    "expectation": "ABD 10Y tahvil faizinin (%4.85 bölgesi) yönüne göre büyüme hisselerinde tepki alımları veya baskı.",
+                    "expectation": "İstihdam ve üretim verilerinin FED faiz patikası üzerindeki anlık etkisi.",
                     "impact_range": "+%1.5 ile -%2.0 arası teknoloji rotasyonu"
                 }
             ]
         },
         "forecast_30d": {
             "period": "Önümüzdeki 30 Gün",
-            "net_bias": "9 ARALIK FOMC KARARI & YIL SONU DENGELENMESİ",
+            "net_bias": "27 OCAK FOMC KARARI & Q4 BİLANÇO SEZONU",
             "expected_swing": "+%6.5 / -%5.5",
             "catalysts": [
                 {
-                    "event": "FED (FOMC) Faiz Kararı & Ekonomik Projeksiyonlar (Dot Plot)",
-                    "date": "9 Aralık 2026 • 22:00 TSİ",
-                    "expectation": "Mevcut %3.75-%4.00 politika faizi üzerinde karar ve 2027 faiz patikası projeksiyonlarının açıklanması.",
+                    "event": "FED (FOMC) Faiz Kararı & Powell Basın Toplantısı",
+                    "date": fed_next_str,
+                    "expectation": f"Mevcut {fed_curr_band} politika faizine karşı piyasanın {fed_exp_band} beklentisi ve 2027 yol haritası.",
                     "impact_range": "+%4.5 ile -%5.0 arası tüm küresel piyasaları yönlendirecek ana karar"
                 },
                 {
-                    "event": "Broadcom (AVGO) Bilanço Dönemi & Kurumsal AI Yatırım Rehberliği",
-                    "date": "Aralık Ortası",
-                    "expectation": "Özel AI çip (ASIC) siparişleri ve 2027 veri merkezi gelir beklentilerinin açıklanması.",
-                    "impact_range": "+%6.0 ile -%6.0 arası yarı iletken hisseleri hareketi"
+                    "event": "ABD 4. Çeyrek (Q4 2026) Mega-Cap Teknoloji & Banka Bilançoları",
+                    "date": "Ocak Ortası - Sonu",
+                    "expectation": "Yüksek nakitli AI, bulut ve yarı iletken liderlerinin 2027 gelir ve yatırım (CAPEX) rehberlikleri.",
+                    "impact_range": "+%6.0 ile -%6.0 arası hisse bazlı güçlü ayrışma"
                 }
             ]
         },
-        "fed_rate_decision": fed_rate_tracker.get_fed_rate_forecast()
+        "fed_rate_decision": fed_forecast
     }
 
     return {
