@@ -68,6 +68,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python core/engine.py
+          python core/quality_guard.py --strict --ci
           python core/telegram_notifier.py
 
       - name: Publish Fresh Data to Dedicated 'data' Branch (Zero Main Conflicts & Zero Vercel Deploys)

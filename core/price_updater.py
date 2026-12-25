@@ -309,6 +309,13 @@ def update_prices_only(refresh_news=True):
     data["metadata"]["simulation_recalibrated_assets"] = recalibrated_count
     data["metadata"]["timezone"] = "TSİ (UTC+3)"
 
+    # Canlı fiyat/haber tazelemesi sonrası otomatik Kalite Kapısı & Öz-Onarım
+    try:
+        from core import quality_guard
+        quality_guard.validate_and_heal_payload(data, strict=False)
+    except Exception as e:
+        print(f"Kalite kapısı notu: {e}")
+
     save_targets = [
         os.path.join(root_dir, "data", "latest_analysis.json"),
     ]

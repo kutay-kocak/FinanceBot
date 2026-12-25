@@ -1,0 +1,33 @@
+name: Main Branch Preventive Quality Guard (CI)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-guard:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js (for Inline JS Verification)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compile-Check All Python Modules
+        run: |
+          python -m py_compile app.py core/*.py
+
+      - name: Run Preventive Quality Guard (Vercel, Deps, Aliases, Calendars, HTML Sync, DOM & JS)
+        run: |
+          python core/quality_guard.py --strict --repo-only

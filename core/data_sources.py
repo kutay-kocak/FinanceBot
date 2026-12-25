@@ -9,6 +9,7 @@ Antigravity Finans Otomasyonu - Çoklu Resmi Veri Kaynağı Modülü (core/data_
 """
 
 import datetime
+import html
 import json
 import os
 import urllib.parse
@@ -645,8 +646,8 @@ def fetch_stock_news_and_sentiment(symbol, company_name="", is_bist=False, limit
     top_news = []
     for h in headlines[:limit]:
         top_news.append({
-            "title": h["title"],
-            "source": h["source"],
+            "title": html.unescape(h["title"]).strip(),
+            "source": html.unescape(h["source"]).strip(),
             "published_at": h["published_at"],
             "link": h["link"]
         })

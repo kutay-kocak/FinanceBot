@@ -40,6 +40,7 @@ try:
     import fed_rate_tracker
     import data_sources
     import quant_model
+    import quality_guard
 except ImportError:
     from core import learning_tracker
     from core import kutay_portfolio
@@ -47,6 +48,7 @@ except ImportError:
     from core import fed_rate_tracker
     from core import data_sources
     from core import quant_model
+    from core import quality_guard
 
 # Sabit Takip Listeleri & Güvenilir Analist Konsensüs Havuzları
 # US Zorunlu 12 Hisse/ETF (Kullanıcı: BBH, IBB, NVDA, AVGO, TSM, AMD, AEP, ASML, VIAV, KOID, AAPL, PLTR) + Portföy/Çekirdek (IWM, XBI, GRID)
@@ -1049,7 +1051,14 @@ def run_full_pipeline():
         "us_market": us_results,
         "bist_market": bist_results
     }
-    
+
+    # Otomatik Kalite Kapısı & Öz-Onarım Zırhı (kayıt ve yayın öncesi zorunlu kontrol)
+    qg_res = quality_guard.validate_and_heal_payload(payload, strict=False)
+    print(f"[QUALITY-GATE] {qg_res['status']} | Kontroller: {qg_res['checks_passed']} | Onarılan: {len(qg_res['healed'])} | Hata: {len(qg_res['errors'])}")
+    if qg_res["errors"]:
+        for err in qg_res["errors"]:
+            print(f"  [QUALITY-GATE ERROR] {err}")
+
     save_paths = [
         OUTPUT_FILE,
     ]

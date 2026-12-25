@@ -17,8 +17,12 @@ FOMC_SCHEDULE = [
     (datetime.date(2026, 12, 9), "9 Aralık 2026 (Çarşamba) • 22:00 TSİ"),
     (datetime.date(2027, 1, 27), "27 Ocak 2027 (Çarşamba) • 22:00 TSİ"),
     (datetime.date(2027, 3, 17), "17 Mart 2027 (Çarşamba) • 21:00 TSİ"),
-    (datetime.date(2027, 5, 5), "5 Mayıs 2027 (Çarşamba) • 21:00 TSİ"),
-    (datetime.date(2027, 6, 16), "16 Haziran 2027 (Çarşamba) • 21:00 TSİ"),
+    (datetime.date(2027, 4, 28), "28 Nisan 2027 (Çarşamba) • 21:00 TSİ"),
+    (datetime.date(2027, 6, 9), "9 Haziran 2027 (Çarşamba) • 21:00 TSİ"),
+    (datetime.date(2027, 7, 28), "28 Temmuz 2027 (Çarşamba) • 21:00 TSİ"),
+    (datetime.date(2027, 9, 15), "15 Eylül 2027 (Çarşamba) • 21:00 TSİ"),
+    (datetime.date(2027, 11, 17), "17 Kasım 2027 (Çarşamba) • 22:00 TSİ"),
+    (datetime.date(2028, 1, 26), "26 Ocak 2028 (Çarşamba) • 22:00 TSİ"),
 ]
 
 MEDIA_SOURCES_5 = [

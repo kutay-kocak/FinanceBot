@@ -9,6 +9,7 @@ Antigravity Finans Otomasyonu - Canlı Piyasa Görünümü, Makro Göstergeler &
 
 import datetime
 import email.utils
+import html
 import json
 import urllib.parse
 import urllib.request
@@ -379,8 +380,8 @@ def get_market_outlook():
                 continue
             ts = it.get("published_ts") or _parse_pub_ts(it.get("published_at", ""))
             uniq[t] = {
-                "title": t,
-                "source": it.get("source") or "Finans Haber",
+                "title": html.unescape(t).strip(),
+                "source": html.unescape(it.get("source") or "Finans Haber").strip(),
                 "published_at": it.get("published_at") or "",
                 "link": it.get("link") or "#",
                 "_ts": ts

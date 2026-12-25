@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-embed_data.py - latest_analysis.json dosyasını web/index.html, public/index.html ve index.html içine gömer.
-Böylece tarayıcı sayfayı açtığında ağ isteği beklemeden 0 milisaniyede tüm portföy ve analizleri gösterir.
+embed_data.py - latest_analysis.json dosyasını tek kaynak web/index.html üzerinden
+public/index.html ve index.html ile birebir senkronize ederek gömer.
+Böylece 3 HTML dosyası arasında şablon sapması fiziksel olarak imkânsız hale gelir
+ve tarayıcı 0 milisaniyede tüm portföy/analiz verilerini gösterir.
 """
 
 import os
@@ -22,30 +24,35 @@ def embed():
     # JSON geçerlilik testi
     json.loads(json_str)
 
-    html_files = [
-        os.path.join(BASE_DIR, "web", "index.html"),
+    source_html = os.path.join(BASE_DIR, "web", "index.html")
+    if not os.path.exists(source_html):
+        print("web/index.html bulunamadi.")
+        return
+
+    with open(source_html, "r", encoding="utf-8") as f:
+        base_content = f.read()
+
+    pattern = re.compile(r'(<script id="embedded-analysis-data" type="application/json">)([\s\S]*?)(</script>)')
+
+    if pattern.search(base_content):
+        synced_content = pattern.sub(lambda m: f'{m.group(1)}\n{json_str}\n{m.group(3)}', base_content)
+    else:
+        replacement = f'\n  <script id="embedded-analysis-data" type="application/json">\n{json_str}\n  </script>\n</body>'
+        synced_content = base_content.replace('</body>', replacement)
+
+    targets = [
+        source_html,
         os.path.join(BASE_DIR, "public", "index.html"),
         os.path.join(BASE_DIR, "index.html")
     ]
 
-    pattern = re.compile(r'(<script id="embedded-analysis-data" type="application/json">)([\s\S]*?)(</script>)')
-
-    for h_path in html_files:
-        if not os.path.exists(h_path):
-            continue
-        with open(h_path, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        if pattern.search(content):
-            new_content = pattern.sub(lambda m: f'{m.group(1)}\n{json_str}\n{m.group(3)}', content)
-        else:
-            # Etiket henüz yoksa </body> öncesine ekle
-            replacement = f'\n  <script id="embedded-analysis-data" type="application/json">\n{json_str}\n  </script>\n</body>'
-            new_content = content.replace('</body>', replacement)
-
+    for h_path in targets:
+        parent = os.path.dirname(h_path)
+        if parent and not os.path.exists(parent):
+            os.makedirs(parent, exist_ok=True)
         with open(h_path, "w", encoding="utf-8") as f:
-            f.write(new_content)
-        print(f"[OK] {os.path.relpath(h_path, BASE_DIR)} güncellendi ({len(new_content)} bayt).")
+            f.write(synced_content)
+        print(f"[OK] {os.path.relpath(h_path, BASE_DIR)} senkronize edildi ({len(synced_content)} karakter).")
 
 if __name__ == "__main__":
     embed()
