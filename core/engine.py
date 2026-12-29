@@ -298,12 +298,12 @@ def run_monte_carlo_timemachine(five_min_bars, daily_bars, entry, stop, target, 
     stop_hits = 0
     open_hits = 0
     
-    random.seed(19)
+    rng = random.Random(19)
     for _ in range(replays):
         cur_price = entry
         finished = False
         for _ in range(sim_steps):
-            r_l, r_h, r_c = random.choice(ratios)
+            r_l, r_h, r_c = rng.choice(ratios)
             bar_low = cur_price * r_l
             bar_high = cur_price * r_h
             cur_price = cur_price * r_c

@@ -383,6 +383,14 @@ def audit_repository_integrity(check_js=True, check_html_sync=True):
             errors.append(f"TCMB_PPK_SCHEDULE_2027 takvimi dolmak üzere (son tarih: {last_ppk}) — yeni yıl tarihlerini ekleyin!")
         else:
             checks_passed += 1
+
+        # OpenMP / C++ Segfault (exit 139) önleyici iş parçacığı güvenliği kontrolü
+        qm_src = open(os.path.join(CORE_DIR, "quant_model.py"), "r", encoding="utf-8").read()
+        missing_ts = [tok for tok in ("_ML_FIT_LOCK", "n_jobs=1", "thread_count=1", "allow_writing_files=False") if tok not in qm_src]
+        if missing_ts:
+            errors.append(f"core/quant_model.py OpenMP/CatBoost iş parçacığı güvenlik kilidi eksik: {missing_ts}")
+        else:
+            checks_passed += 1
     except Exception as e:
         errors.append(f"Modül içe aktarma hatası: {e}")
 

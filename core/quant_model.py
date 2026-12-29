@@ -8,9 +8,18 @@ Antigravity Quant ML Motoru (core/quant_model.py)
 """
 
 import math
+import os
+import threading
 import warnings
 
+# Linux/GitHub Actions üzerinde OpenMP/OpenBLAS çoklu-iş parçacığı çakışmasını (SIGSEGV / exit 139) önle
+for _env_k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_env_k, "1")
+
 warnings.filterwarnings("ignore")
+
+# LightGBM + CatBoost C++ OpenMP eğitimlerini paralel ağ I/O iş parçacıklarından izole eden kilit
+_ML_FIT_LOCK = threading.Lock()
 
 try:
     import numpy as np
@@ -653,63 +662,68 @@ def run_quant_ensemble(daily_bars, vade="Kısa Vade", macro_score=75.0, benchmar
     val_preds = []
     weights = []
 
-    # 1. Logistic / Ridge Lineer Fren Modeli
-    try:
-        if len(set(y_tr.tolist())) == 2:
-            lr_val = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=300))
-            lr_val.fit(X_tr, y_tr)
-            val_preds.append(lr_val.predict_proba(X_va)[:, 1])
-            weights.append(0.20)
-
-        lr_full = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=300))
-        lr_full.fit(X_train_full, y_full)
-        votes["linear_ridge"] = round(float(lr_full.predict_proba(X_latest)[0, 1]) * 100, 1)
-    except Exception:
-        pass
-
-    # 2. LightGBM
-    if HAS_LGBM:
+    # C++ OpenMP / CatBoost yerel iş parçacığı havuzlarının çakışmasını (SIGSEGV / exit 139) sıfırlamak için
+    # model eğitimini tek-iş parçacıklı (n_jobs=1, thread_count=1, allow_writing_files=False) ve kilitli çalıştır.
+    with _ML_FIT_LOCK:
+        # 1. Logistic / Ridge Lineer Fren Modeli
         try:
             if len(set(y_tr.tolist())) == 2:
-                lgbm_val = lgb.LGBMClassifier(
+                lr_val = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=300))
+                lr_val.fit(X_tr, y_tr)
+                val_preds.append(lr_val.predict_proba(X_va)[:, 1])
+                weights.append(0.20)
+
+            lr_full = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=300))
+            lr_full.fit(X_train_full, y_full)
+            votes["linear_ridge"] = round(float(lr_full.predict_proba(X_latest)[0, 1]) * 100, 1)
+        except Exception:
+            pass
+
+        # 2. LightGBM (n_jobs=1 + force_col_wise=True: OpenMP çakışmasız)
+        if HAS_LGBM:
+            try:
+                if len(set(y_tr.tolist())) == 2:
+                    lgbm_val = lgb.LGBMClassifier(
+                        n_estimators=70, max_depth=3, num_leaves=7, learning_rate=0.05,
+                        min_child_samples=10, subsample=0.8, colsample_bytree=0.8,
+                        n_jobs=1, force_col_wise=True, random_state=42, verbose=-1
+                    )
+                    lgbm_val.fit(X_tr, y_tr)
+                    val_preds.append(lgbm_val.predict_proba(X_va)[:, 1])
+                    weights.append(0.40)
+
+                lgbm_full = lgb.LGBMClassifier(
                     n_estimators=70, max_depth=3, num_leaves=7, learning_rate=0.05,
                     min_child_samples=10, subsample=0.8, colsample_bytree=0.8,
-                    random_state=42, verbose=-1
+                    n_jobs=1, force_col_wise=True, random_state=42, verbose=-1
                 )
-                lgbm_val.fit(X_tr, y_tr)
-                val_preds.append(lgbm_val.predict_proba(X_va)[:, 1])
-                weights.append(0.40)
+                lgbm_full.fit(X_train_full, y_full)
+                votes["lightgbm"] = round(float(lgbm_full.predict_proba(X_latest)[0, 1]) * 100, 1)
+            except Exception:
+                pass
 
-            lgbm_full = lgb.LGBMClassifier(
-                n_estimators=70, max_depth=3, num_leaves=7, learning_rate=0.05,
-                min_child_samples=10, subsample=0.8, colsample_bytree=0.8,
-                random_state=42, verbose=-1
-            )
-            lgbm_full.fit(X_train_full, y_full)
-            votes["lightgbm"] = round(float(lgbm_full.predict_proba(X_latest)[0, 1]) * 100, 1)
-        except Exception:
-            pass
+        # 3. CatBoost (thread_count=1 + allow_writing_files=False: disk/OpenMP yarışmasız)
+        if HAS_CATBOOST:
+            try:
+                if len(set(y_tr.tolist())) == 2:
+                    cb_val = CatBoostClassifier(
+                        iterations=80, depth=3, learning_rate=0.05,
+                        l2_leaf_reg=5.0, thread_count=1, allow_writing_files=False,
+                        random_seed=42, verbose=0
+                    )
+                    cb_val.fit(X_tr, y_tr)
+                    val_preds.append(cb_val.predict_proba(X_va)[:, 1])
+                    weights.append(0.40)
 
-    # 3. CatBoost
-    if HAS_CATBOOST:
-        try:
-            if len(set(y_tr.tolist())) == 2:
-                cb_val = CatBoostClassifier(
+                cb_full = CatBoostClassifier(
                     iterations=80, depth=3, learning_rate=0.05,
-                    l2_leaf_reg=5.0, random_seed=42, verbose=0
+                    l2_leaf_reg=5.0, thread_count=1, allow_writing_files=False,
+                    random_seed=42, verbose=0
                 )
-                cb_val.fit(X_tr, y_tr)
-                val_preds.append(cb_val.predict_proba(X_va)[:, 1])
-                weights.append(0.40)
-
-            cb_full = CatBoostClassifier(
-                iterations=80, depth=3, learning_rate=0.05,
-                l2_leaf_reg=5.0, random_seed=42, verbose=0
-            )
-            cb_full.fit(X_train_full, y_full)
-            votes["catboost"] = round(float(cb_full.predict_proba(X_latest)[0, 1]) * 100, 1)
-        except Exception:
-            pass
+                cb_full.fit(X_train_full, y_full)
+                votes["catboost"] = round(float(cb_full.predict_proba(X_latest)[0, 1]) * 100, 1)
+            except Exception:
+                pass
 
     # Out-of-sample Walk-Forward doğruluk hesabı
     wf_acc = 55.0
