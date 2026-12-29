@@ -341,7 +341,7 @@ def app(environ, start_response):
             test_msg = (
                 "🤖 <b>Antigravity Trade Masası Telegram Botu Aktif!</b>\n\n"
                 "✅ Bağlantı başarıyla doğrulandı.\n"
-                "🎯 Sadece <b>GÜÇLÜ AL</b> etiketli ve kalite barajını geçen sinyaller iletilecektir."
+                "🎯 <b>GÜÇLÜ AL</b> ve <b>AL</b> sinyalleri (özellikle 2-3-4 aylık taban fiyat bölgesine yaklaşanlar) kalite barajını geçtiğinde anında iletilecektir."
             )
             ok, msg = telegram_notifier.send_telegram_message(test_msg, bot_token=token, chat_id=cid)
         except Exception as e:

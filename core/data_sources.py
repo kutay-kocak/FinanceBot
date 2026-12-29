@@ -451,12 +451,15 @@ _SPAM_NEWS_PATTERNS = (
 )
 
 def _is_headline_relevant(title, clean_sym, company_name=""):
-    """Haber başlığının gerçekten ilgili hisse/şirket hakkında olduğunu doğrular; genel gürültü ve SEO spamını eler."""
+    """Haber başlığının gerçekten ilgili hisse/şirket hakkında olduğunu doğrular; genel gürültü, toplu KAP dökümü ve SEO spamını eler."""
     import re
     if not title:
         return False
     tl = title.lower()
     if any(sp in tl for sp in _SPAM_NEWS_PATTERNS):
+        return False
+    # Yıldızlı toplu sembol dökümü başlıklarını ele (örn. ***AGESA* *ASELS* *BIMAS* ...)
+    if title.strip().startswith("***") or len(re.findall(r"\*[a-z0-9]{3,6}\*", tl)) >= 3:
         return False
 
     aliases = list(STOCK_NEWS_ALIASES.get(clean_sym, (clean_sym.lower(),)))

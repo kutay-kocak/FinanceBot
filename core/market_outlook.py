@@ -119,15 +119,27 @@ def _fetch_yahoo_news_fallback(symbols, limit=4):
             pass
     return items
 
+_MARKET_NOISE_PATTERNS = (
+    "police", "blast", "building collapse", "murder", "shooting", "homicide",
+    "prediction markets", "wagers", "betting", "gambling", "k-pop", "celebrity",
+    "spy sheikh", "trump family", "crypto bank", "memecoin", "divorce", "horoscope",
+    "siber saldırı teyakkuzunda", "cinayet", "depremde", "magazin"
+)
+
+def _is_market_noise(title):
+    tl = (title or "").lower()
+    return any(nk in tl for nk in _MARKET_NOISE_PATTERNS)
+
 def _fetch_direct_rss(url, source_label, keywords=None, limit=3, timeout=10):
     items = []
-    all_parsed = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             root = ET.fromstring(r.read())
         for item in root.findall(".//item"):
-            title = (item.findtext("title") or "").strip()
+            title = html.unescape((item.findtext("title") or "").strip())
+            if not title or _is_market_noise(title):
+                continue
             link = (item.findtext("link") or "#").strip()
             pub_raw = (item.findtext("pubDate") or "").strip()
             pub_str = ""
@@ -137,26 +149,16 @@ def _fetch_direct_rss(url, source_label, keywords=None, limit=3, timeout=10):
                     pub_str = dt.strftime("%d.%m.%Y %H:%M TSİ")
                 except Exception:
                     pub_str = pub_raw[:16]
-            if title:
-                entry = {
-                    "title": title,
-                    "source": source_label,
-                    "published_at": pub_str,
-                    "link": link
-                }
-                all_parsed.append(entry)
-                if not keywords or any(kw in title.lower() for kw in keywords):
-                    items.append(entry)
-                    if len(items) >= limit:
-                        return items
-        if len(items) < limit:
-            seen = {x["title"] for x in items}
-            for e in all_parsed:
-                if e["title"] not in seen:
-                    items.append(e)
-                    seen.add(e["title"])
+            entry = {
+                "title": title,
+                "source": source_label,
+                "published_at": pub_str,
+                "link": link
+            }
+            if not keywords or any(kw in title.lower() for kw in keywords):
+                items.append(entry)
                 if len(items) >= limit:
-                    break
+                    return items
     except Exception:
         pass
     return items[:limit]
@@ -375,12 +377,12 @@ def get_market_outlook():
     def _rank_fresh_news(items, max_days=7):
         uniq = {}
         for it in items:
-            t = (it.get("title") or "").strip()
-            if not t or t in uniq:
+            t = html.unescape((it.get("title") or "").strip())
+            if not t or t in uniq or _is_market_noise(t):
                 continue
             ts = it.get("published_ts") or _parse_pub_ts(it.get("published_at", ""))
             uniq[t] = {
-                "title": html.unescape(t).strip(),
+                "title": t,
                 "source": html.unescape(it.get("source") or "Finans Haber").strip(),
                 "published_at": it.get("published_at") or "",
                 "link": it.get("link") or "#",

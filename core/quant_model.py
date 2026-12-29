@@ -317,7 +317,15 @@ def compute_price_channel_profile(daily_bars):
             "avg_pos_pct": 50.0,
             "w2": dict(empty_w),
             "m1": dict(empty_w),
+            "m2": dict(empty_w),
             "m3": dict(empty_w),
+            "m4": dict(empty_w),
+            "floor_2_4m": {
+                "avg_pos_pct": 50.0, "min_pos_pct": 50.0,
+                "low_2m": 0.0, "low_3m": 0.0, "low_4m": 0.0,
+                "dist_2m_pct": 0.0, "dist_3m_pct": 0.0, "dist_4m_pct": 0.0,
+                "is_near_floor": False
+            },
             "weights_pct": {"w2": 5, "m1": 5, "m3": 5, "total": 15}
         }
 
@@ -349,11 +357,18 @@ def compute_price_channel_profile(daily_bars):
 
     w2 = _calc_win(10)
     m1 = _calc_win(20)
-    m3 = _calc_win(60)
+    m2 = _calc_win(42)   # 2 Aylık kanal (~42 iş günü)
+    m3 = _calc_win(60)   # 3 Aylık kanal (~60 iş günü)
+    m4 = _calc_win(84)   # 4 Aylık kanal (~84 iş günü)
 
     # Seçenek 1 eşit dağılımı: 2H (%5) + 1A (%5) + 3A (%5) = %15 toplam kanal ağırlığı
     avg_score = round((w2["score"] + m1["score"] + m3["score"]) / 3.0, 1)
     avg_pos = round((w2["pos_pct"] + m1["pos_pct"] + m3["pos_pct"]) / 3.0, 1)
+
+    # 2-3-4 Aylık Taban Yakınlığı Profili (Telegram AL sinyali ve dip fırsat tespiti için)
+    avg_2_4m_pos = round((m2["pos_pct"] + m3["pos_pct"] + m4["pos_pct"]) / 3.0, 1)
+    min_2_4m_pos = round(min(m2["pos_pct"], m3["pos_pct"], m4["pos_pct"]), 1)
+    near_2_4m_floor = (avg_2_4m_pos <= 30.0) or (min_2_4m_pos <= 22.0)
 
     if avg_pos <= 25.0:
         lbl = "Taban / Destek Bölgesi"
@@ -372,7 +387,20 @@ def compute_price_channel_profile(daily_bars):
         "avg_pos_pct": avg_pos,
         "w2": w2,
         "m1": m1,
+        "m2": m2,
         "m3": m3,
+        "m4": m4,
+        "floor_2_4m": {
+            "avg_pos_pct": avg_2_4m_pos,
+            "min_pos_pct": min_2_4m_pos,
+            "low_2m": m2["low"],
+            "low_3m": m3["low"],
+            "low_4m": m4["low"],
+            "dist_2m_pct": m2["dist_low_pct"],
+            "dist_3m_pct": m3["dist_low_pct"],
+            "dist_4m_pct": m4["dist_low_pct"],
+            "is_near_floor": near_2_4m_floor
+        },
         "weights_pct": {"w2": 5, "m1": 5, "m3": 5, "total": 15}
     }
 
